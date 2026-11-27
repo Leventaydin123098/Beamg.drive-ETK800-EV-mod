@@ -49,4 +49,5 @@
 ## Otomatik commit
 - Anlamlı bir iş bitince (özellik, hata düzeltmesi, doküman güncellemesi) ve testler/doğrulama geçtikten sonra değişiklikleri kendiliğinden commit'le: `git add -A` sonra `git commit -m "kısa, açıklayıcı mesaj"`.
 - Commit'ten önce `git status` ile kontrol et. `node_modules/`, `backups/` ve `graphify-out/cache/` commit'e girmemeli (`.gitignore` içinde).
-- Yarım kalmış veya doğrulanmamış işi commit'leme. `push`, `reset --hard` veya `--force` gibi geri alınması zor komutları kullanıcı istemeden çalıştırma.
+- Yarım kalmış veya doğrulanmamış işi commit'leme. `reset --hard` veya `--force` gibi geri alınması zor komutları kullanıcı istemeden çalıştırma.
+- Birkaç commit birikince ya da önemli bir iş bitince (en geç oturum sonunda) normal push yap: `git push Beamg.drive-ETK800-EV-mod main` (remote adı bu; ilk seferde `-u` ekle). `git push --force` asla kullanma. Push reddedilirse `git pull --rebase` dene, çakışma olursa dur ve kullanıcıya sor.
