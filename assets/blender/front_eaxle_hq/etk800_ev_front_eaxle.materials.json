@@ -1,0 +1,20 @@
+{
+  "etk800_ev_hv_label": {
+    "name": "etk800_ev_hv_label",
+    "mapTo": "etk800_ev_hv_label",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorMap": "/vehicles/etk800/textures/etk800_ev_eaxle_id_b.color.png",
+        "metallicFactor": 0.15,
+        "roughnessFactor": 0.43
+      },
+      {},
+      {},
+      {}
+    ],
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  }
+}

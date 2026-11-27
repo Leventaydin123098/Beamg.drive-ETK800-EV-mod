@@ -1,0 +1,23 @@
+{
+  "Body Style": "Wagon",
+  "Brand": "ETK",
+  "Config Type": "Factory",
+  "Configuration": "850xce Cross EV (AWD)",
+  "Country": "Germany",
+  "Description": "All-terrain Cross-Country EV wagon featuring dual 100 kW e-axles with front and rear LSDs (200 kW total), an 85 kWh Li-Ion battery, long-travel XC Air suspension (+55 mm High), protective body cladding, and Gravel-ready calibration.",
+  "Drivetrain": "AWD",
+  "Fuel Type": "Battery",
+  "Induction Type": "Electric",
+  "Population": 3500,
+  "Power": 272,
+  "Propulsion": "Electric",
+  "Torque": 424,
+  "Transmission": "Single-Speed",
+  "Value": 71000,
+  "Weight": 1994,
+  "Years": {
+    "max": 2026,
+    "min": 2023
+  },
+  "defaultPaintName1": "Almond Pearl"
+}

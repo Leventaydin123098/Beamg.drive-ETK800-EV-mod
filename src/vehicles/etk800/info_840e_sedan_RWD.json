@@ -1,0 +1,23 @@
+{
+  "Body Style": "Sedan",
+  "Brand": "ETK",
+  "Config Type": "Factory",
+  "Configuration": "840e Sedan EV (RWD)",
+  "Country": "Germany",
+  "Description": "Single rear 100 kW e-axle electric sedan with a 65 kWh Li-Ion underfloor skateboard battery, Street Air suspension, Electric Blue brakes, and a usable 3D front trunk (Frunk).",
+  "Drivetrain": "RWD",
+  "Fuel Type": "Battery",
+  "Induction Type": "Electric",
+  "Population": 6000,
+  "Power": 136,
+  "Propulsion": "Electric",
+  "Torque": 212,
+  "Transmission": "Single-Speed",
+  "Value": 52000,
+  "Weight": 1815,
+  "Years": {
+    "max": 2026,
+    "min": 2022
+  },
+  "defaultPaintName1": "Mineral Green"
+}

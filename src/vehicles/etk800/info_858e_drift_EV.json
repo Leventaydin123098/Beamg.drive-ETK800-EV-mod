@@ -1,0 +1,23 @@
+{
+  "Body Style": "Wagon",
+  "Brand": "ETK",
+  "Config Type": "Drift",
+  "Configuration": "858e Drift EV (RWD Dual)",
+  "Country": "Germany",
+  "Description": "Widebody competition drift wagon powered by dual independent 250 kW rear motors (500 kW / 680 PS), a lightweight 65 kWh ETK Solid-State battery, Widebody Air suspension, quick-ratio drift steering, stripped roll-caged cabin, and Rear Dual Torque Vectoring.",
+  "Drivetrain": "RWD",
+  "Fuel Type": "Battery",
+  "Induction Type": "Electric",
+  "Population": 40,
+  "Power": 680,
+  "Propulsion": "Electric",
+  "Torque": 860,
+  "Transmission": "Single-Speed",
+  "Value": 118000,
+  "Weight": 1558,
+  "Years": {
+    "max": 2026,
+    "min": 2024
+  },
+  "defaultPaintName1": "Trance Violet"
+}

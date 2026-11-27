@@ -1,0 +1,233 @@
+{
+  "status": "PASSED",
+  "meshCount": 18,
+  "totalOverlaps": 0,
+  "selfPairs": {
+    "etk800_ev_eaxle_F_single_mesh__x__etk800_ev_motor_F_100_mesh": 0,
+    "etk800_ev_eaxle_F_single_mesh__x__etk800_ev_motor_F_250_mesh": 0,
+    "etk800_ev_eaxle_F_dual_mesh__x__etk800_ev_motor_F_dual_200_mesh": 0,
+    "etk800_ev_eaxle_F_dual_mesh__x__etk800_ev_motor_F_dual_500_mesh": 0,
+    "etk800_ev_eaxle_R_single_mesh__x__etk800_ev_motor_R_100_mesh": 0,
+    "etk800_ev_eaxle_R_single_mesh__x__etk800_ev_motor_R_250_mesh": 0,
+    "etk800_ev_eaxle_R_dual_mesh__x__etk800_ev_motor_R_dual_200_mesh": 0,
+    "etk800_ev_eaxle_R_dual_mesh__x__etk800_ev_motor_R_dual_500_mesh": 0
+  },
+  "meshes": {
+    "etk800_ev_battery_105_mesh": {
+      "tris": 5412,
+      "bounds": [
+        -0.628,
+        0.628,
+        -1.05227,
+        1.016,
+        0.197,
+        0.37
+      ],
+      "overlaps": {}
+    },
+    "etk800_ev_battery_40_mesh": {
+      "tris": 1580,
+      "bounds": [
+        -0.494,
+        0.494,
+        -1.03073,
+        1.00197,
+        0.212,
+        0.368
+      ],
+      "overlaps": {}
+    },
+    "etk800_ev_battery_65_mesh": {
+      "tris": 5388,
+      "bounds": [
+        -0.558,
+        0.558,
+        -1.05077,
+        1.00331,
+        0.197,
+        0.37
+      ],
+      "overlaps": {}
+    },
+    "etk800_ev_battery_85_mesh": {
+      "tris": 5400,
+      "bounds": [
+        -0.598,
+        0.598,
+        -1.05122,
+        1.00661,
+        0.197,
+        0.37
+      ],
+      "overlaps": {}
+    },
+    "etk800_ev_eaxle_F_dual_mesh": {
+      "tris": 3144,
+      "bounds": [
+        -0.3551,
+        0.3551,
+        -1.48931,
+        -1.18954,
+        0.27581,
+        0.4655
+      ],
+      "overlaps": {}
+    },
+    "etk800_ev_eaxle_F_single_mesh": {
+      "tris": 2784,
+      "bounds": [
+        -0.3551,
+        0.3551,
+        -1.49822,
+        -1.18942,
+        0.27573,
+        0.4655
+      ],
+      "overlaps": {}
+    },
+    "etk800_ev_eaxle_R_dual_mesh": {
+      "tris": 8734,
+      "bounds": [
+        -0.1805,
+        0.1805,
+        1.012,
+        1.492,
+        0.222,
+        0.431
+      ],
+      "overlaps": {}
+    },
+    "etk800_ev_eaxle_R_single_mesh": {
+      "tris": 7446,
+      "bounds": [
+        -0.118,
+        0.118,
+        1.028,
+        1.492,
+        0.22,
+        0.431
+      ],
+      "overlaps": {}
+    },
+    "etk800_ev_front_inverter_mesh": {
+      "tris": 480,
+      "bounds": [
+        -0.28,
+        0.28,
+        -1.17694,
+        -0.93024,
+        0.33008,
+        0.593
+      ],
+      "overlaps": {}
+    },
+    "etk800_ev_frunk_tub_mesh": {
+      "tris": 252,
+      "bounds": [
+        -0.412,
+        0.412,
+        -1.723,
+        -1.0,
+        0.515,
+        0.752
+      ],
+      "overlaps": {}
+    },
+    "etk800_ev_motor_F_100_mesh": {
+      "tris": 1356,
+      "bounds": [
+        -0.07,
+        0.172,
+        -1.344,
+        -1.18324,
+        0.30579,
+        0.44934
+      ],
+      "overlaps": {}
+    },
+    "etk800_ev_motor_F_250_mesh": {
+      "tris": 1540,
+      "bounds": [
+        -0.07,
+        0.202,
+        -1.344,
+        -1.17412,
+        0.29612,
+        0.45788
+      ],
+      "overlaps": {}
+    },
+    "etk800_ev_motor_F_dual_200_mesh": {
+      "tris": 2360,
+      "bounds": [
+        -0.275,
+        0.275,
+        -1.344,
+        -1.18324,
+        0.30579,
+        0.44934
+      ],
+      "overlaps": {}
+    },
+    "etk800_ev_motor_F_dual_500_mesh": {
+      "tris": 2576,
+      "bounds": [
+        -0.297,
+        0.297,
+        -1.344,
+        -1.17412,
+        0.29612,
+        0.45788
+      ],
+      "overlaps": {}
+    },
+    "etk800_ev_motor_R_100_mesh": {
+      "tris": 4828,
+      "bounds": [
+        -0.23,
+        0.0215,
+        1.01995,
+        1.164,
+        0.216,
+        0.3765
+      ],
+      "overlaps": {}
+    },
+    "etk800_ev_motor_R_250_mesh": {
+      "tris": 5404,
+      "bounds": [
+        -0.253,
+        0.0215,
+        1.01195,
+        1.174,
+        0.206,
+        0.3865
+      ],
+      "overlaps": {}
+    },
+    "etk800_ev_motor_R_dual_200_mesh": {
+      "tris": 9272,
+      "bounds": [
+        -0.291,
+        0.291,
+        1.01595,
+        1.158,
+        0.217,
+        0.3755
+      ],
+      "overlaps": {}
+    },
+    "etk800_ev_motor_R_dual_500_mesh": {
+      "tris": 10040,
+      "bounds": [
+        -0.313,
+        0.313,
+        1.00795,
+        1.167,
+        0.208,
+        0.3845
+      ],
+      "overlaps": {}
+    }
+  }
+}

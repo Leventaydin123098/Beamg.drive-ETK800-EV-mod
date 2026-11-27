@@ -1,0 +1,23 @@
+{
+  "Body Style": "Wagon",
+  "Brand": "ETK",
+  "Config Type": "Police",
+  "Configuration": "854e Polizei EV (Dual AWD)",
+  "Country": "Germany",
+  "Description": "High-speed European Autobahn interceptor wagon equipped with dual 250 kW e-axles (500 kW / 680 PS), a 105 kWh ETK Solid-State battery, Cryo-Flow race cooling, heavy-duty drilled brakes, and EU Polizei LED lightbar with 350 W auxiliary electrical load.",
+  "Drivetrain": "AWD",
+  "Fuel Type": "Battery",
+  "Induction Type": "Electric",
+  "Population": 60,
+  "Power": 680,
+  "Propulsion": "Electric",
+  "Torque": 860,
+  "Transmission": "Single-Speed",
+  "Value": 94000,
+  "Weight": 1769,
+  "Years": {
+    "max": 2026,
+    "min": 2023
+  },
+  "defaultPaintName1": "Silica White"
+}

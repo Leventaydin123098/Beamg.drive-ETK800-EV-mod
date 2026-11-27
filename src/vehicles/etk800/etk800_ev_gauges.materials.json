@@ -1,0 +1,73 @@
+{
+  "etk800_ev_digidash_screen": {
+    "name": "etk800_ev_digidash_screen",
+    "mapTo": "etk800_ev_digidash_screen",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [0.02, 0.025, 0.035, 1],
+        "emissive": true,
+        "emissiveFactor": [1, 1, 1],
+        "emissiveIntensityNits": 850,
+        "emissiveMap": "@etk800_ev_digidash_screen",
+        "metallicFactor": 0.15,
+        "roughnessFactor": 0.18
+      },
+      {},
+      {},
+      {}
+    ],
+    "alphaRef": 0,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "translucentBlendOp": "None",
+    "version": 1.5
+  },
+  "etk800_ev_digidash_screen_dim": {
+    "name": "etk800_ev_digidash_screen_dim",
+    "mapTo": "etk800_ev_digidash_screen_dim",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [0.02, 0.025, 0.035, 1],
+        "emissive": true,
+        "emissiveFactor": [1, 1, 1],
+        "emissiveIntensityNits": 220,
+        "emissiveMap": "@etk800_ev_digidash_screen",
+        "metallicFactor": 0.15,
+        "roughnessFactor": 0.18
+      },
+      {},
+      {},
+      {}
+    ],
+    "alphaRef": 0,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "translucentBlendOp": "None",
+    "version": 1.5
+  },
+  "etk800_ev_digidash_off": {
+    "name": "etk800_ev_digidash_off",
+    "mapTo": "etk800_ev_digidash_off",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [0.015, 0.018, 0.024, 1],
+        "metallicFactor": 0.25,
+        "roughnessFactor": 0.12
+      },
+      {},
+      {},
+      {}
+    ],
+    "alphaRef": 0,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "translucentBlendOp": "None",
+    "version": 1.5
+  }
+}

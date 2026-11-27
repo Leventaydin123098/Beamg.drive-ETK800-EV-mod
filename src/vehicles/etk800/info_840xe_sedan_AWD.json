@@ -1,0 +1,23 @@
+{
+  "Body Style": "Sedan",
+  "Brand": "ETK",
+  "Config Type": "Factory",
+  "Configuration": "840xe Sedan EV (Dual AWD)",
+  "Country": "Germany",
+  "Description": "All-season dual-motor AWD electric sedan combining 100 kW front and 100 kW rear e-axles (200 kW total) with an 85 kWh Li-Ion battery, adaptive swaybars, Street Air suspension, and Performance Yellow brakes.",
+  "Drivetrain": "AWD",
+  "Fuel Type": "Battery",
+  "Induction Type": "Electric",
+  "Population": 5000,
+  "Power": 272,
+  "Propulsion": "Electric",
+  "Torque": 424,
+  "Transmission": "Single-Speed",
+  "Value": 64000,
+  "Weight": 1977,
+  "Years": {
+    "max": 2026,
+    "min": 2022
+  },
+  "defaultPaintName1": "Electric Blue"
+}

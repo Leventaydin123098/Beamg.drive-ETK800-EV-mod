@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link type="text/css" rel="stylesheet" href="etk800_ev_gauges.css">
+</head>
+<body>
+  <div id="cockpit" class="cockpit">
+    <!-- Left Wing: Battery, Range, Thermal & Air Suspension (tucked inside left arch) -->
+    <div class="wing wing-left">
+      <div id="batLabel" class="panel-label">BATTERY</div>
+      <div class="soc-main">
+        <span id="socPct" class="soc-pct">100%</span>
+        <span id="batKwh" class="bat-kwh">85 kWh</span>
+      </div>
+      <div class="soc-track">
+        <div id="socFill" class="soc-fill"></div>
+      </div>
+
+      <div id="rangeVal" class="range-val">440 km</div>
+
+      <div id="trackChassisRow" class="track-row">
+        <span id="trackHeightVal" class="track-pill">F+0 / R+0</span>
+        <span id="bladeTag" class="track-pill is-hidden">BLD 3/3</span>
+      </div>
+
+      <div class="therm-row">
+        <span id="motTemp" class="therm-pill">MOT 24°C</span>
+        <span id="batTemp" class="therm-pill">BAT 24°C</span>
+      </div>
+
+      <div id="airBadge" class="big-pill air-pill">AIR AUTO</div>
+    </div>
+
+    <!-- Center Core: Mode, Large Speedometer, Gear Strip, Alerts & Odometer -->
+    <div class="center-col">
+      <div class="top-indicators">
+        <span id="indLeft" class="turn-ind">&#9664;</span>
+        <div id="modeBanner" class="mode-banner">COMFORT</div>
+        <span id="indRight" class="turn-ind">&#9654;</span>
+      </div>
+
+      <div class="speed-hero">
+        <div id="speedVal" class="speed-val">0</div>
+        <div id="speedUnit" class="speed-unit">km/h</div>
+      </div>
+
+      <div id="gearStrip" class="gear-strip">
+        <span data-gear="P" class="gear-item is-active">P</span>
+        <span data-gear="R" class="gear-item">R</span>
+        <span data-gear="N" class="gear-item">N</span>
+        <span data-gear="D" class="gear-item">D</span>
+        <span id="gearB" data-gear="B" class="gear-item">B</span>
+      </div>
+
+      <div id="statusAlert" class="status-alert">READY</div>
+
+      <div class="footer-row">
+        <span id="tempVal">--°C</span>
+        <span id="parkInd" class="park-ind"></span>
+        <span id="odoVal">0 km</span>
+      </div>
+    </div>
+
+    <!-- Right Wing: Power/Regen Bar, Digital kW, Regen Mode & Vehicle Status -->
+    <div class="wing wing-right">
+      <div id="powerLabel" class="panel-label">POWER FLOW</div>
+      <div class="power-hero">
+        <span id="powerNum" class="power-num">0</span>
+        <span class="power-unit">kW</span>
+        <span id="powerLimitTag" class="power-cap-tag">CAP</span>
+      </div>
+
+      <div class="power-bar-wrap">
+        <div class="power-bar-labels">
+          <span class="lbl-chg">CHG</span>
+          <span class="lbl-zero">0</span>
+          <span id="powerMaxLbl" class="lbl-pwr">PWR</span>
+        </div>
+        <div id="powerTrack" class="power-track">
+          <div class="power-half power-half-left">
+            <div id="chargeBar" class="bar-chg"></div>
+          </div>
+          <div class="power-center-tick"></div>
+          <div class="power-half power-half-right">
+            <div id="powerBar" class="bar-pwr"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="trackAeroRow" class="track-row">
+        <span id="trackDfVal" class="track-pill">DF 0 kg</span>
+        <span id="trackDrsBadge" class="track-pill">FLAP 0°</span>
+      </div>
+
+      <div id="regenBadge" class="big-pill regen-pill">REGEN R2</div>
+
+      <div class="status-pills">
+        <span id="driveTag" class="mini-pill">AWD</span>
+        <span id="tcsTag" class="mini-pill">TCS</span>
+        <span id="escTag" class="mini-pill">ESC</span>
+        <span id="pitTag" class="mini-pill is-hidden">PIT</span>
+        <span id="aeroTag" class="mini-pill is-hidden">AERO</span>
+        <span id="auxTag" class="mini-pill is-hidden"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="etk800_ev_gauges.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "Body Style": "Wagon",
+  "Brand": "ETK",
+  "Config Type": "Factory",
+  "Configuration": "850e Touring EV (RWD)",
+  "Country": "Germany",
+  "Description": "Long-range rear e-axle 250 kW electric Touring wagon equipped with an 85 kWh Li-Ion underfloor battery, limited-slip rear differential, Street Air suspension, Electric Blue brakes, and 3D Frunk.",
+  "Drivetrain": "RWD",
+  "Fuel Type": "Battery",
+  "Induction Type": "Electric",
+  "Population": 5500,
+  "Power": 340,
+  "Propulsion": "Electric",
+  "Torque": 430,
+  "Transmission": "Single-Speed",
+  "Value": 58000,
+  "Weight": 1961,
+  "Years": {
+    "max": 2026,
+    "min": 2022
+  },
+  "defaultPaintName1": "Obsidian Gray"
+}

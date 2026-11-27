@@ -1,0 +1,105 @@
+{
+"etk800_ev_DSE": {
+    "information":{
+        "authors":"Lev00",
+        "name":"EV Driving & Safety Electronics (DSE)",
+        "value":950,
+    },
+    "slotType" : "etk_DSE",
+    "slots2": [
+        ["name",                        "allowTypes",                    "denyTypes", "default",                       "description"],
+        ["etk_DSE_ABS",                 ["etk_DSE_ABS"],                 [],          "etk_DSE_ABS",                   "Anti-Lock Braking System"],
+        ["etk800_ev_dse_default_mode",  ["etk800_ev_dse_default_mode"],  [],          "etk800_ev_default_mode_comfort","Default Startup Drive Mode"],
+    ],
+    "controller": [
+        ["fileName"],
+        ["drivingDynamics/CMU", {"name":"CMU", "debugSettings": {"peerIP": "127.0.0.1"}}],
+        ["drivingDynamics/sensors/sensorHub"],
+        ["drivingDynamics/sensors/virtualSensors", {"name":"sensors"}],
+        ["drivingDynamics/sensors/vehicleData", {"name":"vehicleData"}],
+        ["adaptiveBrakeLights"],
+        ["postCrashBrake", {"brakeThreshold": 60}],
+        ["etk800EvDriveModes", {"name":"driveModes"}],
+        ["etk800EvTractionTV"],
+        ["etk800EvActiveAero"],
+    ],
+    "vehicleData": {
+        "skewStiffnessFront": 208000,
+        "skewStiffnessRear": 261000,
+    },
+    "triggers2": [
+        ["id",                      "idRef:", "idX:", "idY:", "type", "size",                      "baseRotation",      "rotation",          "translation",       "baseTranslation"],
+        ["etk800_ev_point_turn_btn","dsh3",   "dsh4", "dsh2", "box",  {"x":0.036,"y":0.028,"z":0.020},{"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0.115,"y":-0.045,"z":-0.063}, {"color":[0, 0.78, 1, 1]}],
+    ],
+    "actionsEnabled": [
+        ["id"],
+        ["etk800_ev_point_turn_toggle"],
+    ],
+    "triggerEventLinks2": [
+        ["triggerId:triggers2",       "triggerInput", "inputAction"],
+        ["etk800_ev_point_turn_btn",  "action0",      "etk800_ev_point_turn_toggle"],
+    ],
+},
+"etk800_ev_default_mode_comfort": {
+    "information":{
+        "authors":"Lev00",
+        "name":"Comfort (Default Startup)",
+        "value":100,
+    },
+    "slotType" : "etk800_ev_dse_default_mode",
+    "driveModes": {
+        "defaultMode": "comfort",
+    },
+},
+"etk800_ev_default_mode_sport": {
+    "information":{
+        "authors":"Lev00",
+        "name":"Sport (Default Startup)",
+        "value":200,
+    },
+    "slotType" : "etk800_ev_dse_default_mode",
+    "driveModes": {
+        "defaultMode": "sport",
+    },
+},
+"etk800_ev_DSE_track": {
+    "information":{
+        "authors":"Lev00",
+        "name":"EV Motorsport Track DSE (3 Race Maps + Off)",
+        "value":4200,
+    },
+    "slotType" : "etk_DSE",
+    "slots2": [
+        ["name",                        "allowTypes",                    "denyTypes", "default", "description"],
+        ["etk_DSE_ABS",                 ["etk_DSE_ABS"],                 [],          "etk_DSE_ABS", "Anti-Lock Braking System"],
+        ["etk800_ev_dse_power_limiter", ["etk800_ev_dse_power_limiter"], [],          "",            "Motorsport Class Power Limiter"],
+    ],
+    "controller": [
+        ["fileName"],
+        ["drivingDynamics/CMU", {"name":"CMU", "debugSettings": {"peerIP": "127.0.0.1"}}],
+        ["drivingDynamics/sensors/sensorHub"],
+        ["drivingDynamics/sensors/virtualSensors", {"name":"sensors"}],
+        ["drivingDynamics/sensors/vehicleData", {"name":"vehicleData"}],
+        ["adaptiveBrakeLights"],
+        ["postCrashBrake", {"brakeThreshold": 60}],
+        ["etk800EvDriveModes", {"name":"driveModes", "trackOnly": true, "defaultMode": "track_balanced", "pitLimitKmh": 80}],
+        ["etk800EvTractionTV", {"trackOnly": true, "defaultTvProfile": "off"}],
+        ["etk800EvActiveAero"],
+    ],
+    "vehicleData": {
+        "skewStiffnessFront": 245000,
+        "skewStiffnessRear": 295000,
+    },
+},
+"etk800_ev_power_limit_500kw": {
+    "information":{
+        "authors":"Lev00",
+        "name":"500 kW Motorsport Class Power Limiter",
+        "value":500,
+    },
+    "slotType" : "etk800_ev_dse_power_limiter",
+    "driveModes": {
+        "maxCombinedPowerKw": 500,
+    },
+},
+}

@@ -1,0 +1,40 @@
+# Devir ve Oturum Durumu (`HANDOFF.md`)
+
+**Tarih:** 28 Kasım 2026 (`V1_RELEASE_PLAN.md` Aşama 1–6 / `v1.0.0` Yayın Hazır)  
+**Tamamlanan Son Aşamalar:** `Faz A–E`, `Aktif Aero v2`, `Kurzschluss 500`, **`v1.0.0` Aşama 1–6 (Workstream 1–8 Tamamı: `QA-05..09` 5/5 Geçer, `BVHTree` 0 Çakışma, 10 Thumbnail, `CHANGELOG.md`, `docs/RELEASE_NOTES_v1.0.0.md` & `dist/etk800_ev_v1.0.0.zip`)**  
+**Bir Sonraki Adım:** Resmi Mod Deposu yayını veya `docs/ROADMAP.md` **Aşama 20 (v2 Genişleme Paketi)**
+
+---
+
+## Faz E Teslimatı (Aşama 14 & 15)
+- `scripts/build_ev_3d_assets.py` & `assets/blender/etk800_ev_{exterior,drivetrain_frunk}.blend`: Blender `5.2.3 LTS` üzerinden `etk800.zip` referans alınarak üretilen `39` meshlik deterministik COLLADA `1.4.1` (`2005/11`) varlık hattı + `6` Cycles CPU hizalama önizlemesi (`docs/validation/previews/*.png`).
+- `src/vehicles/etk800/etk800_ev_parts.materials.json`: `11` harici dokusuz BeamNG PBR `v1.5` malzeme (`gloss_black`, `matte_plastic`, `carbon`, `satin_chrome`, `blue_accent`, `perf_red`, `aluminum_cast`, `aluminum_dark`, `hv_orange`, `rubber_seal`, `body_paint`).
+- `src/vehicles/etk800/etk800_ev_exterior.dae` (`21` mesh) & Aşama 14 JBeam'leri:
+  - `etk800_ev_grille_F.jbeam` (`EXT-01`): 4 EV Aero ön tampon (`etk800_ev_bumper_F`, `_alt`, `_tt`, `_tt_wide`) ve 5 kapalı ön ızgara (`gloss`/`carbon`/`body` & wide `gloss`/`carbon`).
+  - `etk800_ev_diffuser_R.jbeam` (`EXT-02`): Egzozsuz Standart (`std_*`), ttSport (`tt_*`) ve Widebody (`etk800_ev_bumper_R_tt_wide` + `wide_*`) arka difüzörler; tamamı `$components.hasDiffuserCutout` çeki demiri `_cut` ve arka plaka boşluğu uyumlu (`THM-08`).
+  - `etk800_ev_undertray.jbeam` (`EXT-03`): Ön aero plaka (`etk800_ev_undertray_F`) + batarya altı düz koruma kalkanı (`etk800_ev_undertray_C`).
+- `src/vehicles/etk800/etk800_ev_drivetrain.dae` (`18` mesh) & Aşama 15 JBeam'leri:
+  - `etk800_ev_batteries.jbeam`, `etk800_ev_eaxle_F.jbeam`, `etk800_ev_eaxle_R.jbeam`, `etk800_ev_motors.jbeam`, `etk800_ev_frontbay.jbeam` (`EXT-08`): Yer tutucu `etk800_fueltank` / `etk800_diff` / `etk800_diff_F` mesh'leri kaldırılarak `40/65/85/105 kWh` batarya kasaları, ön/arka Single & Dual e-akslar, `200/450 kW` statorlar, ön HV PDU/invertör ve turuncu HV kabloları bağlandı.
+  - `etk800_ev_frunk.jbeam` (`EXT-09`): `etk800_ev_frunk_tub_mesh`, 12 plastik çarpışma düğümü, şasi ray bağlantıları ve Kariyer `cargo_load_box_S_frunk` (`nodeMove: {x:0, y:-1.46, z:0.545}`) yuvası + `frunk_cargobox_strap` bağlama kirişleri.
+  - 5 resmî `.pc` aracı (`840e_sedan_RWD`, `850e_wagon_RWD`, `840xe_sedan_AWD`, `848xe_quad_800`, `rennspecht_8eR_quad`) Faz E donanımıyla güncellendi; `scripts/validate_mod.mjs` içine `validateFazEContracts` (`EXT-10`, `BAT-12`, DAE mesh/malzeme/geometri, `EXT09_CARGOBOX_MISSING`) eklendi.
+
+## Faz D Teslimatı (Aşama 10–13 + Revizyon 2)
+- `src/vehicles/etk800/etk800_ev_airsuspension.jbeam`, `src/lua/vehicle/controller/etk800EvAirSuspension.lua`, `etk800EvDriveModes.lua` & `input_actions_etk800_ev.json`: `Sport+/Race`, `Drift` ve `ESC/TCS Off` dışında `< 20 km/h` ek ayarsız otomatik `+50 mm` Nose Lift; tüm 8 sürüş modunda belirgin sürüş yüksekliği + mod değişiminde otomatik yükseklik güncellemesi; Comfort'ta belirgin yumuşak (`0.65x` yay / `0.45x` amortisör), Sport+'ta sert (`1.65x` yay / `1.75x` amortisör) karakter; durduğunda `P` / el freni / ayak freni+Auto-Hold'dan biriyle min yüksekliğe (`-35/-30 mm`) iniş; Launch Control'da `Ön = Min / Arka = Max` ve arka maksimum sertlik (`2.60x` yay, `2.30x/2.05x` amortisör) + süspansiyon hazır olunca `LAUNCH CONTROL READY`. Manuel `etk800_ev_nose_lift_toggle` kaldırıldı.
+- `src/vehicles/etk800/etk800_ev_radiators.jbeam` & `src/lua/vehicle/controller/etk800EvThermals.lua`: Gerçekçi EV ısıl kapasite/soğutma kalibrasyonu (`520/780/1150 W/°C`) + HUD `Tacho2` sıcaklık barı için `watertemp`/`oiltemp` (`115` = derate) yayını.
+- `src/lua/vehicle/controller/etk800EvSound.lua` & `src/vehicles/etk800/etk800_ev_motors.jbeam`: `<30 km/s` AVAS (`Pedestrian Warning>Version_02`), `<20 km/s` geri vites uyarısı (`Version_01`), HV kontaktor/onay sesleri (`Electric_01_Lock/Unlock`, `AU5_Click`) ve ön (`ElectricMotor`) vs arka (`ElectricMotor_02`) NVH kazanç ayarı (`SND-01/02/05/06`).
+- `src/vehicles/etk800/etk800_ev_digidash.dae`, `etk800_ev_gauges.materials.json`, `etk800_ev_gauges.jbeam` & `src/vehicles/etk800/gauges_screen/etk800_ev_gauges.{html,css,js}`: COLLADA `2005/11` + `<lambert>` + `UVChannel_1` ile onarılmış tam genişlik `1024 × 512` 3D dijital kokpit ekranı ve stok `etk800_gauges_screen` `"invisible"` glowMap gizlemesi (artık `NO TEXTURE` görünmez, iğnesiz sade dijital gösterge tam kadran alanını kaplar).
+- Kontrolcü & `.pc` entegrasyonu: `etk800_ev_batteries.jbeam`, `etk800EvDrive.lua`, `etk800EvRegenBrake.lua`, `etk800EvDriveModes.lua`, `input_actions_etk800_ev.json` (`9` EV ataması) ve 5 resmî `.pc` aracı (`840e_sedan_RWD`, `850e_wagon_RWD`, `840xe_sedan_AWD`, `848xe_quad_800`, `rennspecht_8eR_quad`) Faz D donanımıyla güncellendi; `scripts/validate_mod.mjs` Faz D kontrat + `DAE_COLLADA_VERSION_INVALID` korumaları eklendi.
+
+## Faz C Teslimatı (Aşama 06–09 + Oyun İçi Test Hotfix'i)
+- `src/lua/vehicle/controller/etk800EvDrive.lua`: 100 Hz `updateFixedStep` aktarma tahrik katmanı (`dev.torqueCoef` ile rejenden ayrışık + `maxRPM - 1500` yumuşak devir tavanı), `P`/`N` sıfır sürtünme (`REG-06`), `Eco 130 km/s` tavanı, Launch hold ve Quad Point Turn ters motor tahriki desteği.
+- `src/lua/vehicle/controller/etk800EvRegenBrake.lua`: 7 kademeli Radial rejen (`Off`, `Auto`, `Level 1..4`, `One-Pedal 0 km/s + Auto-Hold`; `%100` SoC'ta aktif, Arcade `N` duruş destekli), ABS kesintili Blended Braking (`REG-03`), `evRegenKw` yayını ve güçlü rejende otomatik fren lambası (`REG-08`).
+- `src/lua/vehicle/controller/etk800EvDriveModes.lua`: `"name": "driveModes"` takma adıyla `Ctrl+Q` tam uyumu, ayrışık güç profilleri (`Eco %40`, `Wet %50`, `Comfort %68`, `Sport %90`, `Sport+ %100`, `Drift %100 RWD`), Arcade + Realistic `2 sn` Launch Control (`DRV-10`), `P08` reset/reload hafızası ve adaptif amortisör/swaybar/EPS eşgüdümü.
+- `src/lua/vehicle/controller/etk800EvTractionTV.lua`: Motor bazlı 100 Hz EV TCS (`DRV-05`), EV ESP yaw/fren müdahalesi (`DRV-06`), aktif TV profilleri + `±0.035` merkez koruması (`DRV-07/08`) ve `30 sn` hareketsizlikte kapanan (Arcade `"N"` uyumlu) Point Turn (`DRV-09`).
+- `src/vehicles/etk800/etk800_ev_motors.jbeam`: Tüm `200 kW` eğrileri `20000 RPM → 0 Nm`, `450 kW` eğrileri `23000 RPM → 0 Nm` (`260 km/s+` şaft kırılması çözüldü) ve `regenFadeRPM: 450`.
+- `src/vehicles/etk800/etk800_ev_brakes.jbeam`, `etk800_ev_swaybars.jbeam`, `etk800_ev_dse.jbeam`, `input_actions_etk800_ev.json`, `848xe_quad_800.pc` + `info_848xe_quad_800.json`: EV fren setleri (`BRK-06`), adaptif swaybarlar (`SUS-08`), `"driveModes"` takma adlı `etk800_ev_DSE`, `UI-10` tuş atamaları ve yeni `4 × 200 kW = 800 kW` Quad Sedan konfigürasyonu.
+- `scripts/validate_mod.mjs`: Lua blok/dönüş sözdizimi, yinelenen kontrolcü engeli, `P09`, `DRV09`, `UI10`, `REGEN_100SOC_GUARD`, `MOTOR_CLIFF_GUARD` ve `DRIVEMODES_CTRLQ_GUARD` eklendi.
+
+## v1.0.0 Yayın Teslimatı (Aşama 1–6 / Workstream 1–8)
+- **Kurulu Mod Paketi (`mods/unpacked/etk800_ev`):** `76` dosya SHA-256 doğrulamalı olarak kurulu (`docs/validation/install_latest/installation.json`), `KURULACAKLAR.md` bekleyen kuyruğu boş ve `personal/` izolasyonu (`P15`) korunuyor.
+- **Doğrulama & Kabul Kapıları:** `node scripts/validate_mod.mjs --release` (`0` hata, `0` uyarı), `BVHTree` sıfır çakışma raporları (`0` overlap), `scripts/run_qa_acceptance.ps1` (`QA-05..QA-09` `5/5` geçer, `0` `beamng.log` mod hatası) ve gerçek ağırlıklı `10` resmî `.pc` / `info_*.json` / `800×448` `showroom_v2_lighting_simple` thumbnail seti tamamlandı.
+- **Yayın Artefaktları:** `CHANGELOG.md` (`[1.0.0] - 2026-11-28`), `docs/RELEASE_NOTES_v1.0.0.md`, `scripts/package_release_zip.ps1`, `dist/etk800_ev_v1.0.0.zip`, `dist/etk800_ev_v1.0.0.zip.sha256` ve `dist/etk800_ev_v1.0.0.manifest.json` (`76` dosya, `0` BOM, `0` fark).

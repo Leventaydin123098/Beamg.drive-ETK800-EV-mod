@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-11-27T21:53:52.046Z",
+  "status": "PASSED",
+  "stats": {
+    "textFilesChecked": 99,
+    "bomChecked": 99,
+    "jsonChecked": 13,
+    "pcChecked": 10,
+    "jbeamChecked": 19,
+    "jbeamPartsFound": 115,
+    "luaChecked": 8,
+    "daeChecked": 5,
+    "personalFilesChecked": 0
+  },
+  "errors": [],
+  "warnings": []
+}

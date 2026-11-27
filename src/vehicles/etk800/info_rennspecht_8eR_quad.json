@@ -1,0 +1,23 @@
+{
+  "Body Style": "Sedan",
+  "Brand": "ETK",
+  "Config Type": "Custom",
+  "Configuration": "Rennspecht 8e-R Quad EV",
+  "Country": "Germany",
+  "Description": "Widebody flagship powered by four independent 250 kW wheel-corner motors (1,000 kW / 1,360 PS), a lightweight 105 kWh ETK Solid-State battery, Widebody Air suspension, Active Aero, Track Red carbon-ceramic brakes, Torque Vectoring, and Quad Point Turn.",
+  "Drivetrain": "AWD",
+  "Fuel Type": "Battery",
+  "Induction Type": "Electric",
+  "Population": 250,
+  "Power": 1360,
+  "Propulsion": "Electric",
+  "Torque": 1720,
+  "Transmission": "Single-Speed",
+  "Value": 165000,
+  "Weight": 1781,
+  "Years": {
+    "max": 2026,
+    "min": 2024
+  },
+  "defaultPaintName1": "Mineral Green"
+}

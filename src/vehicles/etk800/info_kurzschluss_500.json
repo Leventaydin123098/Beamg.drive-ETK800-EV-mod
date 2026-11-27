@@ -1,0 +1,25 @@
+{
+  "Body Style": "Sedan",
+  "Brand": "ETK",
+  "Config Type": "Race",
+  "Configuration": "Kurzschluss 500 (500 kW Track)",
+  "Country": "Germany",
+  "Description": "Track-only widebody quad-motor EV prototype capped at 500 kW (680 PS) with a 40/60 axial-flux 26,000 RPM powertrain, 148 kg 55 kWh silicon-anode battery, adjustable track air suspension with Active Track Platform, blade ARBs, 400/380 mm CCM-R brakes, swan-neck Track Cup DRS + Airbrake wing, Venturi diffuser with race rain light, and carbon S-Duct front bay.",
+  "Drivetrain": "AWD",
+  "Fuel Type": "Battery",
+  "Induction Type": "Electric",
+  "Population": 0,
+  "Power": 680,
+  "Propulsion": "Electric",
+  "Torque": 1060,
+  "Transmission": "Single-Speed",
+  "Value": 245000,
+  "Weight": 1493,
+  "Years": {
+    "max": 2026,
+    "min": 2025
+  },
+  "defaultPaintName1": "Silica White",
+  "defaultPaintName2": "Black Diamond",
+  "defaultPaintName3": "Magnetic Red"
+}

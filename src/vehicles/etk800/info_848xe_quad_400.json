@@ -1,0 +1,23 @@
+{
+  "Body Style": "Sedan",
+  "Brand": "ETK",
+  "Config Type": "Factory",
+  "Configuration": "848xe Quad EV (400 kW)",
+  "Country": "Germany",
+  "Description": "Quad-motor AWD electric sport sedan featuring four independent 100 kW e-motors (400 kW total), an 85 kWh lightweight ETK Solid-State battery, 4-stage Active Aero, Performance Yellow brakes, full Torque Vectoring, and Quad Point Turn.",
+  "Drivetrain": "AWD",
+  "Fuel Type": "Battery",
+  "Induction Type": "Electric",
+  "Population": 1500,
+  "Power": 544,
+  "Propulsion": "Electric",
+  "Torque": 848,
+  "Transmission": "Single-Speed",
+  "Value": 88000,
+  "Weight": 1724,
+  "Years": {
+    "max": 2026,
+    "min": 2023
+  },
+  "defaultPaintName1": "Magnetic Red"
+}

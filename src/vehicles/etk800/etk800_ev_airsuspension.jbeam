@@ -1,0 +1,384 @@
+{
+"etk800_ev_air_strut_F": {
+    "information":{
+        "authors":"Lev00",
+        "name":"EV Adaptive Air Struts Front",
+        "value":1950,
+    },
+    "slotType" : "etk800_strut_F",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["etk800_strut_F", ["etk800_strut_F"]],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$airHeightOffset_F", "range", "+m", "Suspension", 0.0, -0.025, 0.035, "Front Tire Height Offset", "Static front ride-height baseline offset for custom wheel/tire sizes", {"stepDis":0.001, "subCategory":"Front"}],
+    ],
+    "controller": [
+        ["fileName"],
+        ["drivingDynamics/actuators/adaptiveDampers", {"name":"adaptiveFrontDamper", "dampBeamNames":["shock_FR", "shock_FL"]}],
+    ],
+    "adaptiveFrontDamper": {
+        "modes": [
+            ["name",    "beamDampCoef", "beamDampFastCoef", "beamDampReboundCoef", "beamDampReboundFastCoef", "beamDampVelocitySplitCoef"],
+            ["soft",    0.45,           0.75,               0.42,                  0.78,                      0.65],
+            ["gravel",  0.48,           1.35,               0.46,                  1.25,                      0.55],
+            ["regular", 1.00,           1.00,               1.00,                  1.00,                      1.00],
+            ["hard",       1.95,           1.42,               1.90,                  1.38,                      1.32],
+            ["race_stiff", 2.15,           1.50,               2.10,                  1.45,                      1.38],
+        ],
+    },
+    "etk800EvAirSuspension": {
+        "frontAirEnabled": true,
+        "frontProfile": "standard",
+        "frontMinMm": -35,
+        "frontMaxMm": 60,
+        "frontBaseMm": 0,
+    },
+    "beams": [
+        ["id1:", "id2:"],
+        //front air springs
+        {"beamPrecompression":1, "beamType":"|NORMAL"},
+        {"beamDeform":35000, "beamStrength":240000},
+        {"beamSpring":34000, "beamDamp":0},
+        ["fh4r", "fs1r", {"vkTag":"spring_FR", "name":"spring_FR", "precompressionRange":"$=0.088 + $airHeightOffset_F", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":35, "volumeFactor":1.9, "decayFactor":16, "noiseFactor":0.01, "pitchFactor":0.35, "maxStress":6800}],
+        ["fh4l", "fs1l", {"vkTag":"spring_FL", "name":"spring_FL", "precompressionRange":"$=0.088 + $airHeightOffset_F", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":35, "volumeFactor":1.9, "decayFactor":16, "noiseFactor":0.01, "pitchFactor":0.35, "maxStress":6800}],
+        //adaptive dampers
+        {"beamPrecompression":1.0, "beamType":"|BOUNDED", "beamLongBound":1, "beamShortBound":1},
+        {"beamSpring":0, "beamDamp":7400},
+        {"beamLimitSpring":0, "beamLimitDamp":0},
+        ["fh1r", "fs1r", {"vkTag":"damper_FR", "name":"shock_FR", "beamDampFast":1950, "beamDampRebound":9200, "beamDampReboundFast":3100, "beamDampVelocitySplit":0.25, "dampCutoffHz":500}],
+        ["fh1l", "fs1l", {"vkTag":"damper_FL", "name":"shock_FL", "beamDampFast":1950, "beamDampRebound":9200, "beamDampReboundFast":3100, "beamDampVelocitySplit":0.25, "dampCutoffHz":500}],
+        //progressive air sleeve bumpstop
+        {"beamSpring":0, "beamDamp":0},
+        {"beamLimitSpring":68000, "beamLimitDamp":2200},
+        ["fh4r", "fs1r", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.055 - ($airHeightOffset_F * 0.70), 0.040, 0.085)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        ["fh4l", "fs1l", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.055 - ($airHeightOffset_F * 0.70), 0.040, 0.085)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        //ramp-rated secondary hydro-bumpstop (SUS-12)
+        {"beamSpring":0, "beamDamp":0},
+        {"beamLimitSpring":280000, "beamLimitDamp":13500},
+        ["fh4r", "fs1r", {"longBoundRange":"$=clamp(0.115 + ($airHeightOffset_F * 0.85), 0.095, 0.150)", "shortBoundRange":"$=clamp(0.085 - ($airHeightOffset_F * 0.65), 0.068, 0.110)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        ["fh4l", "fs1l", {"longBoundRange":"$=clamp(0.115 + ($airHeightOffset_F * 0.85), 0.095, 0.150)", "shortBoundRange":"$=clamp(0.085 - ($airHeightOffset_F * 0.65), 0.068, 0.110)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"etk800_ev_air_strut_F_xc": {
+    "information":{
+        "authors":"Lev00",
+        "name":"EV Adaptive Air Struts Front (Cross-Country)",
+        "value":2150,
+    },
+    "slotType" : "etk800_strut_F",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["etk800_strut_F", ["etk800_strut_F"]],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$airHeightOffset_F", "range", "+m", "Suspension", 0.0, -0.025, 0.035, "Front Tire Height Offset", "Static front ride-height baseline offset for custom wheel/tire sizes", {"stepDis":0.001, "subCategory":"Front"}],
+    ],
+    "controller": [
+        ["fileName"],
+        ["drivingDynamics/actuators/adaptiveDampers", {"name":"adaptiveFrontDamper", "dampBeamNames":["shock_FR", "shock_FL"]}],
+    ],
+    "adaptiveFrontDamper": {
+        "modes": [
+            ["name",    "beamDampCoef", "beamDampFastCoef", "beamDampReboundCoef", "beamDampReboundFastCoef", "beamDampVelocitySplitCoef"],
+            ["soft",    0.45,           0.75,               0.42,                  0.78,                      0.65],
+            ["gravel",  0.48,           1.35,               0.46,                  1.25,                      0.55],
+            ["regular", 1.00,           1.00,               1.00,                  1.00,                      1.00],
+            ["hard",       1.95,           1.42,               1.90,                  1.38,                      1.32],
+            ["race_stiff", 2.15,           1.50,               2.10,                  1.45,                      1.38],
+        ],
+    },
+    "etk800EvAirSuspension": {
+        "frontAirEnabled": true,
+        "frontProfile": "xc",
+        "frontMinMm": -30,
+        "frontMaxMm": 70,
+        "frontBaseMm": 20,
+    },
+    "beams": [
+        ["id1:", "id2:"],
+        //front XC air springs
+        {"beamPrecompression":1, "beamType":"|NORMAL"},
+        {"beamDeform":35000, "beamStrength":240000},
+        {"beamSpring":32000, "beamDamp":0},
+        ["fh4r", "fs1r", {"vkTag":"spring_FR", "name":"spring_FR", "precompressionRange":"$=0.145 + $airHeightOffset_F", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":20, "volumeFactor":2.3, "decayFactor":12, "noiseFactor":0.01, "pitchFactor":0.30, "maxStress":6800}],
+        ["fh4l", "fs1l", {"vkTag":"spring_FL", "name":"spring_FL", "precompressionRange":"$=0.145 + $airHeightOffset_F", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":20, "volumeFactor":2.3, "decayFactor":12, "noiseFactor":0.01, "pitchFactor":0.30, "maxStress":6800}],
+        //adaptive dampers
+        {"beamPrecompression":1.0, "beamType":"|BOUNDED", "beamLongBound":1, "beamShortBound":1},
+        {"beamSpring":0, "beamDamp":7400},
+        {"beamLimitSpring":0, "beamLimitDamp":0},
+        ["fh1r", "fs1r", {"vkTag":"damper_FR", "name":"shock_FR", "beamDampFast":2100, "beamDampRebound":9000, "beamDampReboundFast":3100, "beamDampVelocitySplit":0.25, "dampCutoffHz":500}],
+        ["fh1l", "fs1l", {"vkTag":"damper_FL", "name":"shock_FL", "beamDampFast":2100, "beamDampRebound":9000, "beamDampReboundFast":3100, "beamDampVelocitySplit":0.25, "dampCutoffHz":500}],
+        //progressive air sleeve bumpstop
+        {"beamSpring":0, "beamDamp":0},
+        {"beamLimitSpring":68000, "beamLimitDamp":2200},
+        ["fh4r", "fs1r", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.085 - ($airHeightOffset_F * 0.70), 0.065, 0.110)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        ["fh4l", "fs1l", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.085 - ($airHeightOffset_F * 0.70), 0.065, 0.110)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        //ramp-rated secondary hydro-bumpstop (SUS-12)
+        {"beamSpring":0, "beamDamp":0},
+        {"beamLimitSpring":280000, "beamLimitDamp":13500},
+        ["fh4r", "fs1r", {"longBoundRange":"$=clamp(0.135 + ($airHeightOffset_F * 0.85), 0.115, 0.165)", "shortBoundRange":"$=clamp(0.115 - ($airHeightOffset_F * 0.65), 0.095, 0.135)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        ["fh4l", "fs1l", {"longBoundRange":"$=clamp(0.135 + ($airHeightOffset_F * 0.85), 0.115, 0.165)", "shortBoundRange":"$=clamp(0.115 - ($airHeightOffset_F * 0.65), 0.095, 0.135)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"etk800_ev_air_strut_F_wide": {
+    "information":{
+        "authors":"Lev00",
+        "name":"EV Adaptive Air Struts Front (Widebody Performance)",
+        "value":2250,
+    },
+    "slotType" : "etk800_strut_F_wide",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["etk800_strut_F_wide", ["etk800_strut_F"]],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$airHeightOffset_F", "range", "+m", "Suspension", 0.0, -0.025, 0.035, "Front Tire Height Offset", "Static front ride-height baseline offset for custom wheel/tire sizes", {"stepDis":0.001, "subCategory":"Front"}],
+    ],
+    "controller": [
+        ["fileName"],
+        ["drivingDynamics/actuators/adaptiveDampers", {"name":"adaptiveFrontDamper", "dampBeamNames":["shock_FR", "shock_FL"]}],
+    ],
+    "adaptiveFrontDamper": {
+        "modes": [
+            ["name",    "beamDampCoef", "beamDampFastCoef", "beamDampReboundCoef", "beamDampReboundFastCoef", "beamDampVelocitySplitCoef"],
+            ["soft",    0.45,           0.75,               0.42,                  0.78,                      0.65],
+            ["gravel",  0.48,           1.35,               0.46,                  1.25,                      0.55],
+            ["regular", 1.00,           1.00,               1.00,                  1.00,                      1.00],
+            ["hard",       1.95,           1.42,               1.90,                  1.38,                      1.32],
+            ["race_stiff", 2.15,           1.50,               2.10,                  1.45,                      1.38],
+        ],
+    },
+    "etk800EvAirSuspension": {
+        "frontAirEnabled": true,
+        "frontProfile": "wide",
+        "frontMinMm": -30,
+        "frontMaxMm": 58,
+        "frontBaseMm": -8,
+    },
+    "beams": [
+        ["id1:", "id2:"],
+        //widebody front air springs
+        {"beamPrecompression":1, "beamType":"|NORMAL"},
+        {"beamDeform":35000, "beamStrength":240000},
+        {"beamSpring":38000, "beamDamp":0},
+        ["fh4r", "fs1r", {"vkTag":"spring_FR", "name":"spring_FR", "precompressionRange":"$=0.072 + $airHeightOffset_F", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":40, "volumeFactor":2.1, "decayFactor":20, "noiseFactor":0.01, "pitchFactor":0.40, "maxStress":6800}],
+        ["fh4l", "fs1l", {"vkTag":"spring_FL", "name":"spring_FL", "precompressionRange":"$=0.072 + $airHeightOffset_F", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":40, "volumeFactor":2.1, "decayFactor":20, "noiseFactor":0.01, "pitchFactor":0.40, "maxStress":6800}],
+        //adaptive dampers
+        {"beamPrecompression":1.0, "beamType":"|BOUNDED", "beamLongBound":1, "beamShortBound":1},
+        {"beamSpring":0, "beamDamp":7600},
+        {"beamLimitSpring":0, "beamLimitDamp":0},
+        ["fh1r", "fs1r", {"vkTag":"damper_FR", "name":"shock_FR", "beamDampFast":2000, "beamDampRebound":9500, "beamDampReboundFast":3200, "beamDampVelocitySplit":0.25, "dampCutoffHz":500}],
+        ["fh1l", "fs1l", {"vkTag":"damper_FL", "name":"shock_FL", "beamDampFast":2000, "beamDampRebound":9500, "beamDampReboundFast":3200, "beamDampVelocitySplit":0.25, "dampCutoffHz":500}],
+        //progressive air sleeve bumpstop
+        {"beamSpring":0, "beamDamp":0},
+        {"beamLimitSpring":72000, "beamLimitDamp":2200},
+        ["fh4r", "fs1r", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.055 - ($airHeightOffset_F * 0.70), 0.040, 0.085)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        ["fh4l", "fs1l", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.055 - ($airHeightOffset_F * 0.70), 0.040, 0.085)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        //ramp-rated secondary hydro-bumpstop (SUS-12)
+        {"beamSpring":0, "beamDamp":0},
+        {"beamLimitSpring":280000, "beamLimitDamp":13500},
+        ["fh4r", "fs1r", {"longBoundRange":"$=clamp(0.115 + ($airHeightOffset_F * 0.85), 0.095, 0.150)", "shortBoundRange":"$=clamp(0.085 - ($airHeightOffset_F * 0.65), 0.068, 0.110)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        ["fh4l", "fs1l", {"longBoundRange":"$=clamp(0.115 + ($airHeightOffset_F * 0.85), 0.095, 0.150)", "shortBoundRange":"$=clamp(0.085 - ($airHeightOffset_F * 0.65), 0.068, 0.110)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"etk800_ev_air_spring_R": {
+    "information":{
+        "authors":"Lev00",
+        "name":"EV Adaptive Air Springs Rear",
+        "value":1350,
+    },
+    "slotType" : "etk800_spring_R",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["etk800_spring_R", ["etk800_spring_R"]],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$airHeightOffset_R", "range", "+m", "Suspension", 0.0, -0.025, 0.035, "Rear Tire Height Offset", "Static rear ride-height baseline offset for custom wheel/tire sizes", {"stepDis":0.001, "subCategory":"Rear"}],
+    ],
+    "etk800EvAirSuspension": {
+        "rearAirEnabled": true,
+        "rearProfile": "standard",
+        "rearMinMm": -35,
+        "rearMaxMm": 45,
+        "rearBaseMm": 0,
+    },
+    "beams": [
+        ["id1:", "id2:"],
+        //rear air springs
+        {"beamPrecompression":1, "beamType":"|NORMAL"},
+        {"beamDeform":35000, "beamStrength":240000},
+        {"beamSpring":38000, "beamDamp":0},
+        ["rh1r", "r1rr", {"vkTag":"spring_RR", "name":"spring_RR", "precompressionRange":"$=0.112 + ($airHeightOffset_R * 0.92)", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":35, "volumeFactor":2.0, "decayFactor":20, "noiseFactor":0.01, "pitchFactor":0.35, "maxStress":6800}],
+        ["rh1l", "r1ll", {"vkTag":"spring_RL", "name":"spring_RL", "precompressionRange":"$=0.112 + ($airHeightOffset_R * 0.92)", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":35, "volumeFactor":2.0, "decayFactor":20, "noiseFactor":0.01, "pitchFactor":0.35, "maxStress":6800}],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"etk800_ev_air_spring_R_xc": {
+    "information":{
+        "authors":"Lev00",
+        "name":"EV Adaptive Air Springs Rear (Cross-Country)",
+        "value":1550,
+    },
+    "slotType" : "etk800_spring_R",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["etk800_spring_R", ["etk800_spring_R"]],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$airHeightOffset_R", "range", "+m", "Suspension", 0.0, -0.025, 0.035, "Rear Tire Height Offset", "Static rear ride-height baseline offset for custom wheel/tire sizes", {"stepDis":0.001, "subCategory":"Rear"}],
+    ],
+    "etk800EvAirSuspension": {
+        "rearAirEnabled": true,
+        "rearProfile": "xc",
+        "rearMinMm": -30,
+        "rearMaxMm": 55,
+        "rearBaseMm": 20,
+    },
+    "beams": [
+        ["id1:", "id2:"],
+        //rear XC air springs
+        {"beamPrecompression":1, "beamType":"|NORMAL"},
+        {"beamDeform":35000, "beamStrength":240000},
+        {"beamSpring":36000, "beamDamp":0},
+        ["rh1r", "r1rr", {"vkTag":"spring_RR", "name":"spring_RR", "precompressionRange":"$=0.140 + ($airHeightOffset_R * 0.92)", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":25, "volumeFactor":2.2, "decayFactor":15, "noiseFactor":0.01, "pitchFactor":0.30, "maxStress":6800}],
+        ["rh1l", "r1ll", {"vkTag":"spring_RL", "name":"spring_RL", "precompressionRange":"$=0.140 + ($airHeightOffset_R * 0.92)", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":25, "volumeFactor":2.2, "decayFactor":15, "noiseFactor":0.01, "pitchFactor":0.30, "maxStress":6800}],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"etk800_ev_air_spring_R_wide": {
+    "information":{
+        "authors":"Lev00",
+        "name":"EV Adaptive Air Springs Rear (Widebody Performance)",
+        "value":1650,
+    },
+    "slotType" : "etk800_spring_R_wide",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["etk800_spring_R_wide", ["etk800_spring_R"]],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$airHeightOffset_R", "range", "+m", "Suspension", 0.0, -0.025, 0.035, "Rear Tire Height Offset", "Static rear ride-height baseline offset for custom wheel/tire sizes", {"stepDis":0.001, "subCategory":"Rear"}],
+    ],
+    "etk800EvAirSuspension": {
+        "rearAirEnabled": true,
+        "rearProfile": "wide",
+        "rearMinMm": -30,
+        "rearMaxMm": 40,
+        "rearBaseMm": -8,
+    },
+    "beams": [
+        ["id1:", "id2:"],
+        //widebody rear air springs
+        {"beamPrecompression":1, "beamType":"|NORMAL"},
+        {"beamDeform":35000, "beamStrength":240000},
+        {"beamSpring":42000, "beamDamp":0},
+        ["rh1r", "r1rr", {"vkTag":"spring_RR", "name":"spring_RR", "precompressionRange":"$=0.095 + ($airHeightOffset_R * 0.92)", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":40, "volumeFactor":2.2, "decayFactor":30, "noiseFactor":0.01, "pitchFactor":0.40, "maxStress":6800}],
+        ["rh1l", "r1ll", {"vkTag":"spring_RL", "name":"spring_RL", "precompressionRange":"$=0.095 + ($airHeightOffset_R * 0.92)", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":40, "volumeFactor":2.2, "decayFactor":30, "noiseFactor":0.01, "pitchFactor":0.40, "maxStress":6800}],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"etk800_ev_air_shock_R": {
+    "information":{
+        "authors":"Lev00",
+        "name":"EV Adaptive Ramp-Rated Rear Shocks",
+        "value":1100,
+    },
+    "slotType" : "etk800_shock_R",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["etk800_shock_R", ["etk800_shock_R", "etk800_lowerarm_R"]],
+    ],
+    "controller": [
+        ["fileName"],
+        ["drivingDynamics/actuators/adaptiveDampers", {"name":"adaptiveRearDamper", "dampBeamNames":["shock_RR", "shock_RL"]}],
+    ],
+    "adaptiveRearDamper": {
+        "modes": [
+            ["name",    "beamDampCoef", "beamDampFastCoef", "beamDampReboundCoef", "beamDampReboundFastCoef", "beamDampVelocitySplitCoef"],
+            ["soft",    0.45,           0.75,               0.42,                  0.78,                      0.65],
+            ["gravel",  0.48,           1.35,               0.46,                  1.25,                      0.55],
+            ["regular", 1.00,           1.00,               1.00,                  1.00,                      1.00],
+            ["hard",       1.95,           1.42,               1.90,                  1.38,                      1.32],
+            ["race_stiff", 2.15,           1.50,               2.10,                  1.45,                      1.38],
+        ],
+    },
+    "beams": [
+        ["id1:", "id2:"],
+        //rear adaptive dampers
+        {"beamPrecompression":1.0, "beamType":"|BOUNDED", "beamLongBound":1, "beamShortBound":1},
+        {"beamDeform":35000, "beamStrength":240000},
+        {"beamLimitSpring":0, "beamLimitDamp":0},
+        {"beamSpring":0, "beamDamp":6500},
+        ["rh1r", "r1rr", {"vkTag":"damper_RR", "name":"shock_RR", "beamDampFast":1700, "beamDampRebound":8800, "beamDampReboundFast":2950, "beamDampVelocitySplit":0.25, "dampCutoffHz":500}],
+        ["rh1l", "r1ll", {"vkTag":"damper_RL", "name":"shock_RL", "beamDampFast":1700, "beamDampRebound":8800, "beamDampReboundFast":2950, "beamDampVelocitySplit":0.25, "dampCutoffHz":500}],
+        //progressive air sleeve bumpstop
+        {"beamSpring":0, "beamDamp":0},
+        {"beamLimitSpring":72000, "beamLimitDamp":2500},
+        ["rh1r", "r1rr", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.045 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.65), 0.032, 0.070)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        ["rh1l", "r1ll", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.045 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.65), 0.032, 0.070)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        //ramp-rated hard bump stop (SUS-12)
+        {"beamSpring":0, "beamDamp":0},
+        {"beamLimitSpring":280000, "beamLimitDamp":13500},
+        ["rh1r", "r1rr", {"longBoundRange":"$=clamp(0.115 + (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.80), 0.095, 0.145)", "shortBoundRange":"$=clamp(0.085 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.60), 0.068, 0.105)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        ["rh1l", "r1ll", {"longBoundRange":"$=clamp(0.115 + (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.80), 0.095, 0.145)", "shortBoundRange":"$=clamp(0.085 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.60), 0.068, 0.105)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"etk800_ev_air_shock_R_wide": {
+    "information":{
+        "authors":"Lev00",
+        "name":"EV Adaptive Ramp-Rated Rear Shocks (Widebody)",
+        "value":1200,
+    },
+    "slotType" : "etk800_shock_R_wide",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["etk800_shock_R_wide", ["etk800_shock_R", "etk800_lowerarm_R"]],
+    ],
+    "controller": [
+        ["fileName"],
+        ["drivingDynamics/actuators/adaptiveDampers", {"name":"adaptiveRearDamper", "dampBeamNames":["shock_RR", "shock_RL"]}],
+    ],
+    "adaptiveRearDamper": {
+        "modes": [
+            ["name",    "beamDampCoef", "beamDampFastCoef", "beamDampReboundCoef", "beamDampReboundFastCoef", "beamDampVelocitySplitCoef"],
+            ["soft",    0.45,           0.75,               0.42,                  0.78,                      0.65],
+            ["gravel",  0.48,           1.35,               0.46,                  1.25,                      0.55],
+            ["regular", 1.00,           1.00,               1.00,                  1.00,                      1.00],
+            ["hard",       1.95,           1.42,               1.90,                  1.38,                      1.32],
+            ["race_stiff", 2.15,           1.50,               2.10,                  1.45,                      1.38],
+        ],
+    },
+    "beams": [
+        ["id1:", "id2:"],
+        //widebody rear adaptive dampers
+        {"beamPrecompression":1.0, "beamType":"|BOUNDED", "beamLongBound":1, "beamShortBound":1},
+        {"beamDeform":35000, "beamStrength":240000},
+        {"beamLimitSpring":0, "beamLimitDamp":0},
+        {"beamSpring":0, "beamDamp":6800},
+        ["rh1r", "r1rr", {"vkTag":"damper_RR", "name":"shock_RR", "beamDampFast":1750, "beamDampRebound":9100, "beamDampReboundFast":3050, "beamDampVelocitySplit":0.25, "dampCutoffHz":500}],
+        ["rh1l", "r1ll", {"vkTag":"damper_RL", "name":"shock_RL", "beamDampFast":1750, "beamDampRebound":9100, "beamDampReboundFast":3050, "beamDampVelocitySplit":0.25, "dampCutoffHz":500}],
+        //progressive air sleeve bumpstop
+        {"beamSpring":0, "beamDamp":0},
+        {"beamLimitSpring":72000, "beamLimitDamp":2500},
+        ["rh1r", "r1rr", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.045 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.65), 0.032, 0.070)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        ["rh1l", "r1ll", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.045 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.65), 0.032, 0.070)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        //ramp-rated hard bump stop (SUS-12)
+        {"beamSpring":0, "beamDamp":0},
+        {"beamLimitSpring":280000, "beamLimitDamp":13500},
+        ["rh1r", "r1rr", {"longBoundRange":"$=clamp(0.115 + (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.80), 0.095, 0.145)", "shortBoundRange":"$=clamp(0.085 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.60), 0.068, 0.105)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        ["rh1l", "r1ll", {"longBoundRange":"$=clamp(0.115 + (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.80), 0.095, 0.145)", "shortBoundRange":"$=clamp(0.085 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.60), 0.068, 0.105)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+}

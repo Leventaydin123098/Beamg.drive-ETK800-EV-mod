@@ -1,0 +1,23 @@
+{
+  "Body Style": "Wagon",
+  "Brand": "ETK",
+  "Config Type": "Factory",
+  "Configuration": "850xe Touring EV (Dual AWD)",
+  "Country": "Germany",
+  "Description": "Cargo-ready dual-motor AWD electric Touring wagon combining 100 kW front and 100 kW rear e-axles (200 kW total) with an 85 kWh Li-Ion battery, auto-leveling Street Air suspension, EU tow hitch with cutout diffuser, and yellow performance brakes.",
+  "Drivetrain": "AWD",
+  "Fuel Type": "Battery",
+  "Induction Type": "Electric",
+  "Population": 4500,
+  "Power": 272,
+  "Propulsion": "Electric",
+  "Torque": 424,
+  "Transmission": "Single-Speed",
+  "Value": 68500,
+  "Weight": 2025,
+  "Years": {
+    "max": 2026,
+    "min": 2022
+  },
+  "defaultPaintName1": "Palladium Gray"
+}

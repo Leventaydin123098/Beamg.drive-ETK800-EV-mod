@@ -1,0 +1,100 @@
+{
+  "etk800_ev_regen_up": {
+    "order": 1,
+    "ctx": "vlua",
+    "onDown": "controller.getControllerSafe('etk800EvRegenBrake').cycleRegenUp()",
+    "title": "EV Regen Strength Up",
+    "desc": "Increase regenerative braking level through One-Pedal Auto-Hold"
+  },
+  "etk800_ev_regen_down": {
+    "order": 2,
+    "ctx": "vlua",
+    "onDown": "controller.getControllerSafe('etk800EvRegenBrake').cycleRegenDown()",
+    "title": "EV Regen Strength Down",
+    "desc": "Decrease regenerative braking level toward Off / Coast"
+  },
+  "etk800_ev_drivemode_next": {
+    "order": 3,
+    "ctx": "vlua",
+    "onDown": "controller.getControllerSafe('driveModes').nextDriveMode()",
+    "title": "EV Next Drive Mode",
+    "desc": "Cycle forward through ETK 800 EV drive modes"
+  },
+  "etk800_ev_drivemode_prev": {
+    "order": 4,
+    "ctx": "vlua",
+    "onDown": "controller.getControllerSafe('driveModes').previousDriveMode()",
+    "title": "EV Previous Drive Mode",
+    "desc": "Cycle backward through ETK 800 EV drive modes"
+  },
+  "etk800_ev_tv_cycle": {
+    "order": 5,
+    "ctx": "vlua",
+    "onDown": "controller.getControllerSafe('etk800EvTractionTV').cycleTvProfile()",
+    "title": "EV Cycle Torque Vectoring Profile",
+    "desc": "Cycle active Torque Vectoring profile (Off / Street / Sport / Race / Drift)"
+  },
+  "etk800_ev_point_turn_toggle": {
+    "order": 6,
+    "ctx": "vlua",
+    "onDown": "controller.getControllerSafe('etk800EvTractionTV').togglePointTurn()",
+    "title": "EV Toggle Point Turn",
+    "desc": "Enable or disable stationary Quad-Motor Point Turn (tank turn)"
+  },
+  "etk800_ev_front_decouple_toggle": {
+    "order": 7,
+    "ctx": "vlua",
+    "onDown": "controller.getControllerSafe('driveModes').toggleFrontDecouple()",
+    "title": "EV Toggle Front Motor Decoupler",
+    "desc": "Toggle software front motor decouple on Dual/Tri/Quad AWD layouts"
+  },
+  "etk800_ev_air_height_up": {
+    "order": 8,
+    "ctx": "vlua",
+    "onDown": "controller.getControllerSafe('etk800EvAirSuspension').raiseHeight()",
+    "title": "EV Air Suspension Raise (+10 mm)",
+    "desc": "Raise adaptive air suspension target ride height"
+  },
+  "etk800_ev_air_height_down": {
+    "order": 9,
+    "ctx": "vlua",
+    "onDown": "controller.getControllerSafe('etk800EvAirSuspension').lowerHeight()",
+    "title": "EV Air Suspension Lower (-10 mm)",
+    "desc": "Lower adaptive air suspension target ride height"
+  },
+  "etk800_ev_aero_cycle": {
+    "order": 10,
+    "ctx": "vlua",
+    "onDown": "controller.getControllerSafe('etk800EvActiveAero').cycleAeroMode()",
+    "title": "EV Cycle Active Aero Mode",
+    "desc": "Cycle active front and rear aerodynamics mode (Auto / Stow / Cruise / Race / Airbrake)"
+  },
+  "etk800_ev_pit_limiter_toggle": {
+    "order": 11,
+    "ctx": "vlua",
+    "onDown": "controller.getControllerSafe('driveModes').togglePitLimiter()",
+    "title": "EV Toggle Pit Speed Limiter",
+    "desc": "Toggle 80 km/h pit-lane speed limiter on Track EV DSE"
+  },
+  "etk800_ev_air_preset_cycle": {
+    "order": 12,
+    "ctx": "vlua",
+    "onDown": "controller.getControllerSafe('etk800EvAirSuspension').cyclePreset()",
+    "title": "EV Air Suspension Cycle Preset",
+    "desc": "Cycle air suspension presets (Track: TRACK / AERO DROP / KERB / PIT JACK; Street: Auto / Low / High)"
+  },
+  "etk800_ev_track_platform_toggle": {
+    "order": 13,
+    "ctx": "vlua",
+    "onDown": "controller.getControllerSafe('etk800EvAirSuspension').toggleTrackPlatform()",
+    "title": "EV Track Air Toggle Platform Mode",
+    "desc": "Switch live between ACTIVE TRACK PLATFORM (aero-heave/anti-dive/anti-squat) and PURE PNEUMATIC"
+  },
+  "etk800_ev_nose_lift_toggle": {
+    "order": 14,
+    "ctx": "vlua",
+    "onDown": "controller.getControllerSafe('etk800EvAirSuspension').toggleNoseLift()",
+    "title": "EV Front Nose Lift Toggle (+45 mm)",
+    "desc": "Toggle manual +45 mm front nose lift below 40 km/h (auto-retracts above 45 km/h)"
+  }
+}

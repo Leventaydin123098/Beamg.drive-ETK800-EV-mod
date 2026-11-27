@@ -1,0 +1,543 @@
+{
+    "generatedAtUtc":  "2026-11-20T15:53:51.9730308Z",
+    "gameVersion":  "0.40.6.0.312033",
+    "etk800ZipSha256":  "30aca360e14fae3e67a6d7d8e7e4118fb003aeafee8c853d76a86c9f0ceb93a5",
+    "etk800ZipEntryCount":  306,
+    "sharedSlotExposure":  {
+                               "etk800Zip":  [
+                                                 "vehicles/etk800/etk800_body_sedan.jbeam",
+                                                 "vehicles/etk800/etk800_body_wagon.jbeam"
+                                             ],
+                               "etkcZip":  [
+                                               "vehicles/etkc/etkc_body.jbeam"
+                                           ],
+                               "commonZip":  [
+                                                 "vehicles/common/etk/etk_dse.jbeam",
+                                                 "vehicles/common/etk/etk_engine_i4_2.0_diesel.jbeam",
+                                                 "vehicles/common/etk/etk_engine_i4_2.0_petrol.jbeam",
+                                                 "vehicles/common/etk/etk_engine_i6_3.0_diesel.jbeam",
+                                                 "vehicles/common/etk/etk_engine_i6_3.0_petrol.jbeam",
+                                                 "vehicles/common/etk/etk_engine_v8_4.4_petrol.jbeam",
+                                                 "vehicles/common/etk/etk_transmission.jbeam"
+                                             ]
+                           },
+    "sedanVsWagonKeyNodeDiffs":  {
+                                     "checkedNodeCount":  40,
+                                     "diffCount":  0,
+                                     "diffs":  [
+
+                                               ]
+                                 },
+    "measuredNodes":  {
+                          "bodyShared":  {
+                                             "f1rr":  {
+                                                          "x":  -0.83,
+                                                          "y":  -0.84,
+                                                          "z":  0.21
+                                                      },
+                                             "f1r":  {
+                                                         "x":  -0.33,
+                                                         "y":  -0.84,
+                                                         "z":  0.23
+                                                     },
+                                             "f1l":  {
+                                                         "x":  0.33,
+                                                         "y":  -0.84,
+                                                         "z":  0.23
+                                                     },
+                                             "f1ll":  {
+                                                          "x":  0.83,
+                                                          "y":  -0.84,
+                                                          "z":  0.21
+                                                      },
+                                             "f2rr":  {
+                                                          "x":  -0.84,
+                                                          "y":  -0.23,
+                                                          "z":  0.21
+                                                      },
+                                             "f2r":  {
+                                                         "x":  -0.33,
+                                                         "y":  -0.23,
+                                                         "z":  0.23
+                                                     },
+                                             "f2l":  {
+                                                         "x":  0.33,
+                                                         "y":  -0.23,
+                                                         "z":  0.23
+                                                     },
+                                             "f2ll":  {
+                                                          "x":  0.84,
+                                                          "y":  -0.23,
+                                                          "z":  0.21
+                                                      },
+                                             "f3rr":  {
+                                                          "x":  -0.84,
+                                                          "y":  0.3,
+                                                          "z":  0.21
+                                                      },
+                                             "f3r":  {
+                                                         "x":  -0.33,
+                                                         "y":  0.3,
+                                                         "z":  0.23
+                                                     },
+                                             "f3l":  {
+                                                         "x":  0.33,
+                                                         "y":  0.3,
+                                                         "z":  0.23
+                                                     },
+                                             "f3ll":  {
+                                                          "x":  0.84,
+                                                          "y":  0.3,
+                                                          "z":  0.21
+                                                      },
+                                             "f4rr":  {
+                                                          "x":  -0.84,
+                                                          "y":  0.99,
+                                                          "z":  0.21
+                                                      },
+                                             "f4r":  {
+                                                         "x":  -0.33,
+                                                         "y":  0.99,
+                                                         "z":  0.23
+                                                     },
+                                             "f4l":  {
+                                                         "x":  0.33,
+                                                         "y":  0.99,
+                                                         "z":  0.23
+                                                     },
+                                             "f4ll":  {
+                                                          "x":  0.84,
+                                                          "y":  0.99,
+                                                          "z":  0.21
+                                                      },
+                                             "f5r":  {
+                                                         "x":  -0.4,
+                                                         "y":  -0.9,
+                                                         "z":  0.62
+                                                     },
+                                             "f5l":  {
+                                                         "x":  0.4,
+                                                         "y":  -0.9,
+                                                         "z":  0.62
+                                                     },
+                                             "f7r":  {
+                                                         "x":  -0.33,
+                                                         "y":  -0.23,
+                                                         "z":  0.43
+                                                     },
+                                             "f7l":  {
+                                                         "x":  0.33,
+                                                         "y":  -0.23,
+                                                         "z":  0.43
+                                                     },
+                                             "f8r":  {
+                                                         "x":  -0.33,
+                                                         "y":  0.3,
+                                                         "z":  0.43
+                                                     },
+                                             "f8l":  {
+                                                         "x":  0.33,
+                                                         "y":  0.3,
+                                                         "z":  0.43
+                                                     },
+                                             "f9r":  {
+                                                         "x":  -0.33,
+                                                         "y":  0.99,
+                                                         "z":  0.5
+                                                     },
+                                             "f9l":  {
+                                                         "x":  0.33,
+                                                         "y":  0.99,
+                                                         "z":  0.5
+                                                     },
+                                             "f10rr":  {
+                                                           "x":  -0.42,
+                                                           "y":  -1.42,
+                                                           "z":  0.41
+                                                       },
+                                             "f10ll":  {
+                                                           "x":  0.42,
+                                                           "y":  -1.42,
+                                                           "z":  0.41
+                                                       },
+                                             "f11rr":  {
+                                                           "x":  -0.45,
+                                                           "y":  -1.92,
+                                                           "z":  0.41
+                                                       },
+                                             "f11ll":  {
+                                                           "x":  0.45,
+                                                           "y":  -1.92,
+                                                           "z":  0.41
+                                                       },
+                                             "f12rr":  {
+                                                           "x":  -0.42,
+                                                           "y":  -1.42,
+                                                           "z":  0.62
+                                                       },
+                                             "f12ll":  {
+                                                           "x":  0.42,
+                                                           "y":  -1.42,
+                                                           "z":  0.62
+                                                       },
+                                             "f13rr":  {
+                                                           "x":  -0.45,
+                                                           "y":  -1.92,
+                                                           "z":  0.62
+                                                       },
+                                             "f13ll":  {
+                                                           "x":  0.45,
+                                                           "y":  -1.92,
+                                                           "z":  0.62
+                                                       },
+                                             "r1rr":  {
+                                                          "x":  -0.61,
+                                                          "y":  1.36,
+                                                          "z":  0.54
+                                                      },
+                                             "r1":  {
+                                                        "x":  0,
+                                                        "y":  1.41,
+                                                        "z":  0.54
+                                                    },
+                                             "r1ll":  {
+                                                          "x":  0.61,
+                                                          "y":  1.36,
+                                                          "z":  0.54
+                                                      },
+                                             "r2rr":  {
+                                                          "x":  -0.56,
+                                                          "y":  1.68,
+                                                          "z":  0.3
+                                                      },
+                                             "r2ll":  {
+                                                          "x":  0.56,
+                                                          "y":  1.68,
+                                                          "z":  0.3
+                                                      },
+                                             "r3rr":  {
+                                                          "x":  -0.55,
+                                                          "y":  1.97,
+                                                          "z":  0.35
+                                                      },
+                                             "r3":  {
+                                                        "x":  0,
+                                                        "y":  1.97,
+                                                        "z":  0.29
+                                                    },
+                                             "r3ll":  {
+                                                          "x":  0.55,
+                                                          "y":  1.97,
+                                                          "z":  0.35
+                                                      }
+                                         },
+                          "radiatorSupportUpper":  {
+                                                       "f14r":  {
+                                                                    "x":  -0.775,
+                                                                    "y":  -1.35,
+                                                                    "z":  0.75
+                                                                },
+                                                       "f14l":  {
+                                                                    "x":  0.775,
+                                                                    "y":  -1.35,
+                                                                    "z":  0.75
+                                                                },
+                                                       "f15_center":  {
+                                                                          "x":  0,
+                                                                          "y":  -1.95,
+                                                                          "z":  0.835
+                                                                      },
+                                                       "f15r_sedan":  {
+                                                                          "x":  -0.4,
+                                                                          "y":  -1.93,
+                                                                          "z":  0.81
+                                                                      },
+                                                       "f15l_sedan":  {
+                                                                          "x":  0.4,
+                                                                          "y":  -1.93,
+                                                                          "z":  0.81
+                                                                      },
+                                                       "f15r_wagon":  {
+                                                                          "x":  -0.4,
+                                                                          "y":  -1.93,
+                                                                          "z":  0.82
+                                                                      },
+                                                       "f15l_wagon":  {
+                                                                          "x":  0.4,
+                                                                          "y":  -1.93,
+                                                                          "z":  0.82
+                                                                      }
+                                                   },
+                          "fuelTank":  {
+                                           "ft1":  {
+                                                       "x":  0,
+                                                       "y":  1,
+                                                       "z":  0.29
+                                                   },
+                                           "ft1l":  {
+                                                        "x":  0.3,
+                                                        "y":  1,
+                                                        "z":  0.27
+                                                    },
+                                           "ft1r":  {
+                                                        "x":  -0.3,
+                                                        "y":  1,
+                                                        "z":  0.27
+                                                    },
+                                           "ft2":  {
+                                                       "x":  0,
+                                                       "y":  0.8,
+                                                       "z":  0.27
+                                                   },
+                                           "ft2l":  {
+                                                        "x":  0.3,
+                                                        "y":  0.8,
+                                                        "z":  0.27
+                                                    },
+                                           "ft2r":  {
+                                                        "x":  -0.3,
+                                                        "y":  0.8,
+                                                        "z":  0.27
+                                                    },
+                                           "ft3":  {
+                                                       "x":  0,
+                                                       "y":  0.9,
+                                                       "z":  0.27
+                                                   },
+                                           "ft3l":  {
+                                                        "x":  0.3,
+                                                        "y":  0.9,
+                                                        "z":  0.27
+                                                    },
+                                           "ft3r":  {
+                                                        "x":  -0.3,
+                                                        "y":  0.9,
+                                                        "z":  0.27
+                                                    }
+                                       },
+                          "differentials":  {
+                                                "fdiff":  {
+                                                              "x":  0,
+                                                              "y":  -1.4,
+                                                              "z":  0.36
+                                                          },
+                                                "rdiff":  {
+                                                              "x":  0,
+                                                              "y":  1.41,
+                                                              "z":  0.26
+                                                          }
+                                            },
+                          "undertray":  {
+                                            "ut1r":  {
+                                                         "x":  -0.442,
+                                                         "y":  -1.887,
+                                                         "z":  0.23
+                                                     },
+                                            "ut1":  {
+                                                        "x":  0,
+                                                        "y":  -1.904,
+                                                        "z":  0.23
+                                                    },
+                                            "ut1l":  {
+                                                         "x":  0.442,
+                                                         "y":  -1.887,
+                                                         "z":  0.23
+                                                     },
+                                            "ut2r":  {
+                                                         "x":  -0.322,
+                                                         "y":  -1.65,
+                                                         "z":  0.195
+                                                     },
+                                            "ut2":  {
+                                                        "x":  0,
+                                                        "y":  -1.65,
+                                                        "z":  0.195
+                                                    },
+                                            "ut2l":  {
+                                                         "x":  0.322,
+                                                         "y":  -1.65,
+                                                         "z":  0.195
+                                                     },
+                                            "ut3r":  {
+                                                         "x":  -0.317,
+                                                         "y":  -1.171,
+                                                         "z":  0.185
+                                                     },
+                                            "ut3":  {
+                                                        "x":  0,
+                                                        "y":  -1.166,
+                                                        "z":  0.185
+                                                    },
+                                            "ut3l":  {
+                                                         "x":  0.317,
+                                                         "y":  -1.171,
+                                                         "z":  0.185
+                                                     }
+                                        },
+                          "dashboard":  {
+                                            "dsh1r":  {
+                                                          "x":  -0.613,
+                                                          "y":  -0.546,
+                                                          "z":  0.982
+                                                      },
+                                            "dsh1":  {
+                                                         "x":  0,
+                                                         "y":  -0.56,
+                                                         "z":  1.016
+                                                     },
+                                            "dsh1l":  {
+                                                          "x":  0.613,
+                                                          "y":  -0.546,
+                                                          "z":  0.982
+                                                      },
+                                            "dsh2r":  {
+                                                          "x":  -0.667,
+                                                          "y":  -0.476,
+                                                          "z":  0.793
+                                                      },
+                                            "dsh2":  {
+                                                         "x":  0,
+                                                         "y":  -0.476,
+                                                         "z":  0.793
+                                                     },
+                                            "dsh2l":  {
+                                                          "x":  0.667,
+                                                          "y":  -0.476,
+                                                          "z":  0.793
+                                                      },
+                                            "dsh3":  {
+                                                         "x":  0,
+                                                         "y":  -0.265,
+                                                         "z":  0.6
+                                                     },
+                                            "dsh4":  {
+                                                         "x":  0,
+                                                         "y":  0.352,
+                                                         "z":  0.6
+                                                     },
+                                            "dsh5":  {
+                                                         "x":  0.4,
+                                                         "y":  -0.364,
+                                                         "z":  0.89
+                                                     }
+                                        }
+                      },
+    "suspensionMatrix":  {
+                             "wheelbaseMeters":  2.81,
+                             "front":  {
+                                           "yMeters":  -1.4,
+                                           "zMeters":  0.33,
+                                           "standardXExpr":  "$trackoffset_F+0.26",
+                                           "wideXExpr":  "$trackoffset_F+0.29",
+                                           "wideBrakeOffsetX":  0.04,
+                                           "differentialSlot":  "etk800_differential_F",
+                                           "wheelSlot":  "wheel_F_5",
+                                           "wheeldataSlot":  "etk800_wheeldata_F",
+                                           "strutSlotStandard":  "etk800_strut_F",
+                                           "strutSlotWide":  "etk800_strut_F_wide",
+                                           "travel":  {
+                                                          "standardPrecompressionRange":  0.11,
+                                                          "liftedPrecompressionRange":  0.152,
+                                                          "softBumpShortBoundRange":  0.045,
+                                                          "hardBumpShortBoundRange":  0.075,
+                                                          "hardBumpBoundZone":  0.05,
+                                                          "hardBumpLongBoundRange":  0.08
+                                                      }
+                                       },
+                             "rear":  {
+                                          "yMeters":  1.41,
+                                          "zMeters":  0.33,
+                                          "standardXExpr":  "$trackoffset_R+0.275",
+                                          "wideXExpr":  "$trackoffset_R+0.30",
+                                          "wideBrakeOffsetX":  0.04,
+                                          "differentialSlot":  "etk800_differential_R",
+                                          "wheelSlot":  "wheel_R_5",
+                                          "wheeldataSlot":  "etk800_wheeldata_R",
+                                          "springSlotStandard":  "etk800_spring_R",
+                                          "springSlotWide":  "etk800_spring_R_wide",
+                                          "shockSlotStandard":  "etk800_shock_R",
+                                          "shockSlotWide":  "etk800_shock_R_wide",
+                                          "travel":  {
+                                                         "standardSpringPrecompression":  0.121,
+                                                         "wideTtSpringPrecompression":  0.097,
+                                                         "liftedSoftBumpShortBound":  0.015,
+                                                         "standardHardBumpShortBound":  0.08,
+                                                         "liftedHardBumpShortBound":  0.07,
+                                                         "hardBumpBoundZone":  0.05
+                                                     }
+                                      }
+                         },
+    "clearanceEnvelopes":  {
+                               "underfloorBattery_BAT01":  {
+                                                               "capacitiesKwh":  [
+                                                                                     65,
+                                                                                     85,
+                                                                                     105
+                                                                                 ],
+                                                               "xRangeMeters":  [
+                                                                                    -0.62,
+                                                                                    0.62
+                                                                                ],
+                                                               "yRangeMeters":  [
+                                                                                    -0.84,
+                                                                                    0.99
+                                                                                ],
+                                                               "zRangeMeters":  [
+                                                                                    0.2,
+                                                                                    0.32
+                                                                                ],
+                                                               "notes":  "Clears front full-lock sweep (y=-0.95), rear arch (y=+1.06), rockers (+/-0.84), and undertray lowest line (ut3 z=0.185)."
+                                                           },
+                               "compactRearBattery_BAT02":  {
+                                                                "capacitiesKwh":  [
+                                                                                      40
+                                                                                  ],
+                                                                "xRangeMeters":  [
+                                                                                     -0.52,
+                                                                                     0.52
+                                                                                 ],
+                                                                "yRangeMeters":  [
+                                                                                     0.72,
+                                                                                     1.05
+                                                                                 ],
+                                                                "zRangeMeters":  [
+                                                                                     0.26,
+                                                                                     0.44
+                                                                                 ],
+                                                                "notes":  "Matches rear-seat fueltank zone (ft1..ft3r) and clears rdiff (y=1.41) by \u003e350 mm."
+                                                            },
+                               "frunk_EXT09":  {
+                                                   "xRangeMeters":  [
+                                                                        -0.38,
+                                                                        0.38
+                                                                    ],
+                                                   "yRangeMeters":  [
+                                                                        -1.82,
+                                                                        -1
+                                                                    ],
+                                                   "zRangeMeters":  [
+                                                                        0.46,
+                                                                        0.74
+                                                                    ],
+                                                   "notes":  "Sits between f10..f13 front rails and clears front e-axle fdiff (z=0.36) underneath."
+                                               },
+                               "pointTurnTrigger_DRV09":  {
+                                                              "refNodes":  [
+                                                                               "dsh3",
+                                                                               "dsh4",
+                                                                               "dsh2"
+                                                                           ],
+                                                              "parkingBrakeRef":  {
+                                                                                      "x":  0.18,
+                                                                                      "y":  0,
+                                                                                      "z":  -0.063
+                                                                                  },
+                                                              "proposedOffset":  {
+                                                                                     "x":  0.115,
+                                                                                     "y":  -0.045,
+                                                                                     "z":  -0.063
+                                                                                 },
+                                                              "notes":  "Center-console trigger adjacent to parkingBrake in dsh3/dsh4/dsh2 reference frame."
+                                                          }
+                           }
+}

@@ -1,0 +1,531 @@
+:root {
+  --mode-color: #238BE6;
+  --regen-color: #06B6D4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 1024px;
+  height: 512px;
+  overflow: hidden;
+  background: #060910;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: #F8FAFC;
+}
+
+.cockpit {
+  position: relative;
+  width: 1024px;
+  height: 512px;
+  background: radial-gradient(ellipse at 50% 45%, #11192A 0%, #070B13 65%, #04060A 100%);
+  border-top: 4px solid var(--mode-color);
+}
+
+/* Center Core (340..684 = unobstructed beneath top flat arch down above wheel column) */
+.center-col {
+  position: absolute;
+  left: 340px;
+  top: 26px;
+  width: 344px;
+  height: 406px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px 8px 10px;
+}
+
+.top-indicators {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.turn-ind {
+  font-size: 26px;
+  font-weight: 900;
+  color: rgba(34, 197, 94, 0.14);
+  width: 30px;
+  text-align: center;
+}
+
+.turn-ind.is-on {
+  color: #22C55E;
+}
+
+.mode-banner {
+  flex: 1;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+  color: #FFFFFF;
+  background: var(--mode-color);
+  border-radius: 6px;
+  padding: 5px 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.speed-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.92;
+  margin-top: 4px;
+}
+
+.speed-val {
+  font-size: 148px;
+  font-weight: 900;
+  letter-spacing: -4px;
+  color: #FFFFFF;
+}
+
+.speed-unit {
+  font-size: 28px;
+  font-weight: 700;
+  color: #94A3B8;
+  margin-top: 4px;
+}
+
+.gear-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 6px 18px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 2px solid rgba(148, 163, 184, 0.25);
+}
+
+.gear-item {
+  font-size: 26px;
+  font-weight: 800;
+  color: #475569;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.gear-item.is-active {
+  font-size: 40px;
+  color: #FFFFFF;
+  background: var(--mode-color);
+  padding: 2px 12px;
+}
+
+.gear-item.is-b-active {
+  font-size: 40px;
+  color: #ECFEFF;
+  background: var(--regen-color);
+  padding: 2px 12px;
+}
+
+.status-alert {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  color: #38BDF8;
+  min-height: 30px;
+  text-align: center;
+}
+
+.status-alert.is-launch {
+  color: #FACC15;
+}
+
+.status-alert.is-critical {
+  color: #EF4444;
+}
+
+.footer-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: #CBD5E1;
+  padding: 0 4px;
+}
+
+.park-ind {
+  font-size: 20px;
+  font-weight: 900;
+  color: #EF4444;
+}
+
+/* Side Wings (tucked cleanly inside sloped left/right arches: y >= 186, x in [108..330] & [694..916]) */
+.wing {
+  position: absolute;
+  top: 186px;
+  width: 222px;
+  height: 268px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: rgba(15, 23, 42, 0.65);
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.wing-left {
+  left: 108px;
+  border-left: 4px solid #22C55E;
+}
+
+.wing-right {
+  left: 694px;
+  border-right: 4px solid var(--mode-color);
+}
+
+.panel-label {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: #94A3B8;
+}
+
+.soc-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.soc-pct {
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1;
+  color: #FFFFFF;
+}
+
+.bat-kwh {
+  font-size: 20px;
+  font-weight: 700;
+  color: #94A3B8;
+}
+
+.soc-track {
+  width: 100%;
+  height: 14px;
+  border-radius: 7px;
+  background: rgba(148, 163, 184, 0.24);
+  overflow: hidden;
+}
+
+.soc-fill {
+  width: 100%;
+  height: 100%;
+  background: #22C55E;
+}
+
+.soc-fill.is-warn {
+  background: #F59E0B;
+}
+
+.soc-fill.is-low {
+  background: #EF4444;
+}
+
+.range-val {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+  color: #E2E8F0;
+}
+
+.therm-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.therm-pill {
+  flex: 1;
+  font-size: 20px;
+  font-weight: 800;
+  text-align: center;
+  padding: 4px 2px;
+  border-radius: 5px;
+  background: rgba(34, 197, 94, 0.16);
+  color: #86EFAC;
+}
+
+.therm-pill.is-warm {
+  background: rgba(245, 158, 11, 0.22);
+  color: #FDE047;
+}
+
+.therm-pill.is-hot {
+  background: rgba(239, 68, 68, 0.28);
+  color: #FCA5A5;
+}
+
+.big-pill {
+  width: 100%;
+  text-align: center;
+  font-size: 23px;
+  font-weight: 900;
+  padding: 6px 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.air-pill {
+  background: rgba(56, 189, 248, 0.18);
+  border: 2px solid rgba(56, 189, 248, 0.50);
+  color: #BAE6FD;
+}
+
+.regen-pill {
+  background: rgba(6, 182, 212, 0.20);
+  border: 2px solid rgba(6, 182, 212, 0.55);
+  color: #67E8F9;
+}
+
+.power-hero {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 1;
+}
+
+.power-num {
+  font-size: 54px;
+  font-weight: 900;
+  color: var(--mode-color);
+}
+
+.power-num.is-regen {
+  color: var(--regen-color);
+}
+
+.power-unit {
+  font-size: 26px;
+  font-weight: 800;
+  color: #94A3B8;
+}
+
+.power-bar-wrap {
+  width: 100%;
+}
+
+.power-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.lbl-chg { color: #06B6D4; }
+.lbl-zero { color: #CBD5E1; }
+.lbl-pwr { color: #F8FAFC; }
+
+.power-track {
+  position: relative;
+  width: 100%;
+  height: 24px;
+  background: rgba(148, 163, 184, 0.20);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.power-half {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.power-half-left {
+  width: 34%;
+  justify-content: flex-end;
+  background: rgba(6, 182, 212, 0.10);
+}
+
+.power-center-tick {
+  width: 3px;
+  height: 100%;
+  background: #F8FAFC;
+}
+
+.power-half-right {
+  width: 66%;
+  justify-content: flex-start;
+}
+
+.bar-chg {
+  width: 0%;
+  height: 100%;
+  background: #06B6D4;
+}
+
+.bar-pwr {
+  width: 0%;
+  height: 100%;
+  background: var(--mode-color);
+}
+
+.status-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: space-between;
+}
+
+.mini-pill {
+  font-size: 20px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: rgba(148, 163, 184, 0.16);
+  color: #CBD5E1;
+}
+
+.mini-pill.is-active {
+  background: rgba(245, 158, 11, 0.28);
+  color: #FDE047;
+}
+
+.mini-pill.is-off {
+  background: rgba(239, 68, 68, 0.22);
+  color: #FCA5A5;
+}
+
+.mini-pill.is-aero-active {
+  background: rgba(16, 185, 129, 0.24);
+  color: #6EE7B7;
+}
+
+.mini-pill.is-aero-brk {
+  background: rgba(244, 63, 94, 0.28);
+  color: #FDA4AF;
+}
+
+.mini-pill.is-hidden {
+  display: none;
+}
+
+.status-alert.is-pit {
+  color: #F59E0B;
+}
+
+.mini-pill.is-pit {
+  background: rgba(245, 158, 11, 0.30);
+  color: #FDE047;
+}
+
+.power-cap-tag {
+  display: none;
+  margin-left: auto;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(239, 68, 68, 0.25);
+  border: 1px solid #EF4444;
+  color: #FCA5A5;
+}
+
+.power-cap-tag.is-on {
+  display: inline-block;
+}
+
+.power-num.is-capped {
+  color: #F87171;
+}
+
+.power-track.is-capped {
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.75);
+}
+
+.track-row {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.cockpit.is-track .track-row {
+  display: flex;
+}
+
+.cockpit.is-track .soc-pct,
+.cockpit.is-track .power-num {
+  font-size: 44px;
+}
+
+.cockpit.is-track .range-val {
+  font-size: 27px;
+}
+
+.cockpit.is-track .big-pill {
+  font-size: 20px;
+  padding: 5px 6px;
+}
+
+.cockpit.is-track .mini-pill {
+  font-size: 17px;
+  padding: 2px 6px;
+}
+
+.cockpit.is-track #aeroTag {
+  display: none;
+}
+
+.cockpit.is-track .therm-pill {
+  font-size: 17px;
+  padding: 3px 2px;
+}
+
+.cockpit.is-track .track-pill {
+  font-size: 15px;
+  padding: 3px 3px;
+}
+
+.track-pill {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 900;
+  text-align: center;
+  padding: 3px 4px;
+  border-radius: 5px;
+  background: rgba(148, 163, 184, 0.16);
+  color: #E2E8F0;
+  white-space: nowrap;
+}
+
+.track-pill.is-hidden {
+  display: none;
+}
+
+.track-pill.is-drs {
+  background: rgba(16, 185, 129, 0.28);
+  color: #6EE7B7;
+}
+
+.track-pill.is-brk {
+  background: rgba(244, 63, 94, 0.32);
+  color: #FDA4AF;
+}
+
+.track-pill.is-df {
+  background: rgba(56, 189, 248, 0.20);
+  color: #BAE6FD;
+}

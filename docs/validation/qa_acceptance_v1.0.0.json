@@ -1,0 +1,118 @@
+{
+    "generatedAtUtc":  "2026-11-27T21:41:12.4277797Z",
+    "version":  "1.0.0",
+    "level":  "smallgrid",
+    "status":  "PASSED",
+    "beamngLogErrors":  [
+
+                        ],
+    "gates":  {
+                  "QA-07":  {
+                                "trackAir":  {
+                                                 "ok":  true,
+                                                 "brokenBeams":  0,
+                                                 "peakVertG":  2.0114245884344,
+                                                 "evAirActive":  1,
+                                                 "brokenWheels":  0,
+                                                 "config":  "vehicles/etk800/kurzschluss_500.pc",
+                                                 "minBatteryWorldZ":  0.0754256756627,
+                                                 "restBatteryWorldZ":  0.18517002581663
+                                             },
+                                "streetAir":  {
+                                                  "ok":  true,
+                                                  "brokenBeams":  0,
+                                                  "peakVertG":  2.1615616962037,
+                                                  "evAirActive":  1,
+                                                  "brokenWheels":  0,
+                                                  "config":  "vehicles/etk800/rennspecht_8eR_quad.pc",
+                                                  "minBatteryWorldZ":  0.054461922089104,
+                                                  "restBatteryWorldZ":  0.18219456222455
+                                              },
+                                "status":  "PASSED"
+                            },
+                  "QA-08":  {
+                                "freshSpawn1":  {
+                                                    "airKneel":  0,
+                                                    "airNoseLift":  0,
+                                                    "airPreset":  "auto",
+                                                    "driveMode":  "comfort"
+                                                },
+                                "afterSetSportHigh":  {
+                                                          "airKneel":  0,
+                                                          "airNoseLift":  0,
+                                                          "airPreset":  "high",
+                                                          "driveMode":  "sport"
+                                                      },
+                                "freshSpawn2":  {
+                                                    "airKneel":  0,
+                                                    "airNoseLift":  0,
+                                                    "airPreset":  "auto",
+                                                    "driveMode":  "comfort"
+                                                },
+                                "afterCtrlRReload":  {
+                                                         "airKneel":  0,
+                                                         "airNoseLift":  0,
+                                                         "airPreset":  "high",
+                                                         "driveMode":  "sport"
+                                                     },
+                                "afterResetPhysics":  {
+                                                          "airKneel":  0,
+                                                          "airNoseLift":  0,
+                                                          "airPreset":  "high",
+                                                          "driveMode":  "sport"
+                                                      },
+                                "status":  "PASSED"
+                            },
+                  "QA-09":  {
+                                "conversion":  {
+                                                   "evMotorCount":  1,
+                                                   "evHasRearMotor":  1,
+                                                   "evHasFrontMotor":  0,
+                                                   "evBatteryKwh":  64.999811909714,
+                                                   "brokenBeams":  0,
+                                                   "topology":  "RWD_SINGLE",
+                                                   "evDriveMode":  "comfort"
+                                               },
+                                "parkCheck":  {
+                                                  "gear":  "P",
+                                                  "maxAbsMotorTorqueNm":  0
+                                              },
+                                "peakFwdKmh":  45.800751428595,
+                                "minSignedSpeedMs":  -3.1486596896276,
+                                "status":  "PASSED"
+                            },
+                  "QA-05":  {
+                                "neutral":  {
+                                                "ok":  true,
+                                                "gear":  "N",
+                                                "maxMotorFriction":  0,
+                                                "posDriftM":  0.0038498036443791,
+                                                "maxAngVelRadS":  0.0022108582779765,
+                                                "maxSpeedMs":  0.033639398405862,
+                                                "maxTorqueCoef":  0,
+                                                "maxAbsMotorTorqueNm":  0
+                                            },
+                                "freshSpawnKneel":  0,
+                                "park":  {
+                                             "ok":  true,
+                                             "gear":  "P",
+                                             "maxMotorFriction":  0,
+                                             "posDriftM":  1.6175715386917E-05,
+                                             "maxAngVelRadS":  0.00057272060075775,
+                                             "maxSpeedMs":  0.00062008145945989,
+                                             "maxTorqueCoef":  0,
+                                             "maxAbsMotorTorqueNm":  0
+                                         },
+                                "status":  "PASSED"
+                            },
+                  "QA-06":  {
+                                "peakSpeedKmh":  309.42749785676,
+                                "maxAbsTvDiff":  0,
+                                "maxHeadingDriftDeg":  1.2630144101294,
+                                "maxLateralDeviationM":  2.7928375344054,
+                                "brokenBeams":  0,
+                                "status":  "PASSED",
+                                "maxAbsSteer":  0.025
+                            }
+              }
+}

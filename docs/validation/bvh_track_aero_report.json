@@ -1,0 +1,30 @@
+{
+  "status": "PASSED",
+  "meshCount": 6,
+  "totalOverlaps": 0,
+  "splitterNormalMismatch": 0,
+  "checkedRefs": [
+    "etk800_body",
+    "etk800_body_sedan",
+    "etk800_ev_battery_105_mesh",
+    "etk800_ev_battery_40_mesh",
+    "etk800_ev_battery_65_mesh",
+    "etk800_ev_battery_85_mesh",
+    "etk800_ev_eaxle_F_dual_mesh",
+    "etk800_ev_eaxle_F_single_mesh",
+    "etk800_ev_motor_F_100_mesh",
+    "etk800_ev_motor_F_250_mesh",
+    "etk800_ev_motor_F_dual_200_mesh",
+    "etk800_ev_motor_F_dual_500_mesh",
+    "etk800_hood",
+    "etk800_hood_sport",
+    "etk800_radiator",
+    "etk800_radsupport",
+    "etk800_steeringbox",
+    "etk800_strutbrace_F",
+    "etk800_strutbrace_F_extra",
+    "etk800_subframe_F",
+    "etk800_subframe_F_wide"
+  ],
+  "overlaps": {}
+}
