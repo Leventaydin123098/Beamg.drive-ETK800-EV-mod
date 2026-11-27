@@ -40,3 +40,13 @@
 - **Araç / Hazır Preset ve Uygun Versiyon Kuralı:** Araç ve hazır `.pc` preset seçimi kullanılır. Seçilen aracın/presetin aktif aero parçalarını taşıyan **uygun versiyonu** (ör. `Interceptor` → `interceptor ev.pc`, `rennspecht_8eR_quad.pc`, `848xe_quad_400.pc`) kullanılır. Uygun versiyon yoksa oyun başlatılmaz; kullanıcıya uygun versiyonun oluşturulup oluşturulmayacağı veya başka bir işlem yapılıp yapılmayacağı sorulur (`exit 3` / `ACTION_REQUIRED`).
 - **Remote 2 MB Sınırı (`< 2097152` byte):** Remote üzerinden açılabilmesi için tüm ekran görüntüleri otomatik olarak `HighQualityBicubic` ile `2097152` byte sınırının altına düşürülür ve boyutları doğrulanır.
 - **Konfigürasyon Önizleme Fotoğrafları (`QA-13`, `scripts/capture_config_thumbnails.ps1`):** Araç menüsü thumbnail fotoğrafları BeamNG 0.40 resmi stüdyo haritası **`showroom_v2_lighting_simple`** ve `util_screenshotCreator` pipeline'ı (`procedural` kadraj, `800x448` `.jpg`, `3x` supersampling) ile çekilir. Resmi mod konfigürasyonlarının `.jpg` çıktıları `src/vehicles/etk800/` içine konup `validate_mod.mjs` + `install_mod.ps1 -Apply` ile kurulur; kişisel konfigürasyonların (`interceptor ev.jpg` vb.) fotoğrafları kural `P15` gereği yalnızca `BeamNG.drive\current\vehicles\etk800\` içinde kalır.
+
+
+## Graphify (kod haritası)
+- Mimari / dosya ilişkisi / 'bu fonksiyon nerede kullanılıyor' sorularında önce `graphify-out/GRAPH_REPORT.md` ve `graphify-out/graph.json` dosyalarına bak (`graphify query "soru"`), gerekirse sonra grep/dosya okuma yap.
+- Kod büyük ölçüde değişirse grafiği `/graphify . --update` ile güncelle. `backups/` klasörü `.graphifyignore` ile hariç tutulur.
+
+## Otomatik commit
+- Anlamlı bir iş bitince (özellik, hata düzeltmesi, doküman güncellemesi) ve testler/doğrulama geçtikten sonra değişiklikleri kendiliğinden commit'le: `git add -A` sonra `git commit -m "kısa, açıklayıcı mesaj"`.
+- Commit'ten önce `git status` ile kontrol et. `node_modules/`, `backups/` ve `graphify-out/cache/` commit'e girmemeli (`.gitignore` içinde).
+- Yarım kalmış veya doğrulanmamış işi commit'leme. `push`, `reset --hard` veya `--force` gibi geri alınması zor komutları kullanıcı istemeden çalıştırma.
