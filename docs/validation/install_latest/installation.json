@@ -1,35 +1,35 @@
 {
-    "installedAtUtc":  "2026-11-27T21:48:36.2286322Z",
+    "installedAtUtc":  "2026-11-28T13:22:08.1220852Z",
     "modName":  "etk800_ev",
     "targetDir":  "C:\\Users\\Levent\\AppData\\Local\\BeamNG\\BeamNG.drive\\current\\mods\\unpacked\\etk800_ev",
-    "backupDir":  "C:\\Users\\Levent\\.gemini\\antigravity\\scratch\\etk800_ev\\backups\\etk800_ev_20261128_004834",
+    "backupDir":  "C:\\Users\\Levent\\.gemini\\antigravity\\scratch\\etk800_ev\\backups\\etk800_ev_20261128_162206",
     "fileCount":  76,
     "sha256Verified":  true,
     "files":  [
                   {
                       "relativePath":  "lua/vehicle/controller/etk800EvActiveAero.lua",
-                      "sizeBytes":  62851,
-                      "sha256":  "6b458054118a3f3aeaaeade007715a1ad4dbf4513d8ed8c45ceaa2a993293521"
+                      "sizeBytes":  64071,
+                      "sha256":  "cb94aa08a52afa9b85d01b5e2cf8088b5ae0fecf842237605f5c6192c858cd59"
                   },
                   {
                       "relativePath":  "lua/vehicle/controller/etk800EvAirSuspension.lua",
-                      "sizeBytes":  58291,
-                      "sha256":  "1d7fd94d800d1b569f5ce40705841acba161d7f1c19acd746a4f7a88cd7f6a40"
+                      "sizeBytes":  61261,
+                      "sha256":  "b054732cbc47400ebf4efb80461fc71e6eb60e67ef198a6f7fd0966aca39714e"
                   },
                   {
                       "relativePath":  "lua/vehicle/controller/etk800EvDrive.lua",
-                      "sizeBytes":  16241,
-                      "sha256":  "24fd09b2d5126a4a88b8552bd06897f2ae8a676f4b03cc6b02d461cbfb730e4f"
+                      "sizeBytes":  17543,
+                      "sha256":  "028f14f7b593a734288bcef0d29287a86d6faa0de2cb270b5a0602e8cee97776"
                   },
                   {
                       "relativePath":  "lua/vehicle/controller/etk800EvDriveModes.lua",
-                      "sizeBytes":  24954,
-                      "sha256":  "e539366be8b245fa14239b96a991f721e2d3fd02bb28cd4555ae83b4ae82e5bb"
+                      "sizeBytes":  27922,
+                      "sha256":  "7d0f3b992480d6acebc6ae9ed01221d1bbac5a79d46b46129afe97e376d16166"
                   },
                   {
                       "relativePath":  "lua/vehicle/controller/etk800EvRegenBrake.lua",
-                      "sizeBytes":  21380,
-                      "sha256":  "ff2803f9da5e36b82e0fe6bea2236c089c8a2bff78e86ab6d4195ec79d18e52c"
+                      "sizeBytes":  20588,
+                      "sha256":  "f4a1c014b408395af4788347d5658e257eb610ffcd40d756ba152f17eb69efee"
                   },
                   {
                       "relativePath":  "lua/vehicle/controller/etk800EvSound.lua",
@@ -43,13 +43,13 @@
                   },
                   {
                       "relativePath":  "lua/vehicle/controller/etk800EvTractionTV.lua",
-                      "sizeBytes":  29893,
-                      "sha256":  "108edd19bb93307021504301f41da0e64bf1826eafaaa690cfc975fcdad3be96"
+                      "sizeBytes":  29894,
+                      "sha256":  "2076d46b295faccbdb9ca7967a56213fee36d8af88772226a4df9ea4af32e647"
                   },
                   {
                       "relativePath":  "vehicles/etk800/840e_sedan_RWD.jpg",
-                      "sizeBytes":  27331,
-                      "sha256":  "03b590ded8962d950679c55d60cec486b6509798f2f203f0f2356c59f4f3dd0b"
+                      "sizeBytes":  27535,
+                      "sha256":  "c83058b600a63ec3571440c2c92e6d2e01dee8bfd5705bc3dc2d5c20b474fb25"
                   },
                   {
                       "relativePath":  "vehicles/etk800/840e_sedan_RWD.pc",
@@ -58,68 +58,68 @@
                   },
                   {
                       "relativePath":  "vehicles/etk800/840xe_sedan_AWD.jpg",
-                      "sizeBytes":  29478,
-                      "sha256":  "a05c4a55153b888af23510dd6a72a2fadbd8dbaaa396ccdcb4cb4600f2497d8c"
+                      "sizeBytes":  29660,
+                      "sha256":  "e4df8a4e23a2aff723f9c75de3c3f1aff4f0562c5fe1ba3f196ca476093b906a"
                   },
                   {
                       "relativePath":  "vehicles/etk800/840xe_sedan_AWD.pc",
-                      "sizeBytes":  4912,
-                      "sha256":  "8826987540191f896e5cadefc5a9cbbffa1fda80e2ff5ef6166106d0614ab4cc"
+                      "sizeBytes":  4911,
+                      "sha256":  "5155dea263a7f4238a0752faf0c5a53cb94e0b0b5d23ec207e36b08385eb168a"
                   },
                   {
                       "relativePath":  "vehicles/etk800/848xe_quad_400.jpg",
-                      "sizeBytes":  29297,
-                      "sha256":  "c7214a1ffd0d6147e384640c2a7836eb775bd17c7996c9edb093acb05beaf836"
+                      "sizeBytes":  29514,
+                      "sha256":  "2b9c52accf7f14ea6d446a804c501107c50c649680fe507caeeab5c7f4db104b"
                   },
                   {
                       "relativePath":  "vehicles/etk800/848xe_quad_400.pc",
-                      "sizeBytes":  4924,
-                      "sha256":  "27573cd2cfd8f4238fb7dc4e8a33d026190242b7dd74e2c150edd04f4e3599be"
+                      "sizeBytes":  5050,
+                      "sha256":  "464b82701833eed4d6a48640501b132bfe3d6bf236d216c91f132aea2f2c00af"
                   },
                   {
                       "relativePath":  "vehicles/etk800/850e_wagon_RWD.jpg",
-                      "sizeBytes":  27236,
-                      "sha256":  "452990558b6fdde4f3b4cf09b7f388417220b9e083cf955af12da9fd7c1009fc"
+                      "sizeBytes":  27625,
+                      "sha256":  "614d3300abb428aaa20b648d22bc6c5d2cf7de184e414c3a0342ecebd143f678"
                   },
                   {
                       "relativePath":  "vehicles/etk800/850e_wagon_RWD.pc",
-                      "sizeBytes":  4810,
-                      "sha256":  "efadabb1aed77df27798a5dea9c964f6530c57e205db00037773c7fc3051ede8"
+                      "sizeBytes":  4778,
+                      "sha256":  "18aa419d24d9e89fb68d6d155e55998466a4d4db4968657d8064f8e170552788"
                   },
                   {
                       "relativePath":  "vehicles/etk800/850xce_cross.jpg",
-                      "sizeBytes":  28578,
-                      "sha256":  "7a807825f456bdacb199e9296ff0c211068440bf7faae5fe5d0f76d8fd811a7a"
+                      "sizeBytes":  28799,
+                      "sha256":  "2e40dc3354c0ded9fdd4e6bc9556878ed4f4b61cdcb3396865e1c39d493488ca"
                   },
                   {
                       "relativePath":  "vehicles/etk800/850xce_cross.pc",
-                      "sizeBytes":  5108,
-                      "sha256":  "81ef333a94e084fc9c74aa8bfd24b6a510f79753d610cbf54f680b1252b82cdf"
+                      "sizeBytes":  5043,
+                      "sha256":  "55579dde51ff91f685926dc9e1ec38a17c12a570100125c7913472144354c49b"
                   },
                   {
                       "relativePath":  "vehicles/etk800/850xe_wagon_AWD.jpg",
-                      "sizeBytes":  26940,
-                      "sha256":  "bab42c3119a4359bf62593dd61e8148bb4e09f136140f3a12b2145c9bb6c19c2"
+                      "sizeBytes":  26913,
+                      "sha256":  "873c423101272b7be837823a5bdb03d61bee4f8d0649e272d6df6f2164f1f3f8"
                   },
                   {
                       "relativePath":  "vehicles/etk800/850xe_wagon_AWD.pc",
-                      "sizeBytes":  5031,
-                      "sha256":  "f88162da81544cc132effd871375ff86329facc477abccb6d2b9cb6b38440b65"
+                      "sizeBytes":  4998,
+                      "sha256":  "3bd157203d17e2b99a78ed68b5a776bef04db2b3595a9cd9d0e852837b3c0348"
                   },
                   {
                       "relativePath":  "vehicles/etk800/854e_police_eu.jpg",
-                      "sizeBytes":  33744,
-                      "sha256":  "d9cfcb67ace5a544b3c0219d7d8a9d4aa2a7c832f75d0348c4b22e99b9ee698b"
+                      "sizeBytes":  33806,
+                      "sha256":  "9a5f995a7b71c303d7934ab73475f422dfaab58a122489dab42457783ae487fd"
                   },
                   {
                       "relativePath":  "vehicles/etk800/854e_police_eu.pc",
-                      "sizeBytes":  5307,
-                      "sha256":  "2101ca0dd5327c961a133d883527e7771cfe9d2cc9b40378060b80977f40ce4d"
+                      "sizeBytes":  5243,
+                      "sha256":  "8c519a6fb7114bfb5fd263fe917667f0aeae5248edd7e13b03b5c0f353169dd0"
                   },
                   {
                       "relativePath":  "vehicles/etk800/858e_drift_EV.jpg",
-                      "sizeBytes":  29391,
-                      "sha256":  "ebba19a7d40b4716a8b432a37f3f59e9f3612a1571fc8ae947d805c93bd7c0d8"
+                      "sizeBytes":  29864,
+                      "sha256":  "b4d41eb715ea05810a9e443d502bbd178eeea338709764680af2db3b18c975f4"
                   },
                   {
                       "relativePath":  "vehicles/etk800/858e_drift_EV.pc",
@@ -128,8 +128,8 @@
                   },
                   {
                       "relativePath":  "vehicles/etk800/etk800_ev_active_aero.dae",
-                      "sizeBytes":  4413022,
-                      "sha256":  "804fcd30516e83dabb3738795c61d9089d0e4850c441fca56b043269be290475"
+                      "sizeBytes":  4412643,
+                      "sha256":  "896d7d8655fa7b187ee3a36ddcf56d5097ab28eb2e7bbb597f89ba21966ad5be"
                   },
                   {
                       "relativePath":  "vehicles/etk800/etk800_ev_active_aero_F.jbeam",
@@ -138,13 +138,13 @@
                   },
                   {
                       "relativePath":  "vehicles/etk800/etk800_ev_active_aero_R.jbeam",
-                      "sizeBytes":  26187,
-                      "sha256":  "c2c5ac56aa3e9c2731e3255ecb00d37278131c9c67fec1752130f65058638237"
+                      "sizeBytes":  26185,
+                      "sha256":  "d434127b4c03ae1f972ad988ff40a72f872a8d42446bb838aa5a26d26fb11a06"
                   },
                   {
                       "relativePath":  "vehicles/etk800/etk800_ev_airsuspension.jbeam",
                       "sizeBytes":  26492,
-                      "sha256":  "d465ee0dc20c91b0556ab66ab53c273431e3ada5686c36677da19a6fa5c5a80f"
+                      "sha256":  "f438b3242b37e749acfd7e3024e202c7e13f3ebf7af8d228d555b22a5191bdf4"
                   },
                   {
                       "relativePath":  "vehicles/etk800/etk800_ev_batteries.jbeam",
@@ -218,8 +218,8 @@
                   },
                   {
                       "relativePath":  "vehicles/etk800/etk800_ev_motors.jbeam",
-                      "sizeBytes":  25026,
-                      "sha256":  "4a376feac2f93b8cf224df0847620237071c2f4824bdf615fa64c13741f79d86"
+                      "sizeBytes":  37567,
+                      "sha256":  "56f84e8a1d305b351b2880993a20d0d2998fe9e2ee29a0a03082dc58d2efcb7d"
                   },
                   {
                       "relativePath":  "vehicles/etk800/etk800_ev_parts.materials.json",
@@ -234,7 +234,7 @@
                   {
                       "relativePath":  "vehicles/etk800/etk800_ev_swaybars.jbeam",
                       "sizeBytes":  16907,
-                      "sha256":  "ac12b8244f33468ad946d3d5630c36b0b7223918e346de27ddfb53d7cd8feabd"
+                      "sha256":  "aaceda36363414471f459aed996a81ad80f4342f59433e2a622cf50c104fbd5e"
                   },
                   {
                       "relativePath":  "vehicles/etk800/etk800_ev_track_aero.dae",
@@ -278,13 +278,13 @@
                   },
                   {
                       "relativePath":  "vehicles/etk800/info_840xe_sedan_AWD.json",
-                      "sizeBytes":  698,
-                      "sha256":  "b926fa4b046a5a821f6e7a1f277f4fd6b89d3cae5e471a67a6b4fe89cf212cde"
+                      "sizeBytes":  739,
+                      "sha256":  "22926278bd110afd1c89bbd22dccd10c8863db4c4f46d4a5e012fea6ffca4cde"
                   },
                   {
                       "relativePath":  "vehicles/etk800/info_848xe_quad_400.json",
-                      "sizeBytes":  721,
-                      "sha256":  "8266c4c1d2825f20997c013a8bb85b1ec0787afd1ef25983d931660ea8130c58"
+                      "sizeBytes":  776,
+                      "sha256":  "041b55e14000f0d61014ade4147a60aefb3b55ec5683aa0e6297d97ceb594a78"
                   },
                   {
                       "relativePath":  "vehicles/etk800/info_850e_wagon_RWD.json",
@@ -293,18 +293,18 @@
                   },
                   {
                       "relativePath":  "vehicles/etk800/info_850xce_cross.json",
-                      "sizeBytes":  719,
-                      "sha256":  "5f9094476e5f15ca8956929f6b6f91889d0c2531fb7be717eb60ed7a559e0fb8"
+                      "sizeBytes":  756,
+                      "sha256":  "e20080e10f5f746d9a388735e1222cf572a76c3da5d4b3c8236500defe25fec9"
                   },
                   {
                       "relativePath":  "vehicles/etk800/info_850xe_wagon_AWD.json",
-                      "sizeBytes":  740,
-                      "sha256":  "5178a69ba2e5948273095d7c2f665ce4bbdd4cbc0d3fe04290ebdd713ed99fc7"
+                      "sizeBytes":  781,
+                      "sha256":  "e67dd650a4c6876c9313109727721da320b615d73ff5713ee079af0e3f64b952"
                   },
                   {
                       "relativePath":  "vehicles/etk800/info_854e_police_eu.json",
-                      "sizeBytes":  740,
-                      "sha256":  "109c1b4ab19cd86fef94f4f1613eeddd1347a52e52731def2b71132cd97c42c8"
+                      "sizeBytes":  789,
+                      "sha256":  "ac5a4a4843696e9a41eaf561fa3ab6a18ae481cec17095e40ef2a5d27aa7b312"
                   },
                   {
                       "relativePath":  "vehicles/etk800/info_858e_drift_EV.json",
@@ -318,8 +318,8 @@
                   },
                   {
                       "relativePath":  "vehicles/etk800/info_rennspecht_8eR_quad.json",
-                      "sizeBytes":  743,
-                      "sha256":  "03f1639ff8d9e71ff2d2fa0bcc4fa17d87ff950ef61bde08cf48277071284989"
+                      "sizeBytes":  781,
+                      "sha256":  "f35c23912eea4edb9efe15dea1745e7e18857cec4e66c48297bec51f3c315c8d"
                   },
                   {
                       "relativePath":  "vehicles/etk800/input_actions_etk800_ev.json",
@@ -328,23 +328,23 @@
                   },
                   {
                       "relativePath":  "vehicles/etk800/kurzschluss_500.jpg",
-                      "sizeBytes":  35075,
-                      "sha256":  "feb6298e7c12bca6f43c22396d108c1fa4a0bb68defd7e56afb8a5c9e0bc087d"
+                      "sizeBytes":  34925,
+                      "sha256":  "32254c9192141bc3430deedf43712367a12681244b65a9972055d0fa95709781"
                   },
                   {
                       "relativePath":  "vehicles/etk800/kurzschluss_500.pc",
                       "sizeBytes":  5720,
-                      "sha256":  "af331563b07e88a3c550481a0f60d7ca71105527d0648432115914db6a9f232a"
+                      "sha256":  "343d3f1201212e4bb3584189f13fb9d24ae354e84eac33966d8fc6c21ce8e788"
                   },
                   {
                       "relativePath":  "vehicles/etk800/rennspecht_8eR_quad.jpg",
-                      "sizeBytes":  29483,
-                      "sha256":  "9095da0ee9aa3c83959249eb1eb65d7999cef890fdae668ca609da6d865088bd"
+                      "sizeBytes":  29326,
+                      "sha256":  "d43fca693341ce96803118137befe4dd742193b2c5e4c336034cf57a26c3f16a"
                   },
                   {
                       "relativePath":  "vehicles/etk800/rennspecht_8eR_quad.pc",
-                      "sizeBytes":  5065,
-                      "sha256":  "ebdd65b84a8880e9cf1674b8dd6e81466b2f9cd778743346450e832f489deb05"
+                      "sizeBytes":  5181,
+                      "sha256":  "c8b1fdafce9afef50988dad601bf9c8002e976059b7342366b92ab4ad3f4677f"
                   },
                   {
                       "relativePath":  "vehicles/etk800/textures/etk800_ev_carbon_b.color.png",

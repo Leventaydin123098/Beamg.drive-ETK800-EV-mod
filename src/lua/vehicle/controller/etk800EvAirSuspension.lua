@@ -13,8 +13,8 @@ local clamp = clamp
 
 local PRESETS = {
   auto = { key = "auto", name = "Auto", order = 1 },
-  low  = { key = "low",  name = "Low",  offsetMm = -25, order = 2 },
-  high = { key = "high", name = "High", offsetMm = 40, xcOffsetMm = 55, maxSpeedMs = 22.222, order = 3 }
+  low  = { key = "low",  name = "Low",  offsetMm = -15, order = 2 },
+  high = { key = "high", name = "High", offsetMm = 45, xcOffsetMm = 55, maxSpeedMs = 22.222, order = 3 }
 }
 local PRESET_ORDER = { "auto", "low", "high" }
 
@@ -35,12 +35,12 @@ local BLADE_POS_MIN = 1
 local BLADE_POS_MAX = 5
 
 local MODE_HEIGHT_MM = {
-  comfort        = 8,
-  eco            = -8,
-  sport          = -15,
-  race           = -24,
+  comfort        = 6,
+  eco            = 0,
+  sport          = -8,
+  race           = -12,
   gravel         = 32,
-  off            = -18,
+  off            = -10,
   track_balanced = -24,
   track_corner   = -24,
   track_straight = -26,
@@ -48,21 +48,21 @@ local MODE_HEIGHT_MM = {
 }
 
 local MODE_HIGHWAY_DROP = {
-  comfort        = { dropMm = -8,  onSpeedMs = 23.611, offSpeedMs = 19.444 },
-  eco            = { dropMm = -12, onSpeedMs = 23.611, offSpeedMs = 19.444 },
-  sport          = { dropMm = -8,  onSpeedMs = 33.333, offSpeedMs = 27.778 },
-  race           = { dropMm = -4,  onSpeedMs = 33.333, offSpeedMs = 27.778 },
-  track_balanced = { dropMm = -4,  onSpeedMs = 33.333, offSpeedMs = 27.778 },
-  track_corner   = { dropMm = -4,  onSpeedMs = 33.333, offSpeedMs = 27.778 },
-  track_straight = { dropMm = -4,  onSpeedMs = 33.333, offSpeedMs = 27.778 }
+  comfort        = { dropMm = -6, onSpeedMs = 23.611, offSpeedMs = 19.444 },
+  eco            = { dropMm = -8, onSpeedMs = 23.611, offSpeedMs = 19.444 },
+  sport          = { dropMm = -4, onSpeedMs = 33.333, offSpeedMs = 27.778 },
+  race           = { dropMm = -3, onSpeedMs = 33.333, offSpeedMs = 27.778 },
+  track_balanced = { dropMm = -4, onSpeedMs = 33.333, offSpeedMs = 27.778 },
+  track_corner   = { dropMm = -4, onSpeedMs = 33.333, offSpeedMs = 27.778 },
+  track_straight = { dropMm = -4, onSpeedMs = 33.333, offSpeedMs = 27.778 }
 }
 
 local MODE_SPRING_MULT = {
-  comfort        = 0.62,
-  eco            = 0.90,
-  sport          = 1.30,
-  race           = 1.90,
-  gravel         = 0.74,
+  comfort        = 0.78,
+  eco            = 0.92,
+  sport          = 1.35,
+  race           = 2.05,
+  gravel         = 0.80,
   off            = 1.50,
   track_balanced = 1.88,
   track_corner   = 1.95,
@@ -81,10 +81,11 @@ local MODE_PITCH_CTRL_GAIN = {
 local NOSE_LIFT_MM = 45
 local NOSE_LIFT_ENGAGE_MAX_MS = 40.0 / 3.6
 local NOSE_LIFT_RETRACT_MS = 45.0 / 3.6
-local PARK_KNEEL_MM = -22
+local PARK_KNEEL_MM = -12
 local PARK_KNEEL_HOLD_SEC = 1.5
 local LAUNCH_FRONT_SPRING_MULT = 1.45
 local LAUNCH_REAR_SPRING_MULT = 2.60
+local STREET_SELF_LEVEL_REF_CORNER_N = 450.0 * 9.81
 
 -- Preserved across Ctrl+R reset(), reset only on new vehicle spawn/Lua VM init (SUS-06)
 local persistentPrefs = {
@@ -184,19 +185,50 @@ local function findNodeIndex(candidates)
   return 0
 end
 
-local function computeVehicleMassKg()
-  local total = 0
+local function computeAxleCornerForcesN()
+  local frontY = -1.36
+  local rearY = 1.45
+  local fSum, fCnt, rSum, rCnt = 0, 0, 0, 0
   if v and v.data and v.data.nodes then
     for _, nd in pairs(v.data.nodes) do
-      if type(nd.nodeWeight) == "number" and nd.nodeWeight > 0 then
-        total = total + nd.nodeWeight
+      local y = (nd.pos and nd.pos.y) or nd.posY
+      if type(y) == "number" then
+        if nd.name == "fh1l" or nd.name == "fh1r" or nd.name == "fw1l" or nd.name == "fw1r" then
+          fSum = fSum + y
+          fCnt = fCnt + 1
+        elseif nd.name == "rh1l" or nd.name == "rh1r" or nd.name == "rw1l" or nd.name == "rw1r" then
+          rSum = rSum + y
+          rCnt = rCnt + 1
+        end
       end
     end
   end
-  if total < 500 then
-    return 1650
+  if fCnt > 0 then frontY = fSum / fCnt end
+  if rCnt > 0 then rearY = rSum / rCnt end
+  local wheelbase = max(rearY - frontY, 1.5)
+
+  local totalMass = 0
+  local frontMass = 0
+  local rearMass = 0
+  if v and v.data and v.data.nodes then
+    for _, nd in pairs(v.data.nodes) do
+      local w = nd.nodeWeight
+      if type(w) == "number" and w > 0 then
+        local y = (nd.pos and nd.pos.y) or nd.posY or 0.0
+        local rearFrac = clamp((y - frontY) / wheelbase, -0.35, 1.35)
+        totalMass = totalMass + w
+        rearMass = rearMass + w * rearFrac
+        frontMass = frontMass + w * (1.0 - rearFrac)
+      end
+    end
   end
-  return total
+  if totalMass < 500 then
+    local fallbackCorner = 1800 * 9.81 * 0.25
+    return fallbackCorner, fallbackCorner
+  end
+  local frontCornerN = max(frontMass, totalMass * 0.25) * 9.81 * 0.5
+  local rearCornerN = max(rearMass, totalMass * 0.25) * 9.81 * 0.5
+  return frontCornerN, rearCornerN
 end
 
 local function applyBladeArb(axle)
@@ -253,7 +285,7 @@ local function discoverBeams()
     end
   end
 
-  local cornerForceN = computeVehicleMassKg() * 9.81 * 0.25
+  local frontCornerForceN, rearCornerForceN = computeAxleCornerForcesN()
 
   for corner, bName in pairs(springDefs) do
     local isFront = (corner == "FL" or corner == "FR")
@@ -261,11 +293,16 @@ local function discoverBeams()
     local bm = beamByName[bName]
     if enabled and bm then
       local refLen = obj:getBeamRefLength(bm.cid)
-      local baseRatio = obj:getBeamLengthRefRatio(bm.cid)
+      local baseRatio = state.trackAirEnabled and (obj:getBeamLengthRefRatio(bm.cid) or 1.0) or 1.0
       if refLen and refLen > 0.05 then
-        local baseSpring = bm.beamSpring or (state.trackAirEnabled and 92000 or 35000)
+        local baseSpring = bm.beamSpring or (state.trackAirEnabled and 92000 or 42000)
         local motionRatioFactor = isFront and 1.0 or 1.087
-        local staticCompM = clamp((cornerForceN * motionRatioFactor) / max(baseSpring, 15000), 0.015, 0.200)
+        local axleCornerN = isFront and frontCornerForceN or rearCornerForceN
+        local staticCompM = clamp((axleCornerN * motionRatioFactor) / max(baseSpring, 15000), 0.015, 0.220)
+        local axleLoadDeltaM = 0
+        if not state.trackAirEnabled then
+          axleLoadDeltaM = clamp(((axleCornerN - STREET_SELF_LEVEL_REF_CORNER_N) * motionRatioFactor) / max(baseSpring, 15000), -0.025, 0.035)
+        end
         state.springs[corner] = {
           corner = corner,
           axle = isFront and "F" or "R",
@@ -273,6 +310,7 @@ local function discoverBeams()
           refLen = refLen,
           baseRatio = baseRatio or 1.0,
           staticCompM = staticCompM,
+          axleLoadDeltaM = axleLoadDeltaM,
           baseSpring = baseSpring,
           baseDamp = bm.beamDamp or 0,
           appliedSpring = baseSpring,
@@ -590,7 +628,7 @@ local function toggleParkKneel()
     state.parkKneelHoldTimer = 0
     state.parkKneelActive = false
   end
-  guihooks.message(persistentPrefs.parkKneelEnabled and "EV Park Kneel: Enabled (-22 mm)" or "EV Park Kneel: Disabled", 3, "etk800ev.air")
+  guihooks.message(persistentPrefs.parkKneelEnabled and "EV Park Kneel: Enabled (-12 mm)" or "EV Park Kneel: Disabled", 3, "etk800ev.air")
 end
 
 local function setTrackPlatform(modeKey, silent)
@@ -711,7 +749,8 @@ local function updateFixedStep(dt)
 
     local axleDeltaM = (sp.axle == "F") and state.currentFrontDeltaM or state.currentRearDeltaM
     local activeDeltaM = (sp.axle == "F") and state.activeOffsetFrontM or state.activeOffsetRearM
-    local totalDeltaM = clamp(axleDeltaM + activeDeltaM + stiffCompM, -0.160, 0.220)
+    local loadLevelDeltaM = sp.axleLoadDeltaM or 0
+    local totalDeltaM = clamp(axleDeltaM + activeDeltaM + stiffCompM + loadLevelDeltaM, -0.160, 0.220)
     local targetRatio = max(0.50, sp.baseRatio + (totalDeltaM / sp.refLen))
     if abs(targetRatio - sp.lastRatio) > 0.0004 then
       obj:setBeamLengthRefRatio(sp.cid, targetRatio)
@@ -930,7 +969,7 @@ local function updateGFX(dt)
     state.highwayLowered = false
   end
 
-  -- SUS-05: Park Kneel (-22 mm) only after vehicle has driven/shifted and held stationary in P or handbrake >= 1.5s
+  -- SUS-05: Park Kneel (-12 mm) only after vehicle has driven/shifted and held stationary in P or handbrake >= 1.5s
   local kneelEligible = state.hasMovedOrShifted and absSpeed < 0.35 and (gear == "P" or parkingBrake > 0.35)
   local canKneel = (not state.disableParkKneel) and persistentPrefs.parkKneelEnabled and ignitionOn and (launchState == 0) and kneelEligible
   if canKneel then
@@ -980,8 +1019,26 @@ local function updateGFX(dt)
   state.antiDiveIntensity = dive
   state.antiSquatIntensity = squat
 
-  local targetActiveF = (0.010 * dive) - (0.005 * squat)
-  local targetActiveR = (0.010 * squat) - (0.005 * dive)
+  local heaveF, heaveR = 0, 0
+  local heaveStiffF, heaveStiffR = 0, 0
+  local isSportOrRace = (state.activeModeKey == "sport" or state.activeModeKey == "race")
+  if isSportOrRace and streetPreset.key == "auto" and launchState == 0 and not state.parkKneelActive then
+    local aeroInstalled = (electrics.values.evAeroInstalled or 0) > 0.5
+    if aeroInstalled then
+      local aeroFrontN = max(0, (electrics.values.evAeroFrontForceKg or 0) * 9.81)
+      local aeroRearN = max(0, (electrics.values.evAeroRearForceKg or 0) * 9.81)
+      local springBaseF = (state.springs.FL and state.springs.FL.baseSpring) or (state.springs.FR and state.springs.FR.baseSpring) or 42000
+      local springBaseR = (state.springs.RL and state.springs.RL.baseSpring) or (state.springs.RR and state.springs.RR.baseSpring) or 48000
+      heaveF = clamp(((aeroFrontN * 0.5) / max(springBaseF, 25000)) * 0.85, 0, 0.022)
+      heaveR = clamp(((aeroRearN * 0.5) / max(springBaseR, 25000)) * 0.85, 0, 0.022)
+      heaveStiffF = clamp(aeroFrontN / 9000, 0, 0.35)
+      heaveStiffR = clamp(aeroRearN / 9000, 0, 0.35)
+    end
+  end
+  state.aeroHeaveMm = floor((heaveF + heaveR) * 500 + 0.5)
+
+  local targetActiveF = heaveF + (0.010 * dive) - (0.005 * squat)
+  local targetActiveR = heaveR + (0.010 * squat) - (0.005 * dive)
   state.activeOffsetFrontM = state.activeOffsetFrontSmoother:get(targetActiveF, dt)
   state.activeOffsetRearM = state.activeOffsetRearSmoother:get(targetActiveR, dt)
 
@@ -991,9 +1048,9 @@ local function updateGFX(dt)
     if launchState >= 1 then
       sp.targetSustainedStiff = (sp.axle == "F") and LAUNCH_FRONT_SPRING_MULT or LAUNCH_REAR_SPRING_MULT
     elseif sp.axle == "F" then
-      sp.targetSustainedStiff = clamp(modeSpringMult + (0.28 * dive), 0.55, 2.40)
+      sp.targetSustainedStiff = clamp(modeSpringMult + heaveStiffF + (0.28 * dive), 0.55, 2.55)
     else
-      sp.targetSustainedStiff = clamp(modeSpringMult * towRearMult + (0.30 * squat), 0.55, 2.40)
+      sp.targetSustainedStiff = clamp(modeSpringMult * towRearMult + heaveStiffR + (0.30 * squat), 0.55, 2.55)
     end
   end
 
@@ -1020,7 +1077,7 @@ local function updateGFX(dt)
   electrics.values.evAirHeightFrontMm = state.currentHeightMmF
   electrics.values.evAirHeightRearMm = state.currentHeightMmR
   electrics.values.evAirRakeMm = state.currentHeightMmR - state.currentHeightMmF
-  electrics.values.evAirAeroHeaveMm = 0
+  electrics.values.evAirAeroHeaveMm = state.aeroHeaveMm
   electrics.values.evAirAntiDive = floor(state.antiDiveIntensity * 100 + 0.5)
   electrics.values.evAirNoseLift = state.noseLiftActive and 1 or 0
   electrics.values.evAirKneel = state.parkKneelActive and 1 or 0
@@ -1190,7 +1247,7 @@ local function registerQuickAccessMenu()
 
       if not state.disableParkKneel then
         table.insert(entries, {
-          title = persistentPrefs.parkKneelEnabled and "Park Kneel: ON (-22 mm)" or "Park Kneel: OFF",
+          title = persistentPrefs.parkKneelEnabled and "Park Kneel: ON (-12 mm)" or "Park Kneel: OFF",
           icon = "powerOnOff",
           priority = 80,
           color = persistentPrefs.parkKneelEnabled and "#22C55E" or nil,
@@ -1331,10 +1388,10 @@ local function init(jbeamData)
   state.disableAutoNoseLift = (cfg.disableAutoNoseLift == true) or state.trackAirEnabled
   state.frontProfile = cfg.frontProfile or "standard"
   state.rearProfile = cfg.rearProfile or "standard"
-  state.frontMinMm = tonumber(cfg.frontMinMm) or -30
-  state.frontMaxMm = tonumber(cfg.frontMaxMm) or 60
-  state.rearMinMm = tonumber(cfg.rearMinMm) or -30
-  state.rearMaxMm = tonumber(cfg.rearMaxMm) or 45
+  state.frontMinMm = tonumber(cfg.frontMinMm) or -15
+  state.frontMaxMm = tonumber(cfg.frontMaxMm) or 55
+  state.rearMinMm = tonumber(cfg.rearMinMm) or -15
+  state.rearMaxMm = tonumber(cfg.rearMaxMm) or 55
   state.staticRakeMm = tonumber(cfg.staticRakeMm) or 0
   state.frontBladeArb = cfg.frontBladeArb == true or false
   state.rearBladeArb = cfg.rearBladeArb == true or false

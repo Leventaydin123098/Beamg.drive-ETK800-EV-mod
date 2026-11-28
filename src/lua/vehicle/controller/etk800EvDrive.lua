@@ -39,7 +39,9 @@ local state = {
   pointTurnActive = false,
   pointTurnCommands = {},
   frontDecoupleRequested = false,
-  isFrontDecoupled = false
+  isFrontDecoupled = false,
+  frontPowerBalanceScale = 1.0,
+  frontCornerBalanceScale = 1.0
 }
 
 local function classifyMotor(name)
@@ -291,7 +293,8 @@ local function updateFixedStep(dt)
       local motorRpm = abs(dev.outputAV1 or 0) * 9.5492966
       local maxRpm = dev.maxRPM or 20000
       local rpmSoftCap = motorRpm > (maxRpm - 1500) and clamp((maxRpm - motorRpm) / 1500, 0, 1) or 1
-      local propCoef = state.modeTorqueCap * state.speedLimitCoef * launchCoef * rpmSoftCap * tcsMult * espMult * tvMult * extMult * thermMult
+      local frontBalanceMult = (entry.axle == "F") and (state.frontPowerBalanceScale * state.frontCornerBalanceScale) or 1.0
+      local propCoef = state.modeTorqueCap * state.speedLimitCoef * launchCoef * rpmSoftCap * tcsMult * espMult * tvMult * extMult * thermMult * frontBalanceMult
       entry._activeDrive = true
       entry._pendingPropCoef = clamp(propCoef, 0, 1)
     end
@@ -375,6 +378,7 @@ local function updateGFX(dt)
   electrics.values.evPowerNeedle = clamp(abs(totalKw) / max(effectiveMaxKw, 100), 0, 1) * 7500
   electrics.values.evRangeKm = state.rangeKmSmooth
   electrics.values.evFrontDecoupled = state.isFrontDecoupled and 1 or 0
+  electrics.values.evFrontPowerBalance = state.frontPowerBalanceScale * state.frontCornerBalanceScale
   electrics.values.evSpeedLimitKmh = state.topSpeedLimitMs and (state.topSpeedLimitMs * 3.6) or 0
 end
 
@@ -398,6 +402,7 @@ local function clearRuntimeControls()
   state.pointTurnCommands = {}
   state.frontDecoupleRequested = false
   state.isFrontDecoupled = false
+  state.frontCornerBalanceScale = 1.0
 end
 
 local function reset()
@@ -406,8 +411,21 @@ local function reset()
 end
 
 local function init(jbeamData)
+  state.frontPowerBalanceScale = 1.0
   clearRuntimeControls()
   discoverMotors()
+end
+
+local function serialize()
+  return {
+    frontPowerBalanceScale = state.frontPowerBalanceScale
+  }
+end
+
+local function deserialize(data)
+  if data and type(data.frontPowerBalanceScale) == "number" then
+    state.frontPowerBalanceScale = clamp(data.frontPowerBalanceScale, 0.0, 1.0)
+  end
 end
 
 local function setModeTorqueCap(coef)
@@ -462,6 +480,18 @@ local function setFrontDecoupled(enabled)
   state.frontDecoupleRequested = enabled and true or false
 end
 
+local function setFrontPowerBalanceScale(scale)
+  state.frontPowerBalanceScale = clamp(tonumber(scale) or 1.0, 0.0, 1.0)
+end
+
+local function getFrontPowerBalanceScale()
+  return state.frontPowerBalanceScale
+end
+
+local function setFrontCornerBalanceScale(scale)
+  state.frontCornerBalanceScale = clamp(tonumber(scale) or 1.0, 0.25, 1.0)
+end
+
 local function getDrivetrainState()
   return {
     topology = state.topology,
@@ -475,6 +505,7 @@ local function getDrivetrainState()
     maxCombinedPowerKw = state.maxCombinedPowerKw,
     powerLimitActive = state.powerLimitActive,
     isFrontDecoupled = state.isFrontDecoupled,
+    frontPowerBalanceScale = state.frontPowerBalanceScale,
     pointTurnActive = state.pointTurnActive
   }
 end
@@ -485,6 +516,8 @@ end
 
 M.init = init
 M.reset = reset
+M.serialize = serialize
+M.deserialize = deserialize
 M.updateFixedStep = updateFixedStep
 M.updateGFX = updateGFX
 M.setModeTorqueCap = setModeTorqueCap
@@ -497,6 +530,9 @@ M.setPerMotorThrottleMultipliers = setPerMotorThrottleMultipliers
 M.setThermalDerate = setThermalDerate
 M.setPointTurnCommands = setPointTurnCommands
 M.setFrontDecoupled = setFrontDecoupled
+M.setFrontPowerBalanceScale = setFrontPowerBalanceScale
+M.getFrontPowerBalanceScale = getFrontPowerBalanceScale
+M.setFrontCornerBalanceScale = setFrontCornerBalanceScale
 M.getDrivetrainState = getDrivetrainState
 M.getMotors = getMotors
 

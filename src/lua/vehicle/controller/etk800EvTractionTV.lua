@@ -350,8 +350,8 @@ local function updateEVESP(dt, motors, ds, cmu, vLong, vRight, yawAV, yawAccel, 
   local steerInput = electrics.values.steering_input or 0
   local steerAngle = abs((cmu and cmu.vehicleData and cmu.vehicleData.frontWheelAngle) or (steerInput * 0.52))
   local wheelBase = (cmu and cmu.vehicleData and cmu.vehicleData.vehicleStats and cmu.vehicleData.vehicleStats.wheelBase) or 2.81
-  local charSq = isRace and 0.0014 or 0.0022
-  local maxLatG = isRace and (12.5 + clamp((absSpeed - 20.0) / 50.0, 0.0, 1.0) * 14.5) or (11.5 + clamp((absSpeed - 25.0) / 55.0, 0.0, 1.0) * 6.0)
+  local charSq = isRace and 0.00075 or 0.0012
+  local maxLatG = isRace and (13.5 + clamp((absSpeed - 20.0) / 50.0, 0.0, 1.0) * 10.5) or (12.0 + clamp((absSpeed - 25.0) / 55.0, 0.0, 1.0) * 6.5)
 
   -- Bicycle model expected yaw rate (do NOT flip expectedYaw sign during counter-steer!)
   local steerYawMag = (steerAngle / max(wheelBase, 1.0)) * (absSpeed / (1 + absSpeed * absSpeed * charSq))
@@ -371,8 +371,8 @@ local function updateEVESP(dt, motors, ds, cmu, vLong, vRight, yawAV, yawAccel, 
     return
   end
 
-  local effYawThresh = state.modeConfig.espYawThresh * clamp(25.0 / max(absSpeed, 25.0), 0.25, 1.0)
-  local effSlipThresh = state.modeConfig.espSlipThresh * clamp(30.0 / max(absSpeed, 30.0), 0.55, 1.0)
+  local effYawThresh = state.modeConfig.espYawThresh * clamp(25.0 / max(absSpeed, 25.0), 0.55, 1.0)
+  local effSlipThresh = state.modeConfig.espSlipThresh * clamp(30.0 / max(absSpeed, 30.0), 0.75, 1.0)
   local yawExcess = max(0, oversteerYawErr - effYawThresh)
   local bsaExcess = max(0, bsaOversteer - effSlipThresh)
   local yawAccBoost = (yawAV * yawAccel > 0 and oversteerYawErr > effYawThresh * 0.45 and absSpeed > 28.0) and clamp(abs(yawAccel) * 0.08, 0, 0.45) or 0

@@ -12,12 +12,12 @@ local clamp = clamp
 
 local REGEN_MODES = {
   [0] = { key = "off",      name = "Off (Coast)",          targetDecel = 0.00, auto = false, onePedal = false, uiTitle = "Off (Coast)" },
-  [1] = { key = "auto",     name = "Auto Adaptive",        targetDecel = 0.78, auto = true,  onePedal = false, uiTitle = "Auto Adaptive" },
-  [2] = { key = "level1",   name = "Level 1 (Light)",      targetDecel = 0.59, auto = false, onePedal = false, uiTitle = "Level 1 (Light)" },
-  [3] = { key = "level2",   name = "Level 2 (Medium)",     targetDecel = 1.08, auto = false, onePedal = false, uiTitle = "Level 2 (Medium)" },
-  [4] = { key = "level3",   name = "Level 3 (Strong)",     targetDecel = 1.67, auto = false, onePedal = false, uiTitle = "Level 3 (Strong)" },
-  [5] = { key = "level4",   name = "Level 4 (Max)",        targetDecel = 2.16, auto = false, onePedal = false, uiTitle = "Level 4 (Max)" },
-  [6] = { key = "onepedal", name = "One-Pedal + AutoHold", targetDecel = 2.45, auto = false, onePedal = true,  uiTitle = "One-Pedal (0 km/h + Auto-Hold)" }
+  [1] = { key = "auto",     name = "Auto Adaptive",        targetDecel = 0.90, auto = true,  onePedal = false, uiTitle = "Auto Adaptive" },
+  [2] = { key = "level1",   name = "Level 1 (Light)",      targetDecel = 0.70, auto = false, onePedal = false, uiTitle = "Level 1 (Light)" },
+  [3] = { key = "level2",   name = "Level 2 (Medium)",     targetDecel = 1.35, auto = false, onePedal = false, uiTitle = "Level 2 (Medium)" },
+  [4] = { key = "level3",   name = "Level 3 (Strong)",     targetDecel = 2.05, auto = false, onePedal = false, uiTitle = "Level 3 (Strong)" },
+  [5] = { key = "level4",   name = "Level 4 (Max)",        targetDecel = 2.65, auto = false, onePedal = false, uiTitle = "Level 4 (Max)" },
+  [6] = { key = "onepedal", name = "One-Pedal + AutoHold", targetDecel = 2.95, auto = false, onePedal = true,  uiTitle = "One-Pedal (0 km/h + Auto-Hold)" }
 }
 
 local DEFAULT_MODE_INDEX = 3 -- Level 2 (Medium)
@@ -65,12 +65,16 @@ local function computeTotalFrictionBrakeTorque()
   return max(totalTorque, 1)
 end
 
+local function isTruthyFlag(val)
+  return val == true or (type(val) == "number" and val > 0.5)
+end
+
 local function isAbsOrEscIntervening()
-  if electrics.values.absActive or electrics.values.escActive then
+  if isTruthyFlag(electrics.values.absActive) or isTruthyFlag(electrics.values.escActive) then
     return true
   end
   for _, wd in pairs(wheels.wheels) do
-    if wd.absActive then
+    if isTruthyFlag(wd.absActive) then
       return true
     end
   end
@@ -114,29 +118,9 @@ local function computeDrivenWheelRadiusM()
   return (count > 0) and (sumR / count) or 0.33
 end
 
-local function findWheelShaftCumRatio(dev)
-  if not dev then
-    return nil
-  end
-  if dev.type == "shaft" and dev.wheel then
-    return dev.cumulativeGearRatio
-  end
-  if dev.children then
-    for _, child in ipairs(dev.children) do
-      local r = findWheelShaftCumRatio(child)
-      if r and r > 0 then
-        return r
-      end
-    end
-  end
-  return nil
-end
-
 local function getMotorWheelGearRatio(dev)
-  local wheelCum = findWheelShaftCumRatio(dev)
-  local devCum = (dev and dev.cumulativeGearRatio and dev.cumulativeGearRatio > 0) and dev.cumulativeGearRatio or 1
-  if wheelCum and wheelCum > 0 then
-    return wheelCum / devCum
+  if dev and type(dev.cumulativeGearRatio) == "number" and dev.cumulativeGearRatio > 0.5 then
+    return dev.cumulativeGearRatio
   end
   return 8.5
 end
@@ -209,14 +193,14 @@ local function readDriverPedals()
 end
 
 local function computeAutoAdaptiveDecel(absSpeed)
-  -- Scale coasting deceleration (0.39..1.57 m/s^2) smoothly with speed, downhill slope & steering
-  local speedDecel = linearScale(absSpeed, 2.0, 28.0, 0.39, 1.05)
+  -- Scale coasting deceleration (0.50..1.75 m/s^2) smoothly with speed, downhill slope & steering
+  local speedDecel = linearScale(absSpeed, 2.0, 28.0, 0.50, 1.20)
   local dirVec = obj:getDirectionVector()
   local downhillGrade = dirVec and max(0, -dirVec.z) or 0
   local slopeBonus = clamp(downhillGrade * 3.5, 0, 0.35)
   local steerMag = abs(electrics.values.steering_input or 0)
   local cornerBonus = linearScale(steerMag, 0.10, 0.70, 0.0, 0.25)
-  return clamp(speedDecel + slopeBonus + cornerBonus, 0.39, 1.57)
+  return clamp(speedDecel + slopeBonus + cornerBonus, 0.50, 1.75)
 end
 
 local function setRegenMode(idx, silent)
@@ -430,23 +414,18 @@ local function updateGFX(dt)
   local isRaceMode = (dm == "race" or dm == "track_balanced" or dm == "track_corner" or dm == "track_straight" or dm == "track_off")
   local hasFrontMotor = (electrics.values.evHasFrontMotor or 0) > 0.5 and (electrics.values.evFrontDecoupled or 0) <= 0.5
   local isRwdOnly = not hasFrontMotor
-  local slipGuard = isRwdOnly and clamp(linearScale(rearSlip, 0.040, 0.100, 1.0, 0.0), 0, 1) or clamp(linearScale(rearSlip, 0.055, 0.120, 1.0, 0.0), 0, 1)
+  local slipGuard = clamp(linearScale(rearSlip, 0.060, 0.140, 1.0, 0.0), 0, 1)
 
-  -- 1. Physics-based deceleration-calibrated coasting / One-Pedal regen (P09 linear throttle)
+  -- 1. Physics-based deceleration-calibrated coasting / One-Pedal regen (P09 linear throttle, full regen in all modes)
   local targetCoastRegen = 0
   if not isAbsOrEsc and rawBrake <= 0.02 and rawThrottle < 0.04 then
     local releaseFrac = linearScale(rawThrottle, 0.04, 0.0, 0, 1)
     local targetDecel = mode.auto and computeAutoAdaptiveDecel(absSpeed) or mode.targetDecel
     if isRwdOnly then
-      targetDecel = min(targetDecel, 0.18 * 9.81)
+      targetDecel = min(targetDecel, 0.24 * 9.81)
     end
     local reqTorque = state.vehicleMassKg * targetDecel * state.avgWheelRadiusM
     targetCoastRegen = clamp(reqTorque / max(nomAvailTorque, 1), 0, 1) * releaseFrac * socCoef * slipGuard
-    if isRaceMode then
-      local speedAttn = clamp(linearScale(absSpeed, 15.0, 35.0, 1.0, 0.18), 0.18, 1.0)
-      local steerAttn = clamp(linearScale(abs(electrics.values.steering_input or 0), 0.05, 0.25, 1.0, 0.25), 0.25, 1.0)
-      targetCoastRegen = targetCoastRegen * speedAttn * steerAttn
-    end
   end
 
   if absSpeed < 0.35 and rawThrottle > 0.01 then
@@ -499,9 +478,9 @@ local function updateGFX(dt)
       finalBrakeCoef = max(holdBrake, rawBrake)
     elseif isRaceMode then
       local desiredTorque = rawBrake * state.totalMaxFrictionBrakeTorque
-      local modeShare = (dm == "track_balanced") and 0.28 or ((dm == "track_corner") and 0.26 or ((dm == "track_straight") and 0.24 or ((dm == "track_off") and 0.18 or 0.24)))
+      local modeShare = (dm == "track_off") and 0.45 or 0.60
       if isRwdOnly then
-        modeShare = min(modeShare, 0.22)
+        modeShare = min(modeShare, 0.38)
       end
       brakeRegen = clamp((desiredTorque * modeShare * socCoef * slipGuard) / max(instAvailTorque, 1), 0, 1)
       local actualRegenTorque = brakeRegen * instAvailTorque

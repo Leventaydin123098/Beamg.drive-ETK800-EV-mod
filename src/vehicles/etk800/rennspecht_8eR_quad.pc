@@ -38,7 +38,7 @@
     "etk800_ev_grille_F_wide":"etk800_ev_grille_F_wide_carbon",
     "etk800_ev_halfshafts_F_dual":"etk800_ev_halfshafts_F_dual",
     "etk800_ev_halfshafts_R_dual":"etk800_ev_halfshafts_R_dual",
-    "etk800_ev_motor_F_dual":"etk800_ev_motor_F_dual_500",
+    "etk800_ev_motor_F_dual":"etk800_ev_motor_F_dual_250",
     "etk800_ev_motor_R_dual":"etk800_ev_motor_R_dual_500",
     "etk800_fender_L":"etk800_fender_L_wide",
     "etk800_fender_R":"etk800_fender_R_wide",
@@ -107,10 +107,15 @@
     "wheel_R_5":"etk_wheel_04a_19x10_R"
   },
   "vars":{
+    "$camber_FR":0.980,
+    "$camber_RR":0.988,
+    "$caster_FR":1.004,
     "$finaldrive_F":8.0,
     "$finaldrive_R":8.0,
     "$fuel":105,
     "$headlightPitchComp":0.5,
+    "$toe_FR":0.9998,
+    "$toe_RR":1.0008,
     "$trackoffset_F":0.007
   }
 }

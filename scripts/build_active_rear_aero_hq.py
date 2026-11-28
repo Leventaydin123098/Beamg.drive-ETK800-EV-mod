@@ -610,7 +610,7 @@ def blade_airfoil_section(x_profile, ty, sample_z, is_center_wing=False):
         if ax > 0.365:
             th = 0.0108 + 0.0024 * math.sin(ty * math.pi)
         else:
-            th = 0.0170 + 0.0075 * math.sin(ty * math.pi)
+            th = 0.0145 + 0.0040 * math.sin(ty * math.pi)
         if ty > 0.80:
             u_te = (ty - 0.80) / 0.20
             th -= 0.0040 * (u_te * u_te)
@@ -670,14 +670,15 @@ def build_unified_wing_section(name, x_lo, x_hi, sample_z, sample_trunk_uvs, is_
         bm.faces.new((top_grid[ix][0], bot_grid[ix][0], bot_grid[ix + 1][0], top_grid[ix + 1][0])).material_index = 1
         bm.faces.new((top_grid[ix][ny], top_grid[ix + 1][ny], bot_grid[ix + 1][ny], bot_grid[ix][ny])).material_index = 4
 
-    # Under-wing CNC linear bearing pillow blocks on L/R blades (sliding cleanly on twin chrome shafts)
+    # Under-wing CNC linear bearing saddles on L/R blades (clearance-verified above twin chrome shafts)
     if not is_center_wing and tip_cap_side is not None:
-        bx = tip_cap_side * 0.200  # Closed: ±0.200; Deployed (+0.290 spread): ±0.490 -> rides on ±0.545 slide shafts!
+        bx = tip_cap_side * 0.200  # Closed: ±0.200; Deployed (+0.295 spread): ±0.495 -> rides over ±0.525 slide shafts!
         _, _, zb_mid = blade_airfoil_section(bx, 0.50, sample_z, is_center_wing=False)
         for ry in [2.015, 2.095]:
-            base3d.bm_add_box(bm, bx, ry, zb_mid - 0.008, 0.072, 0.022, 0.020, mat_idx=3)
-            add_hex_bolt(bm, (bx - 0.022, ry, zb_mid - 0.018), (0, 0, -1), 0.0026, 0.0020, mat_idx=2)
-            add_hex_bolt(bm, (bx + 0.022, ry, zb_mid - 0.018), (0, 0, -1), 0.0026, 0.0020, mat_idx=2)
+            zb_ry = sample_z(bx, ry) - 0.0185
+            base3d.bm_add_box(bm, bx, ry, zb_ry - 0.0020, 0.072, 0.020, 0.004, mat_idx=3)
+            add_hex_bolt(bm, (bx - 0.022, ry, zb_ry - 0.0040), (0, 0, -1), 0.0024, 0.0012, mat_idx=2)
+            add_hex_bolt(bm, (bx + 0.022, ry, zb_ry - 0.0040), (0, 0, -1), 0.0024, 0.0012, mat_idx=2)
         # Outer tip CNC hinge bulkhead integrated flush at tip edge
         xh = tip_cap_side * (BAY_HALF_W - 0.011)
         ym = 0.5 * (y_front(xh) + y_back(xh))
@@ -690,7 +691,7 @@ def build_unified_wing_section(name, x_lo, x_hi, sample_z, sample_trunk_uvs, is_
         for sx in [-1.0, 1.0]:
             ex = sx * 0.115
             _, _, zb_c = blade_airfoil_section(0.0, 0.50, sample_z, is_center_wing=True)
-            base3d.bm_add_box(bm, ex, 2.055, zb_c - 0.004, 0.036, 0.076, 0.010, mat_idx=3)
+            base3d.bm_add_box(bm, ex, 2.055, zb_c - 0.0015, 0.036, 0.076, 0.003, mat_idx=3)
 
     return finalize_mesh_obj(name, bm, mat_list, mats, sharp_deg=34.0, preserve_existing_uvs=True)
 
@@ -719,26 +720,26 @@ def build_wing_carriage_obj(sample_z, sample_inner_z, mats):
     ym_c = 0.5 * (y_front(0.0) + y_back(0.0))
     zb_c = sample_z(0.0, ym_c) - 0.0245
     z_floor, z_car, _, _, dy0 = get_rear_4bar_kinematics(sample_z, sample_inner_z)
-    z_rail = zb_c - 0.009
+    z_rail = 0.9765
 
-    # Main heavy CNC billet cross-beam (X in [-0.495, +0.495], Y in [2.025, 2.085])
-    base3d.bm_add_box(bm, 0.0, 2.055, z_rail, 0.990, 0.052, 0.014, mat_idx=0)
-    base3d.bm_add_box(bm, 0.0, 2.055, z_rail - 0.008, 0.620, 0.072, 0.006, mat_idx=0)
+    # Main heavy CNC billet cross-beam (X in [-0.495, +0.495], Y in [2.025, 2.085], strictly below stowed wing_C)
+    base3d.bm_add_box(bm, 0.0, 2.055, z_rail, 0.990, 0.052, 0.008, mat_idx=0)
+    base3d.bm_add_box(bm, 0.0, 2.055, z_rail - 0.005, 0.620, 0.072, 0.004, mat_idx=0)
     for bx in [-0.44, -0.32, -0.18, 0.0, 0.18, 0.32, 0.44]:
-        add_hex_bolt(bm, (bx, 2.055, z_rail - 0.011), (0, 0, -1), 0.0032, 0.0025, mat_idx=1)
+        add_hex_bolt(bm, (bx, 2.055, z_rail - 0.007), (0, 0, -1), 0.0032, 0.0020, mat_idx=1)
 
-    # Twin Heavy 10mm Brushed-Chrome Linear Slide Shafts spanning X within bay clearance
+    # Twin Heavy Brushed-Chrome Linear Slide Shafts spanning X within bay clearance
     rail_hw = BAY_HALF_W - 0.020
     for ry in [2.015, 2.095]:
-        add_beam_strut(bm, (-rail_hw, ry, z_rail), (rail_hw, ry, z_rail), 0.0052, 0.0052, mat_idx=1)
+        add_beam_strut(bm, (-rail_hw, ry, z_rail), (rail_hw, ry, z_rail), 0.0040, 0.0040, mat_idx=1)
         for sx in [-1.0, 1.0]:
-            base3d.bm_add_box(bm, sx * (BAY_HALF_W - 0.023), ry, z_rail, 0.014, 0.016, 0.016, mat_idx=0)
+            base3d.bm_add_box(bm, sx * (BAY_HALF_W - 0.023), ry, z_rail, 0.014, 0.014, 0.009, mat_idx=0)
 
     # Twin Exposed Lateral Hydraulic Push Cylinders pushing L & R wing bearing blocks outward
     for sx in [-1.0, 1.0]:
-        base3d.bm_add_box(bm, sx * 0.085, 2.055, z_rail - 0.001, 0.145, 0.018, 0.018, mat_idx=0)
-        base3d.bm_add_box(bm, sx * 0.160, 2.055, z_rail - 0.001, 0.010, 0.020, 0.020, mat_idx=3)
-        add_beam_strut(bm, (sx * 0.160, 2.055, z_rail - 0.001), (sx * 0.475, 2.055, z_rail - 0.001), 0.0042, 0.0042, mat_idx=1)
+        base3d.bm_add_box(bm, sx * 0.085, 2.055, z_rail, 0.145, 0.016, 0.009, mat_idx=0)
+        base3d.bm_add_box(bm, sx * 0.160, 2.055, z_rail, 0.010, 0.018, 0.010, mat_idx=3)
+        add_beam_strut(bm, (sx * 0.160, 2.055, z_rail), (sx * 0.475, 2.055, z_rail), 0.0036, 0.0036, mat_idx=1)
 
     # Center Vertical Elevator Chrome Guide Posts supporting wing_C (X = ±0.115) & 4-Bar Upper Clevis Brackets
     y_c_front = REAR_ARM_Y_FRONT - dy0
@@ -746,12 +747,12 @@ def build_wing_carriage_obj(sample_z, sample_inner_z, mats):
     for sx in [-1.0, 1.0]:
         ex = sx * 0.115
         for ey in [2.035, 2.075]:
-            add_beam_strut(bm, (ex, ey, z_rail - 0.024), (ex, ey, zb_c + 0.002), 0.0045, 0.0045, mat_idx=1)
+            add_beam_strut(bm, (ex, ey, z_rail - 0.007), (ex, ey, z_rail + 0.004), 0.0040, 0.0040, mat_idx=1)
         ax = sx * REAR_ARM_X
-        base3d.bm_add_box(bm, ax, 0.5 * (y_c_front + y_c_rear), z_car + 0.004, 0.036, 0.092, 0.014, mat_idx=0)
+        base3d.bm_add_box(bm, ax, 0.5 * (y_c_front + y_c_rear), z_rail, 0.036, 0.092, 0.008, mat_idx=0)
         for cy in [y_c_front, y_c_rear]:
-            base3d.bm_add_box(bm, ax, cy, z_car, 0.028, 0.022, 0.016, mat_idx=0)
-            add_hex_bolt(bm, (ax + sx * 0.015, cy, z_car), (sx, 0, 0), 0.0032, 0.0025, mat_idx=1)
+            base3d.bm_add_box(bm, ax, cy, z_rail - 0.002, 0.028, 0.022, 0.008, mat_idx=0)
+            add_hex_bolt(bm, (ax + sx * 0.015, cy, z_rail - 0.002), (sx, 0, 0), 0.0030, 0.0020, mat_idx=1)
 
     return finalize_mesh_obj("etk800_ev_wing_carriage_mesh", bm, mat_list, mats, sharp_deg=36.0)
 
@@ -822,14 +823,14 @@ def build_wing_fin_obj(name, side_sign, sample_z, mats):
     ]
     bm = bmesh.new()
 
-    pivot = Vector((side_sign * 0.541, 2.05535, 0.99061))
-    xh_blade = side_sign * 0.5385
+    pivot = Vector((side_sign * 0.5435, 2.05535, 0.9840))
+    xh_blade = side_sign * (0.5435 + 0.0040)
     y0 = 1.976
     y1 = 2.134
     z_base = pivot.z + 0.004
 
     h_span = 0.145   # 145 mm tall sleek swept endplate (folds cleanly inside bay without overhang)
-    th_half = 0.0036 # 7.2 mm thick strictly flat/parallel carbon plate
+    th_half = 0.0035 # 7.0 mm thick strictly flat/parallel carbon plate entirely outboard of hinge axis
     nu, nv = 8, 9
     left_f, right_f = [], []
     for iu in range(nu + 1):
@@ -859,9 +860,9 @@ def build_wing_fin_obj(name, side_sign, sample_z, mats):
         bm.faces.new((left_f[iu][0], left_f[iu + 1][0], right_f[iu + 1][0], right_f[iu][0])).material_index = 0
         bm.faces.new((left_f[iu][nv], right_f[iu][nv], right_f[iu + 1][nv], left_f[iu + 1][nv])).material_index = 1
 
-    # Twin CNC Satin-Chrome Hinge Barrels & Slim Knuckle Block along wingtip edge
-    base3d.bm_add_tube(bm, [(xh_blade, pivot.y - 0.056, pivot.z + 0.004), (xh_blade, pivot.y + 0.056, pivot.z + 0.004)], 0.0036, segs=12, mat_idx=2)
-    base3d.bm_add_box(bm, xh_blade, pivot.y, pivot.z + 0.008, 0.007, 0.088, 0.010, mat_idx=3)
+    # Twin CNC Satin-Chrome Hinge Barrels & Slim Knuckle Block along wingtip edge (strictly outboard of hinge)
+    base3d.bm_add_tube(bm, [(xh_blade, pivot.y - 0.056, pivot.z + 0.004), (xh_blade, pivot.y + 0.056, pivot.z + 0.004)], 0.0033, segs=12, mat_idx=2)
+    base3d.bm_add_box(bm, xh_blade, pivot.y, pivot.z + 0.008, 0.0066, 0.088, 0.010, mat_idx=3)
 
     obj = finalize_mesh_obj(name, bm, mat_list, mats, sharp_deg=34.0)
     for v in obj.data.vertices:

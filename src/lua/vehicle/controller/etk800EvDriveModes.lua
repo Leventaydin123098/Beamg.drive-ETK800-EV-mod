@@ -73,7 +73,7 @@ local MODES = {
     espSlipThresh = 0.065,
     sportTvAssist = true,
     tvFfMax = 0.42,
-    tvHighSpeedMin = 0.18,
+    tvHighSpeedMin = 0.32,
     tvUsBoostMax = 0.22,
     tvRevStabMax = 0.65,
     allowLaunch = true,
@@ -97,7 +97,7 @@ local MODES = {
     tcsEnabled = true,
     tcsSlip = 0.105,
     tcsMinThrottle = 0.16,
-    tcsCornerTrimF = 0.045,
+    tcsCornerTrimF = 0.020,
     tcsCornerTrimR = 0.020,
     espEnabled = true,
     espYawThresh = 0.24,
@@ -106,7 +106,7 @@ local MODES = {
     espUsBrakeMax = 0.35,
     espGlobalTrimStart = 0.45,
     tvFfMax = 0.70,
-    tvHighSpeedMin = 0.22,
+    tvHighSpeedMin = 0.42,
     tvUsBoostMax = 0.42,
     tvRevStabMax = 0.80,
     allowLaunch = true,
@@ -175,7 +175,7 @@ local MODES = {
     tcsEnabled = true,
     tcsSlip = 0.11,
     tcsMinThrottle = 0.18,
-    tcsCornerTrimF = 0.040,
+    tcsCornerTrimF = 0.020,
     tcsCornerTrimR = 0.018,
     espEnabled = true,
     espYawThresh = 0.26,
@@ -184,7 +184,7 @@ local MODES = {
     espUsBrakeMax = 0.38,
     espGlobalTrimStart = 0.48,
     tvFfMax = 0.76,
-    tvHighSpeedMin = 0.24,
+    tvHighSpeedMin = 0.46,
     tvUsBoostMax = 0.44,
     tvRevStabMax = 0.80,
     allowLaunch = true,
@@ -209,7 +209,7 @@ local MODES = {
     tcsEnabled = true,
     tcsSlip = 0.125,
     tcsMinThrottle = 0.19,
-    tcsCornerTrimF = 0.036,
+    tcsCornerTrimF = 0.020,
     tcsCornerTrimR = 0.014,
     espEnabled = true,
     espYawThresh = 0.32,
@@ -218,7 +218,7 @@ local MODES = {
     espUsBrakeMax = 0.45,
     espGlobalTrimStart = 0.52,
     tvFfMax = 0.84,
-    tvHighSpeedMin = 0.28,
+    tvHighSpeedMin = 0.54,
     tvUsBoostMax = 0.52,
     tvRevStabMax = 0.78,
     allowLaunch = true,
@@ -243,7 +243,7 @@ local MODES = {
     tcsEnabled = true,
     tcsSlip = 0.105,
     tcsMinThrottle = 0.16,
-    tcsCornerTrimF = 0.042,
+    tcsCornerTrimF = 0.020,
     tcsCornerTrimR = 0.020,
     espEnabled = true,
     espYawThresh = 0.20,
@@ -289,6 +289,13 @@ local MODES = {
 
 local LAUNCH_HOLD_SECONDS = 2.0
 local LAUNCH_WINDOW_SECONDS = 3.5
+
+local FRONT_BALANCE_PRESETS = {
+  { key = "full",         label = "100% Full",       scale = 1.00, order = 10 },
+  { key = "sport",        label = "75% Sport",       scale = 0.75, order = 20 },
+  { key = "rear",         label = "50% Rear-Bias",   scale = 0.50, order = 30 },
+  { key = "rear_bias_25", label = "25% Drift-Bias",  scale = 0.25, order = 40 }
+}
 
 local state = {
   enabledModeKeys = {},
@@ -644,6 +651,22 @@ local function registerQuickAccessMenu()
         uniqueID = "etk800_ev_drivemodes"
       })
 
+      local evDrive = controller.getController("etk800EvDrive")
+      if evDrive then
+        local ds = evDrive.getDrivetrainState()
+        if ds.hasFrontMotor and ds.hasRearMotor then
+          local curScale = evDrive.getFrontPowerBalanceScale and evDrive.getFrontPowerBalanceScale() or 1.0
+          table.insert(entries, {
+            title = "EV Front Power Balance",
+            desc = string.format("%d%% Front Axle", math.floor(curScale * 100 + 0.5)),
+            ["goto"] = "/root/playerVehicle/vehicleFeatures/etk800_ev_front_balance/",
+            icon = "powertrain_awd",
+            priority = 23,
+            uniqueID = "etk800_ev_front_balance"
+          })
+        end
+      end
+
       if state.trackOnly then
         table.insert(entries, {
           title = string.format("Pit Speed Limiter (%d km/h)", math.floor(state.pitLimitKmh)),
@@ -657,7 +680,6 @@ local function registerQuickAccessMenu()
           end
         })
       else
-        local evDrive = controller.getController("etk800EvDrive")
         if evDrive then
           local ds = evDrive.getDrivetrainState()
           if ds.hasFrontMotor and ds.hasRearMotor then
@@ -674,6 +696,34 @@ local function registerQuickAccessMenu()
             })
           end
         end
+      end
+    end
+  })
+
+  core_quickAccess.addEntry({
+    level = "/root/playerVehicle/vehicleFeatures/etk800_ev_front_balance/",
+    generator = function(entries)
+      local evDrive = controller.getController("etk800EvDrive")
+      if not evDrive or not evDrive.setFrontPowerBalanceScale then
+        return
+      end
+      local curScale = evDrive.getFrontPowerBalanceScale and evDrive.getFrontPowerBalanceScale() or 1.0
+      for _, preset in ipairs(FRONT_BALANCE_PRESETS) do
+        local e = {
+          title = preset.label,
+          icon = "powertrain_awd",
+          priority = preset.order,
+          originalActionInfo = { level = "/root/playerVehicle/vehicleFeatures/", uniqueID = "etk800_ev_front_balance" },
+          onSelect = function()
+            evDrive.setFrontPowerBalanceScale(preset.scale)
+            guihooks.message("EV Front Power Balance: " .. preset.label, 3, "etk800ev.frontBalance")
+            return { "reload" }
+          end
+        }
+        if abs(curScale - preset.scale) < 0.03 then
+          e.color = "#ff6600"
+        end
+        table.insert(entries, e)
       end
     end
   })
@@ -703,8 +753,28 @@ local function registerQuickAccessMenu()
   })
 end
 
+local function updateTrackCornerFrontBalance()
+  local evDrive = controller.getController("etk800EvDrive")
+  if not evDrive or not evDrive.setFrontCornerBalanceScale then
+    return
+  end
+  if not state.trackOnly or state.activeModeKey == "track_off" or state.launchStaging or state.launchReady or state.launchLaunching then
+    evDrive.setFrontCornerBalanceScale(1.0)
+    return
+  end
+  local absSteer = abs(electrics.values.steering_input or 0)
+  local latG = abs((sensors and sensors.gx2) or 0)
+  local steerLoad = clamp((absSteer - 0.06) / 0.28, 0, 1)
+  local latLoad = clamp((latG - 4.0) / 10.0, 0, 1)
+  local cornerLoad = max(steerLoad, latLoad)
+  local floorScale = (state.activeModeKey == "track_corner") and 0.50 or 0.62
+  local targetScale = 1.0 - cornerLoad * (1.0 - floorScale)
+  evDrive.setFrontCornerBalanceScale(targetScale)
+end
+
 local function updateGFX(dt)
   updateLaunchControl(dt)
+  updateTrackCornerFrontBalance()
 
   local mode = MODES[state.activeModeKey]
   applyAdaptiveEpsScale(mode)

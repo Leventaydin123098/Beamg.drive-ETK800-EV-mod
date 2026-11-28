@@ -31,8 +31,8 @@
     "etk800EvAirSuspension": {
         "frontAirEnabled": true,
         "frontProfile": "standard",
-        "frontMinMm": -35,
-        "frontMaxMm": 60,
+        "frontMinMm": -15,
+        "frontMaxMm": 55,
         "frontBaseMm": 0,
     },
     "beams": [
@@ -40,9 +40,9 @@
         //front air springs
         {"beamPrecompression":1, "beamType":"|NORMAL"},
         {"beamDeform":35000, "beamStrength":240000},
-        {"beamSpring":34000, "beamDamp":0},
-        ["fh4r", "fs1r", {"vkTag":"spring_FR", "name":"spring_FR", "precompressionRange":"$=0.088 + $airHeightOffset_F", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":35, "volumeFactor":1.9, "decayFactor":16, "noiseFactor":0.01, "pitchFactor":0.35, "maxStress":6800}],
-        ["fh4l", "fs1l", {"vkTag":"spring_FL", "name":"spring_FL", "precompressionRange":"$=0.088 + $airHeightOffset_F", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":35, "volumeFactor":1.9, "decayFactor":16, "noiseFactor":0.01, "pitchFactor":0.35, "maxStress":6800}],
+        {"beamSpring":42000, "beamDamp":0},
+        ["fh4r", "fs1r", {"vkTag":"spring_FR", "name":"spring_FR", "precompressionRange":"$=0.078 + $airHeightOffset_F", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":35, "volumeFactor":1.9, "decayFactor":16, "noiseFactor":0.01, "pitchFactor":0.35, "maxStress":6800}],
+        ["fh4l", "fs1l", {"vkTag":"spring_FL", "name":"spring_FL", "precompressionRange":"$=0.078 + $airHeightOffset_F", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":35, "volumeFactor":1.9, "decayFactor":16, "noiseFactor":0.01, "pitchFactor":0.35, "maxStress":6800}],
         //adaptive dampers
         {"beamPrecompression":1.0, "beamType":"|BOUNDED", "beamLongBound":1, "beamShortBound":1},
         {"beamSpring":0, "beamDamp":7400},
@@ -52,13 +52,13 @@
         //progressive air sleeve bumpstop
         {"beamSpring":0, "beamDamp":0},
         {"beamLimitSpring":68000, "beamLimitDamp":2200},
-        ["fh4r", "fs1r", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.055 - ($airHeightOffset_F * 0.70), 0.040, 0.085)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
-        ["fh4l", "fs1l", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.055 - ($airHeightOffset_F * 0.70), 0.040, 0.085)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        ["fh4r", "fs1r", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.070 - ($airHeightOffset_F * 0.70), 0.052, 0.095)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        ["fh4l", "fs1l", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.070 - ($airHeightOffset_F * 0.70), 0.052, 0.095)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
         //ramp-rated secondary hydro-bumpstop (SUS-12)
         {"beamSpring":0, "beamDamp":0},
         {"beamLimitSpring":280000, "beamLimitDamp":13500},
-        ["fh4r", "fs1r", {"longBoundRange":"$=clamp(0.115 + ($airHeightOffset_F * 0.85), 0.095, 0.150)", "shortBoundRange":"$=clamp(0.085 - ($airHeightOffset_F * 0.65), 0.068, 0.110)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
-        ["fh4l", "fs1l", {"longBoundRange":"$=clamp(0.115 + ($airHeightOffset_F * 0.85), 0.095, 0.150)", "shortBoundRange":"$=clamp(0.085 - ($airHeightOffset_F * 0.65), 0.068, 0.110)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        ["fh4r", "fs1r", {"longBoundRange":"$=clamp(0.115 + ($airHeightOffset_F * 0.85), 0.095, 0.150)", "shortBoundRange":"$=clamp(0.098 - ($airHeightOffset_F * 0.65), 0.078, 0.120)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        ["fh4l", "fs1l", {"longBoundRange":"$=clamp(0.115 + ($airHeightOffset_F * 0.85), 0.095, 0.150)", "shortBoundRange":"$=clamp(0.098 - ($airHeightOffset_F * 0.65), 0.078, 0.120)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
     ],
 },
@@ -94,8 +94,8 @@
     "etk800EvAirSuspension": {
         "frontAirEnabled": true,
         "frontProfile": "xc",
-        "frontMinMm": -30,
-        "frontMaxMm": 70,
+        "frontMinMm": -15,
+        "frontMaxMm": 65,
         "frontBaseMm": 20,
     },
     "beams": [
@@ -103,9 +103,9 @@
         //front XC air springs
         {"beamPrecompression":1, "beamType":"|NORMAL"},
         {"beamDeform":35000, "beamStrength":240000},
-        {"beamSpring":32000, "beamDamp":0},
-        ["fh4r", "fs1r", {"vkTag":"spring_FR", "name":"spring_FR", "precompressionRange":"$=0.145 + $airHeightOffset_F", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":20, "volumeFactor":2.3, "decayFactor":12, "noiseFactor":0.01, "pitchFactor":0.30, "maxStress":6800}],
-        ["fh4l", "fs1l", {"vkTag":"spring_FL", "name":"spring_FL", "precompressionRange":"$=0.145 + $airHeightOffset_F", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":20, "volumeFactor":2.3, "decayFactor":12, "noiseFactor":0.01, "pitchFactor":0.30, "maxStress":6800}],
+        {"beamSpring":38000, "beamDamp":0},
+        ["fh4r", "fs1r", {"vkTag":"spring_FR", "name":"spring_FR", "precompressionRange":"$=0.132 + $airHeightOffset_F", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":20, "volumeFactor":2.3, "decayFactor":12, "noiseFactor":0.01, "pitchFactor":0.30, "maxStress":6800}],
+        ["fh4l", "fs1l", {"vkTag":"spring_FL", "name":"spring_FL", "precompressionRange":"$=0.132 + $airHeightOffset_F", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":20, "volumeFactor":2.3, "decayFactor":12, "noiseFactor":0.01, "pitchFactor":0.30, "maxStress":6800}],
         //adaptive dampers
         {"beamPrecompression":1.0, "beamType":"|BOUNDED", "beamLongBound":1, "beamShortBound":1},
         {"beamSpring":0, "beamDamp":7400},
@@ -157,8 +157,8 @@
     "etk800EvAirSuspension": {
         "frontAirEnabled": true,
         "frontProfile": "wide",
-        "frontMinMm": -30,
-        "frontMaxMm": 58,
+        "frontMinMm": -15,
+        "frontMaxMm": 55,
         "frontBaseMm": -8,
     },
     "beams": [
@@ -166,9 +166,9 @@
         //widebody front air springs
         {"beamPrecompression":1, "beamType":"|NORMAL"},
         {"beamDeform":35000, "beamStrength":240000},
-        {"beamSpring":38000, "beamDamp":0},
-        ["fh4r", "fs1r", {"vkTag":"spring_FR", "name":"spring_FR", "precompressionRange":"$=0.072 + $airHeightOffset_F", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":40, "volumeFactor":2.1, "decayFactor":20, "noiseFactor":0.01, "pitchFactor":0.40, "maxStress":6800}],
-        ["fh4l", "fs1l", {"vkTag":"spring_FL", "name":"spring_FL", "precompressionRange":"$=0.072 + $airHeightOffset_F", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":40, "volumeFactor":2.1, "decayFactor":20, "noiseFactor":0.01, "pitchFactor":0.40, "maxStress":6800}],
+        {"beamSpring":48000, "beamDamp":0},
+        ["fh4r", "fs1r", {"vkTag":"spring_FR", "name":"spring_FR", "precompressionRange":"$=0.044 + $airHeightOffset_F", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":40, "volumeFactor":2.1, "decayFactor":20, "noiseFactor":0.01, "pitchFactor":0.40, "maxStress":6800}],
+        ["fh4l", "fs1l", {"vkTag":"spring_FL", "name":"spring_FL", "precompressionRange":"$=0.044 + $airHeightOffset_F", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":40, "volumeFactor":2.1, "decayFactor":20, "noiseFactor":0.01, "pitchFactor":0.40, "maxStress":6800}],
         //adaptive dampers
         {"beamPrecompression":1.0, "beamType":"|BOUNDED", "beamLongBound":1, "beamShortBound":1},
         {"beamSpring":0, "beamDamp":7600},
@@ -177,14 +177,14 @@
         ["fh1l", "fs1l", {"vkTag":"damper_FL", "name":"shock_FL", "beamDampFast":2000, "beamDampRebound":9500, "beamDampReboundFast":3200, "beamDampVelocitySplit":0.25, "dampCutoffHz":500}],
         //progressive air sleeve bumpstop
         {"beamSpring":0, "beamDamp":0},
-        {"beamLimitSpring":72000, "beamLimitDamp":2200},
-        ["fh4r", "fs1r", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.055 - ($airHeightOffset_F * 0.70), 0.040, 0.085)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
-        ["fh4l", "fs1l", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.055 - ($airHeightOffset_F * 0.70), 0.040, 0.085)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        {"beamLimitSpring":88000, "beamLimitDamp":2600},
+        ["fh4r", "fs1r", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.068 - ($airHeightOffset_F * 0.70), 0.050, 0.092)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        ["fh4l", "fs1l", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.068 - ($airHeightOffset_F * 0.70), 0.050, 0.092)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
         //ramp-rated secondary hydro-bumpstop (SUS-12)
         {"beamSpring":0, "beamDamp":0},
-        {"beamLimitSpring":280000, "beamLimitDamp":13500},
-        ["fh4r", "fs1r", {"longBoundRange":"$=clamp(0.115 + ($airHeightOffset_F * 0.85), 0.095, 0.150)", "shortBoundRange":"$=clamp(0.085 - ($airHeightOffset_F * 0.65), 0.068, 0.110)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
-        ["fh4l", "fs1l", {"longBoundRange":"$=clamp(0.115 + ($airHeightOffset_F * 0.85), 0.095, 0.150)", "shortBoundRange":"$=clamp(0.085 - ($airHeightOffset_F * 0.65), 0.068, 0.110)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        {"beamLimitSpring":360000, "beamLimitDamp":16500},
+        ["fh4r", "fs1r", {"longBoundRange":"$=clamp(0.115 + ($airHeightOffset_F * 0.85), 0.095, 0.150)", "shortBoundRange":"$=clamp(0.096 - ($airHeightOffset_F * 0.65), 0.076, 0.118)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        ["fh4l", "fs1l", {"longBoundRange":"$=clamp(0.115 + ($airHeightOffset_F * 0.85), 0.095, 0.150)", "shortBoundRange":"$=clamp(0.096 - ($airHeightOffset_F * 0.65), 0.076, 0.118)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
     ],
 },
@@ -206,8 +206,8 @@
     "etk800EvAirSuspension": {
         "rearAirEnabled": true,
         "rearProfile": "standard",
-        "rearMinMm": -35,
-        "rearMaxMm": 45,
+        "rearMinMm": -15,
+        "rearMaxMm": 55,
         "rearBaseMm": 0,
     },
     "beams": [
@@ -215,9 +215,9 @@
         //rear air springs
         {"beamPrecompression":1, "beamType":"|NORMAL"},
         {"beamDeform":35000, "beamStrength":240000},
-        {"beamSpring":38000, "beamDamp":0},
-        ["rh1r", "r1rr", {"vkTag":"spring_RR", "name":"spring_RR", "precompressionRange":"$=0.112 + ($airHeightOffset_R * 0.92)", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":35, "volumeFactor":2.0, "decayFactor":20, "noiseFactor":0.01, "pitchFactor":0.35, "maxStress":6800}],
-        ["rh1l", "r1ll", {"vkTag":"spring_RL", "name":"spring_RL", "precompressionRange":"$=0.112 + ($airHeightOffset_R * 0.92)", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":35, "volumeFactor":2.0, "decayFactor":20, "noiseFactor":0.01, "pitchFactor":0.35, "maxStress":6800}],
+        {"beamSpring":48000, "beamDamp":0},
+        ["rh1r", "r1rr", {"vkTag":"spring_RR", "name":"spring_RR", "precompressionRange":"$=0.102 + ($airHeightOffset_R * 0.92)", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":35, "volumeFactor":2.0, "decayFactor":20, "noiseFactor":0.01, "pitchFactor":0.35, "maxStress":6800}],
+        ["rh1l", "r1ll", {"vkTag":"spring_RL", "name":"spring_RL", "precompressionRange":"$=0.102 + ($airHeightOffset_R * 0.92)", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":35, "volumeFactor":2.0, "decayFactor":20, "noiseFactor":0.01, "pitchFactor":0.35, "maxStress":6800}],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
     ],
 },
@@ -239,8 +239,8 @@
     "etk800EvAirSuspension": {
         "rearAirEnabled": true,
         "rearProfile": "xc",
-        "rearMinMm": -30,
-        "rearMaxMm": 55,
+        "rearMinMm": -15,
+        "rearMaxMm": 65,
         "rearBaseMm": 20,
     },
     "beams": [
@@ -248,9 +248,9 @@
         //rear XC air springs
         {"beamPrecompression":1, "beamType":"|NORMAL"},
         {"beamDeform":35000, "beamStrength":240000},
-        {"beamSpring":36000, "beamDamp":0},
-        ["rh1r", "r1rr", {"vkTag":"spring_RR", "name":"spring_RR", "precompressionRange":"$=0.140 + ($airHeightOffset_R * 0.92)", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":25, "volumeFactor":2.2, "decayFactor":15, "noiseFactor":0.01, "pitchFactor":0.30, "maxStress":6800}],
-        ["rh1l", "r1ll", {"vkTag":"spring_RL", "name":"spring_RL", "precompressionRange":"$=0.140 + ($airHeightOffset_R * 0.92)", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":25, "volumeFactor":2.2, "decayFactor":15, "noiseFactor":0.01, "pitchFactor":0.30, "maxStress":6800}],
+        {"beamSpring":44000, "beamDamp":0},
+        ["rh1r", "r1rr", {"vkTag":"spring_RR", "name":"spring_RR", "precompressionRange":"$=0.152 + ($airHeightOffset_R * 0.92)", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":25, "volumeFactor":2.2, "decayFactor":15, "noiseFactor":0.01, "pitchFactor":0.30, "maxStress":6800}],
+        ["rh1l", "r1ll", {"vkTag":"spring_RL", "name":"spring_RL", "precompressionRange":"$=0.152 + ($airHeightOffset_R * 0.92)", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":25, "volumeFactor":2.2, "decayFactor":15, "noiseFactor":0.01, "pitchFactor":0.30, "maxStress":6800}],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
     ],
 },
@@ -272,8 +272,8 @@
     "etk800EvAirSuspension": {
         "rearAirEnabled": true,
         "rearProfile": "wide",
-        "rearMinMm": -30,
-        "rearMaxMm": 40,
+        "rearMinMm": -15,
+        "rearMaxMm": 55,
         "rearBaseMm": -8,
     },
     "beams": [
@@ -281,9 +281,9 @@
         //widebody rear air springs
         {"beamPrecompression":1, "beamType":"|NORMAL"},
         {"beamDeform":35000, "beamStrength":240000},
-        {"beamSpring":42000, "beamDamp":0},
-        ["rh1r", "r1rr", {"vkTag":"spring_RR", "name":"spring_RR", "precompressionRange":"$=0.095 + ($airHeightOffset_R * 0.92)", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":40, "volumeFactor":2.2, "decayFactor":30, "noiseFactor":0.01, "pitchFactor":0.40, "maxStress":6800}],
-        ["rh1l", "r1ll", {"vkTag":"spring_RL", "name":"spring_RL", "precompressionRange":"$=0.095 + ($airHeightOffset_R * 0.92)", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":40, "volumeFactor":2.2, "decayFactor":30, "noiseFactor":0.01, "pitchFactor":0.40, "maxStress":6800}],
+        {"beamSpring":54000, "beamDamp":0},
+        ["rh1r", "r1rr", {"vkTag":"spring_RR", "name":"spring_RR", "precompressionRange":"$=0.072 + ($airHeightOffset_R * 0.92)", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":40, "volumeFactor":2.2, "decayFactor":30, "noiseFactor":0.01, "pitchFactor":0.40, "maxStress":6800}],
+        ["rh1l", "r1ll", {"vkTag":"spring_RL", "name":"spring_RL", "precompressionRange":"$=0.072 + ($airHeightOffset_R * 0.92)", "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01", "colorFactor":0.4, "attackFactor":40, "volumeFactor":2.2, "decayFactor":30, "noiseFactor":0.01, "pitchFactor":0.40, "maxStress":6800}],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
     ],
 },
@@ -324,13 +324,13 @@
         //progressive air sleeve bumpstop
         {"beamSpring":0, "beamDamp":0},
         {"beamLimitSpring":72000, "beamLimitDamp":2500},
-        ["rh1r", "r1rr", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.045 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.65), 0.032, 0.070)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
-        ["rh1l", "r1ll", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.045 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.65), 0.032, 0.070)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        ["rh1r", "r1rr", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.068 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.65), 0.050, 0.092)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        ["rh1l", "r1ll", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.068 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.65), 0.050, 0.092)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
         //ramp-rated hard bump stop (SUS-12)
         {"beamSpring":0, "beamDamp":0},
         {"beamLimitSpring":280000, "beamLimitDamp":13500},
-        ["rh1r", "r1rr", {"longBoundRange":"$=clamp(0.115 + (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.80), 0.095, 0.145)", "shortBoundRange":"$=clamp(0.085 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.60), 0.068, 0.105)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
-        ["rh1l", "r1ll", {"longBoundRange":"$=clamp(0.115 + (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.80), 0.095, 0.145)", "shortBoundRange":"$=clamp(0.085 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.60), 0.068, 0.105)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        ["rh1r", "r1rr", {"longBoundRange":"$=clamp(0.115 + (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.80), 0.095, 0.145)", "shortBoundRange":"$=clamp(0.096 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.60), 0.076, 0.118)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        ["rh1l", "r1ll", {"longBoundRange":"$=clamp(0.115 + (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.80), 0.095, 0.145)", "shortBoundRange":"$=clamp(0.096 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.60), 0.076, 0.118)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
     ],
 },
@@ -370,14 +370,14 @@
         ["rh1l", "r1ll", {"vkTag":"damper_RL", "name":"shock_RL", "beamDampFast":1750, "beamDampRebound":9100, "beamDampReboundFast":3050, "beamDampVelocitySplit":0.25, "dampCutoffHz":500}],
         //progressive air sleeve bumpstop
         {"beamSpring":0, "beamDamp":0},
-        {"beamLimitSpring":72000, "beamLimitDamp":2500},
-        ["rh1r", "r1rr", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.045 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.65), 0.032, 0.070)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
-        ["rh1l", "r1ll", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.045 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.65), 0.032, 0.070)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        {"beamLimitSpring":88000, "beamLimitDamp":2800},
+        ["rh1r", "r1rr", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.068 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.65), 0.050, 0.092)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        ["rh1l", "r1ll", {"longBoundRange":1, "shortBoundRange":"$=clamp(0.068 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.65), 0.050, 0.092)", "boundZone":0.1, "beamLimitDampRebound":0, "dampCutoffHz":500}],
         //ramp-rated hard bump stop (SUS-12)
         {"beamSpring":0, "beamDamp":0},
-        {"beamLimitSpring":280000, "beamLimitDamp":13500},
-        ["rh1r", "r1rr", {"longBoundRange":"$=clamp(0.115 + (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.80), 0.095, 0.145)", "shortBoundRange":"$=clamp(0.085 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.60), 0.068, 0.105)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
-        ["rh1l", "r1ll", {"longBoundRange":"$=clamp(0.115 + (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.80), 0.095, 0.145)", "shortBoundRange":"$=clamp(0.085 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.60), 0.068, 0.105)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        {"beamLimitSpring":360000, "beamLimitDamp":16500},
+        ["rh1r", "r1rr", {"longBoundRange":"$=clamp(0.115 + (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.80), 0.095, 0.145)", "shortBoundRange":"$=clamp(0.095 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.60), 0.075, 0.116)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
+        ["rh1l", "r1ll", {"longBoundRange":"$=clamp(0.115 + (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.80), 0.095, 0.145)", "shortBoundRange":"$=clamp(0.095 - (($airHeightOffset_R == nil and 0 or $airHeightOffset_R) * 0.60), 0.075, 0.116)", "boundZone":0.05, "beamLimitDampRebound":0, "dampCutoffHz":500}],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
     ],
 },

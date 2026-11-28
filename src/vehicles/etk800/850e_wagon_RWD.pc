@@ -109,7 +109,6 @@
     "wheel_R_5":"etk_wheel_06a_18x9_R"
   },
   "vars":{
-    "$airHeightOffset_R":0.014,
     "$finaldrive_R":8.5,
     "$fuel":85,
     "$headlightPitchComp":0.4

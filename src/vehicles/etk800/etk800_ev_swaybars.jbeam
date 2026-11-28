@@ -75,7 +75,7 @@
             ["soft",      0.68,         0.8],
             ["regular",   1.00,         1.0],
             ["hard",       1.40,         1.20],
-            ["race_agile", 1.56,         1.28],
+            ["race_agile", 1.70,         1.32],
         ],
     },
     "nodes": [
@@ -92,7 +92,7 @@
     ],
     "torsionbars": [
         ["id1:", "id2:", "id3:", "id4:"],
-        {"spring":1101, "damp":10, "deform":1000, "strength":9999999},
+        {"spring":1650, "damp":10, "deform":1000, "strength":9999999},
         ["arbrr", "rx4r", "rx4l", "arbrl", {"name":"evSwayBarR", "vkTag":"arb_R"}],
     ],
     "beams": [
@@ -147,7 +147,7 @@
     ],
     "torsionbars": [
         ["id1:", "id2:", "id3:", "id4:"],
-        {"spring":5420, "damp":10, "deform":10000, "strength":9999999},
+        {"spring":4900, "damp":10, "deform":10000, "strength":9999999},
         ["arbfr", "fx1r", "fx1l", "arbfl", {"name":"evSwayBarF", "vkTag":"arb_F"}],
     ],
     "beams": [
@@ -185,7 +185,7 @@
             ["soft",      0.68,         0.8],
             ["regular",   1.00,         1.0],
             ["hard",       1.40,         1.20],
-            ["race_agile", 1.56,         1.28],
+            ["race_agile", 1.70,         1.32],
         ],
     },
     "nodes": [
@@ -202,7 +202,7 @@
     ],
     "torsionbars": [
         ["id1:", "id2:", "id3:", "id4:"],
-        {"spring":1101, "damp":10, "deform":1000, "strength":9999999},
+        {"spring":1850, "damp":10, "deform":1000, "strength":9999999},
         ["arbrr", "rx4r", "rx4l", "arbrl", {"name":"evSwayBarR", "vkTag":"arb_R"}],
     ],
     "beams": [

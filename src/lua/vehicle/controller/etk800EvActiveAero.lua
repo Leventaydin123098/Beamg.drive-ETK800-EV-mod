@@ -50,8 +50,8 @@ local REAR_SPREAD_MAX = 0.295
 local REAR_CENTER_ELEV = 0.026
 local REAR_WING_PIVOT_Y = 2.080
 local REAR_WING_PIVOT_Z = 1.015
-local REAR_FIN_L_REST = vec3(-0.541, 2.05535, 0.99061)
-local REAR_FIN_R_REST = vec3(0.541, 2.05535, 0.99061)
+local REAR_FIN_L_REST = vec3(-0.5435, 2.05535, 0.984)
+local REAR_FIN_R_REST = vec3(0.5435, 2.05535, 0.984)
 
 local FRONT_DROP_MAX = 0.008
 local FRONT_CENTER_DROP = 0.014
@@ -73,10 +73,10 @@ local MAX_FRONT_AXLE_FORCE_N = 26000
 local MAX_REAR_AXLE_FORCE_N = 34000
 
 local RACE_AERO_PROFILES = {
-  race           = { up1 = 85.0, up2 = 120.0, up3 = 150.0, dn1 = 65.0, dn2 = 90.0, dn3 = 115.0, basePitchLo = 12.0, basePitchHi = 16.0, steerGain = 10.5, rearMinRatio = 1.22, uFlapStraight = 5.0, uFlapCornerAdd = 28.0, uFlapDump = 0.82, uFlapBias = 4.0, finCoef = 0.58, pitchRate = 250.0, brkThresh = 0.14, drsStraight = false },
-  track_balanced = { up1 = 85.0, up2 = 120.0, up3 = 150.0, dn1 = 65.0, dn2 = 90.0, dn3 = 115.0, basePitchLo = 13.0, basePitchHi = 18.0, steerGain = 11.0, rearMinRatio = 1.22, uFlapStraight = 5.0, uFlapCornerAdd = 30.0, uFlapDump = 0.80, uFlapBias = 5.0, finCoef = 0.58, pitchRate = 270.0, brkThresh = 0.12, drsStraight = true  },
-  track_corner   = { up1 = 80.0, up2 = 110.0, up3 = 135.0, dn1 = 60.0, dn2 = 85.0, dn3 = 105.0, basePitchLo = 15.0, basePitchHi = 20.0, steerGain = 12.0, rearMinRatio = 1.20, uFlapStraight = 8.0, uFlapCornerAdd = 32.0, uFlapDump = 0.76, uFlapBias = 6.0, finCoef = 0.54, pitchRate = 280.0, brkThresh = 0.12, drsStraight = false },
-  track_straight = { up1 = 85.0, up2 = 120.0, up3 = 150.0, dn1 = 65.0, dn2 = 90.0, dn3 = 115.0, basePitchLo = 7.0,  basePitchHi = 10.0, steerGain = 16.0, rearMinRatio = 1.24, uFlapStraight = 2.0, uFlapCornerAdd = 32.0, uFlapDump = 0.86, uFlapBias = 4.0, finCoef = 0.64, pitchRate = 300.0, brkThresh = 0.10, drsStraight = true  },
+  race           = { up1 = 85.0, up2 = 120.0, up3 = 150.0, dn1 = 65.0, dn2 = 90.0, dn3 = 115.0, basePitchLo = 12.0, basePitchHi = 16.0, steerGain = 10.5, rearMinRatio = 1.06, uFlapStraight = 5.0, uFlapCornerAdd = 28.0, uFlapDump = 0.72, uFlapBias = 4.0, finCoef = 0.05, pitchRate = 250.0, brkThresh = 0.14, drsStraight = false },
+  track_balanced = { up1 = 85.0, up2 = 120.0, up3 = 150.0, dn1 = 65.0, dn2 = 90.0, dn3 = 115.0, basePitchLo = 13.0, basePitchHi = 18.0, steerGain = 11.0, rearMinRatio = 1.06, uFlapStraight = 5.0, uFlapCornerAdd = 30.0, uFlapDump = 0.70, uFlapBias = 5.0, finCoef = 0.05, pitchRate = 270.0, brkThresh = 0.12, drsStraight = true  },
+  track_corner   = { up1 = 80.0, up2 = 110.0, up3 = 135.0, dn1 = 60.0, dn2 = 85.0, dn3 = 105.0, basePitchLo = 15.0, basePitchHi = 20.0, steerGain = 12.0, rearMinRatio = 1.04, uFlapStraight = 8.0, uFlapCornerAdd = 32.0, uFlapDump = 0.66, uFlapBias = 6.0, finCoef = 0.04, pitchRate = 280.0, brkThresh = 0.12, drsStraight = false },
+  track_straight = { up1 = 85.0, up2 = 120.0, up3 = 150.0, dn1 = 65.0, dn2 = 90.0, dn3 = 115.0, basePitchLo = 7.0,  basePitchHi = 10.0, steerGain = 16.0, rearMinRatio = 1.08, uFlapStraight = 2.0, uFlapCornerAdd = 32.0, uFlapDump = 0.76, uFlapBias = 4.0, finCoef = 0.06, pitchRate = 300.0, brkThresh = 0.10, drsStraight = true  },
 }
 
 -- Persistent preference across Ctrl+R reset() (matches etk800EvAirSuspension pattern)
@@ -132,11 +132,11 @@ local state = {
   hasRegisteredQuickAccess = false,
 
   -- Sequenced kinematic smoothers
-  rArmDeg = 0,       -- 0 (stowed) .. 88 deg (4-bar rearward+upward swing)
-  rSpread = 0,       -- 0 .. 1
-  rCenter = 0,       -- 0 .. 1
-  rFinFoldDeg = 90.0,-- 90 (stowed flat inward) -> 0 (upright parallel vertical)
-  rPitchDeg = 0,     -- 0 .. 48 deg (continuous adaptive AoA / airbrake)
+  rArmDeg = 0,        -- 0 (stowed) .. 88 deg (4-bar rearward+upward swing)
+  rSpread = 0,        -- 0 .. 1
+  rCenter = 0,        -- 0 .. 1
+  rFinFoldDeg = 270.0,-- 270 (stowed under wing) -> 180 -> 90 -> 0 (upright parallel vertical, outboard swing)
+  rPitchDeg = 0,      -- 0 .. 48 deg (continuous adaptive AoA / airbrake)
   rDiffDeg = 0,      -- 0 .. 26 deg
   trackFlapDeg = 0,  -- 0 (DRS open) .. 26 (corner) .. 52 (airbrake)
   drsActive = false,
@@ -162,7 +162,7 @@ local state = {
   targetStage = 0,
   allowWeathervane = true,
   activePitchRate = 185.0,
-  activeFinBase = 0.42,
+  activeFinBase = 0.04,
   latGFilt = 0,
   steerFilt = 0,
   betaFilt = 0,
@@ -326,7 +326,7 @@ local function computeAdaptiveTargets(dt)
   local isRace = (rProf ~= nil)
   state.allowWeathervane = (dMode ~= "off" and dMode ~= "track_off")
   state.activePitchRate = isRace and rProf.pitchRate or 185.0
-  state.activeFinBase = isRace and rProf.finCoef or 0.42
+  state.activeFinBase = isRace and rProf.finCoef or 0.04
 
   local modeKey = persistentPrefs.aeroModeKey
   if modeKey == "stow" then
@@ -363,6 +363,20 @@ local function computeAdaptiveTargets(dt)
       rArmDeg = REAR_ARM_DALPHA_AIRBRAKE, rSpread = 1.0, rCenter = 1.0, rFinUpright = true, rPitchDeg = 46.0, rDiffDeg = 24.0,
       fFwd = 1.0, fSpread = 1.0, fCenter = 1.0, fFinUpright = true, fPitchDeg = 1.5,
       fUFlapL = 38.0, fUFlapR = 38.0, fFlapCDeg = 52.0, fFlapSDeg = 50.0, fPop = 1.22,
+    }
+  end
+
+  -- Launch Control Active Aero: immediately deploy Stage 3 full-width low-drag launch stance during staging & launch
+  local launchState = electrics.values.evLaunchControl or 0
+  if launchState >= 1 then
+    state.autoMechStage = 3
+    state.stageHoldTimer = 2.5
+    state.brakeBlend = moveTowards(state.brakeBlend, 0.0, 6.0, dt)
+    return {
+      stage = 3, deploy = 1.0,
+      rArmDeg = REAR_ARM_DALPHA_MAX, rSpread = 1.0, rCenter = 1.0, rFinUpright = true, rPitchDeg = 7.0, rDiffDeg = 10.0,
+      fFwd = 1.0, fSpread = 1.0, fCenter = 1.0, fFinUpright = true, fPitchDeg = 0.0,
+      fUFlapL = 2.0, fUFlapR = 2.0, fFlapCDeg = 18.0, fFlapSDeg = 16.0, fPop = 0.45,
     }
   end
 
@@ -536,12 +550,12 @@ local function computeAdaptiveTargets(dt)
 
   local drivePitch = clamp(basePitch + steerBoost + cornerBoost + alignBoost + pitchTrim, 4.0, 28.0)
   if state.frontIntact and state.claFront > 0.25 and (isRace or speedKmh >= 130.0) then
-    local targetRatio = isRace and rProf.rearMinRatio or 1.20
+    local targetRatio = isRace and rProf.rearMinRatio or 1.06
     if isRace and rProf.drsStraight and fSteer < 0.045 and fLatG < 1.3 and fBeta < 1.3 and state.brakeBlend < 0.04 then
-      targetRatio = 1.18
+      targetRatio = 1.04
     end
     local reqWingRaw = state.claFront * targetRatio - state.claRearDiff
-    local reqAoaN = clamp((reqWingRaw / 1.08 - 0.55) / 2.15, 0.0, 1.0)
+    local reqAoaN = clamp((reqWingRaw / 1.08 - 0.45) / 1.65, 0.0, 1.0)
     local minBalancedPitch = deg(asin(clamp(reqAoaN * sin(rad(28.0)), 0.0, 0.95)))
     drivePitch = max(drivePitch, clamp(minBalancedPitch, 4.0, 28.0))
   end
@@ -594,8 +608,8 @@ local function computeAdaptiveTargets(dt)
 
   local demand = clamp(0.35 * speedNorm + 0.45 * clamp(fLatG / 8.5, 0.0, 1.0) + 0.55 * clamp(fBeta / 8.0, 0.0, 1.0), 0.0, 1.0)
 
-  -- Dynamic active front upper wing flaps: low-drag straight + corner bite + instant stability dump on braking/oversteer
-  local stabDump = clamp(state.brakeBlend * 0.90 + clamp((fBeta - 1.5) / 5.0, 0.0, 1.0) * 0.85 + fYaw * 0.90, 0.0, 1.0)
+  -- Dynamic active front upper wing flaps: low-drag straight + corner bite + stability dump only on real braking/oversteer
+  local stabDump = clamp(state.brakeBlend * 0.90 + clamp((fBeta - 3.2) / 5.5, 0.0, 1.0) * 0.85 + clamp((fYaw - 0.12) / 0.88, 0.0, 1.0) * 0.90, 0.0, 1.0)
   local cornerDemand = max(clamp((fSteer - 0.04) / 0.26, 0.0, 1.0), clamp((fLatG - 1.4) / 7.5, 0.0, 1.0))
   local uFlapBase = 0.0
   local uFlapBiasL, uFlapBiasR = 0.0, 0.0
@@ -653,23 +667,23 @@ local function updateRearSequencing(tgt, dt)
   local tgtArmDeg = tgt.rArmDeg
   local tgtSpread = tgt.rSpread or 0.0
   local tgtCenter = tgt.rCenter or 0.0
-  local tgtFinFoldDeg = (tgt.deploy > 0.5 and tgt.rFinUpright) and 0.0 or 90.0
+  local tgtFinFoldDeg = (tgt.deploy > 0.5 and tgt.rFinUpright) and 0.0 or 270.0
   local tgtPitchDeg = (tgt.deploy > 0.5 and tgt.rFinUpright) and tgt.rPitchDeg or 0.0
   local tgtDiffDeg = (tgt.deploy > 0.5) and tgt.rDiffDeg or 0.0
 
   local armNorm = clamp(state.rArmDeg / REAR_ARM_DALPHA_CRUISE, 0.0, 1.2)
 
-  -- Strict non-overlapping hydraulic sequencing (arm: 95 deg/s, spread: 1.6/s, finFold: 180 deg/s, pitch: 32-55/180 deg/s, 0.5 deg deadband)
-  if tgtFinFoldDeg > 45.0 then
+  -- Strict non-overlapping hydraulic sequencing (arm: 95 deg/s, spread: 1.6/s, finFold: 340 deg/s outboard swing 270->0, pitch: 32-55/180 deg/s)
+  if tgtFinFoldDeg > 135.0 then
     if abs(state.rPitchDeg) <= 0.5 then
-      state.rFinFoldDeg = moveTowards(state.rFinFoldDeg, 90.0, 180.0, dt)
+      state.rFinFoldDeg = moveTowards(state.rFinFoldDeg, 270.0, 340.0, dt)
     end
   elseif state.rSpread >= 0.92 then
-    state.rFinFoldDeg = moveTowards(state.rFinFoldDeg, 0.0, 180.0, dt)
+    state.rFinFoldDeg = moveTowards(state.rFinFoldDeg, 0.0, 340.0, dt)
   end
 
   if tgtSpread < 0.05 then
-    if state.rFinFoldDeg >= 89.0 then
+    if state.rFinFoldDeg >= 269.0 then
       state.rSpread = moveTowards(state.rSpread, 0.0, 1.6, dt)
       state.rCenter = moveTowards(state.rCenter, 0.0, 1.8, dt)
     end
@@ -699,7 +713,7 @@ local function updateRearSequencing(tgt, dt)
   if tgtArmDeg > state.rArmDeg then
     state.rArmDeg = moveTowards(state.rArmDeg, tgtArmDeg, 95.0, dt)
   elseif tgt.deploy < 0.5 then
-    if state.rSpread <= 0.02 and state.rCenter <= 0.02 and abs(state.rPitchDeg) <= 0.5 and state.rFinFoldDeg >= 89.0 then
+    if state.rSpread <= 0.02 and state.rCenter <= 0.02 and abs(state.rPitchDeg) <= 0.5 and state.rFinFoldDeg >= 269.0 then
       state.rArmDeg = moveTowards(state.rArmDeg, 0.0, 95.0, dt)
     end
   else
@@ -785,14 +799,14 @@ local function applyRearProps()
   local dyRear = REAR_ARM_LEN * (cos(REAR_ARM_THETA0) - cos(alpha))
   local dzRear = REAR_ARM_LEN * (sin(alpha) - sin(REAR_ARM_THETA0))
   local spreadM = state.rSpread * REAR_SPREAD_MAX
-  local centerDzM = state.rCenter * REAR_CENTER_ELEV
+  local centerDzM = -(1.0 - state.rCenter) * REAR_CENTER_ELEV
   local pitchDeg = state.rPitchDeg
   local pitchRad = rad(pitchDeg)
 
   setPropTransform("evAeroWingC", 0.0, dyRear, dzRear + centerDzM, pitchDeg, 0.0, 0.0)
   setPropTransform("evAeroWingL", -spreadM, dyRear, dzRear, pitchDeg, 0.0, 0.0)
   setPropTransform("evAeroWingR", spreadM, dyRear, dzRear, pitchDeg, 0.0, 0.0)
-  setPropTransform("evAeroWingCar", 0.0, dyRear, dzRear, 0.0, 0.0, 0.0)
+  setPropTransform("evAeroWingCar", 0.0, dyRear, dzRear, pitchDeg, 0.0, 0.0)
 
   -- Already-upright parallel vertical endplates: NEVER mix rx and ry simultaneously!
   local cp, sp = cos(pitchRad), sin(pitchRad)
@@ -803,7 +817,7 @@ local function applyRearProps()
   }) do
     if finFoldDeg > 0.5 then
       local dx = spec.sx * spreadM
-      setPropTransform(spec.func, dx, dyRear, dzRear, 0.0, -spec.sx * finFoldDeg, 0.0)
+      setPropTransform(spec.func, dx, dyRear, dzRear, 0.0, spec.sx * finFoldDeg, 0.0)
     else
       local vy = spec.rest.y - REAR_WING_PIVOT_Y
       local vz = spec.rest.z - REAR_WING_PIVOT_Z
@@ -988,18 +1002,18 @@ local function updateAeroCoefficients()
   if state.rearWingInstalled then
     if state.rearWingIntact then
       local extN = clamp(state.rArmDeg / REAR_ARM_DALPHA_CRUISE, 0.0, 1.15)
-      local finUprightN = 1.0 - clamp(state.rFinFoldDeg / 90.0, 0.0, 1.0)
+      local finUprightN = 1.0 - clamp(state.rFinFoldDeg / 270.0, 0.0, 1.0)
       local areaFactor = clamp(extN, 0.0, 1.08) * (0.64 + 0.26 * state.rSpread + 0.10 * state.rCenter)
       local pitchRad = rad(clamp(state.rPitchDeg, 0.0, 48.0))
       local sin28 = sin(rad(28.0))
       if state.rPitchDeg <= 28.0 then
         local aoaN = clamp(sin(pitchRad) / sin28, 0.0, 1.05)
-        rawClaWing = areaFactor * (0.55 + 2.15 * aoaN) * (0.92 + 0.08 * finUprightN)
-        rawCdaWing = areaFactor * (0.045 + 0.220 * aoaN)
+        rawClaWing = areaFactor * (0.45 + 1.65 * aoaN) * (0.92 + 0.08 * finUprightN)
+        rawCdaWing = areaFactor * (0.040 + 0.185 * aoaN)
       else
         local brkBlend = clamp((state.rPitchDeg - 28.0) / 18.0, 0.0, 1.0)
-        rawClaWing = areaFactor * (2.70 + 0.25 * brkBlend) * (0.92 + 0.08 * finUprightN)
-        rawCdaWing = areaFactor * (0.265 + 1.150 * brkBlend)
+        rawClaWing = areaFactor * (2.10 + 0.25 * brkBlend) * (0.92 + 0.08 * finUprightN)
+        rawCdaWing = areaFactor * (0.225 + 1.100 * brkBlend)
       end
       if state.rArmDeg < 2.0 then
         rawCdaWing = -0.008
@@ -1007,21 +1021,21 @@ local function updateAeroCoefficients()
     end
     state.claRearWing = rawClaWing
     state.cdaRearWing = rawCdaWing
-    state.finAlignCoef = (state.rearWingIntact and state.rArmDeg > 35.0 and state.rFinFoldDeg < 15.0) and (state.activeFinBase or 0.42) or 0.0
+    state.finAlignCoef = (state.rearWingIntact and state.rArmDeg > 35.0 and state.rFinFoldDeg < 15.0) and (state.activeFinBase or 0.04) or 0.0
   elseif state.trackWingInstalled then
     if state.trackWingIntact then
       if state.trackFlapDeg <= 26.0 then
         local flapN = clamp(state.trackFlapDeg / 26.0, 0.0, 1.0)
-        rawClaWing = 0.78 + 0.08 + 1.10 * flapN
-        rawCdaWing = 0.095 + 0.125 * flapN
+        rawClaWing = 0.90 + 0.10 + 1.45 * flapN
+        rawCdaWing = 0.095 + 0.135 * flapN
       else
         local brkN = clamp((state.trackFlapDeg - 26.0) / 26.0, 0.0, 1.0)
-        rawClaWing = 1.96 + 0.17 * brkN
-        rawCdaWing = 0.220 + 0.930 * brkN
+        rawClaWing = 2.45 + 0.25 * brkN
+        rawCdaWing = 0.230 + 0.950 * brkN
       end
       state.claRearWing = rawClaWing
       state.cdaRearWing = rawCdaWing
-      state.finAlignCoef = 0.58
+      state.finAlignCoef = 0.06
     else
       state.claRearWing = 0.0
       state.cdaRearWing = 0.0
@@ -1039,12 +1053,12 @@ local function updateAeroCoefficients()
     if state.rearDiffIntact then
       local dNorm = clamp(state.rDiffDeg / 16.0, 0.0, 1.6)
       if state.rDiffDeg <= 16.0 then
-        rawClaDiff = 0.12 + 0.76 * dNorm
-        rawCdaDiff = 0.015 + 0.055 * dNorm
+        rawClaDiff = 0.10 + 0.58 * dNorm
+        rawCdaDiff = 0.014 + 0.048 * dNorm
       else
         local dBrk = clamp((state.rDiffDeg - 16.0) / 8.0, 0.0, 1.0)
-        rawClaDiff = 0.88 + 0.12 * dBrk
-        rawCdaDiff = 0.070 + 0.090 * dBrk
+        rawClaDiff = 0.68 + 0.10 * dBrk
+        rawCdaDiff = 0.062 + 0.080 * dBrk
       end
     end
     state.claRearDiff = rawClaDiff
@@ -1053,8 +1067,8 @@ local function updateAeroCoefficients()
     if state.trackDiffIntact then
       local rearMm = electrics.values.evAirHeightRearMm or 0
       local geGain = clamp(1.0 - (rearMm * 0.006), 0.65, 1.14)
-      rawClaDiff = 0.92 * geGain
-      rawCdaDiff = 0.062
+      rawClaDiff = 1.25 * geGain
+      rawCdaDiff = 0.068
     end
     state.claRearDiff = rawClaDiff
     state.cdaRearDiff = rawCdaDiff
@@ -1072,9 +1086,9 @@ local function updateAeroCoefficients()
       local fFinUpright = 0.90 + 0.10 * (1.0 - clamp(state.fFinFoldDeg / 90.0, 0.0, 1.0))
       local fLouver = clamp(state.fFlapSDeg / 42.0, 0.0, 1.25)
       local uFlapAvg = 0.5 * (state.fUpperFlapL + state.fUpperFlapR)
-      local uFlapCla = 0.85 * clamp(uFlapAvg / 36.0, 0.0, 1.10)
-      local baseCla = 0.15 + fDeploy * fWidth * fFinUpright * (0.75 + 1.10 * clamp(state.fFwd, 0.0, 1.0)) + 0.18 * min(fLouver, 1.0) + uFlapCla
-      rawClaF = baseCla
+      local uFlapCla = 0.84 * clamp(uFlapAvg / 36.0, 0.0, 1.10)
+      local baseCla = 0.14 + fDeploy * fWidth * fFinUpright * (0.68 + 0.96 * clamp(state.fFwd, 0.0, 1.0)) + 0.18 * min(fLouver, 1.0) + uFlapCla
+      rawClaF = min(baseCla, 2.65)
       if fDeploy < 0.05 and fLouver < 0.05 then
         rawCdaF = -0.015
       else
@@ -1088,10 +1102,10 @@ local function updateAeroCoefficients()
     if state.trackFrontIntact then
       local rakeMm = electrics.values.evAirRakeMm or 8
       local rakeGain = clamp(1.0 + (rakeMm - 8.0) * 0.008, 0.92, 1.12)
-      local sductBonusCla = state.frontSductInstalled and 0.20 or 0.0
-      local sductBonusCda = state.frontSductInstalled and 0.010 or 0.0
-      rawClaF = (1.95 * rakeGain) + sductBonusCla
-      rawCdaF = 0.125 + sductBonusCda
+      local sductBonusCla = state.frontSductInstalled and 0.30 or 0.0
+      local sductBonusCda = state.frontSductInstalled and 0.012 or 0.0
+      rawClaF = (2.95 * rakeGain) + sductBonusCla
+      rawCdaF = 0.135 + sductBonusCda
     end
     state.claFront = rawClaF
     state.cdaFront = rawCdaF
@@ -1191,22 +1205,22 @@ end
 
 local function applyDistributedForce(nodeList, vecForce)
   local count = 0
-  for i = 1, #nodeList do
-    if nodeList[i] then
+  for _, cid in pairs(nodeList) do
+    if cid then
       count = count + 1
     end
   end
   if count > 0 then
     local perNode = vecForce / count
-    for i = 1, #nodeList do
-      if nodeList[i] then
-        obj:applyForceVector(nodeList[i], perNode)
+    for _, cid in pairs(nodeList) do
+      if cid then
+        obj:applyForceVector(cid, perNode)
       end
     end
   end
 end
 
-local function updateFixedStep(dt)
+local function updatePhysicsStep(dt)
   local installed = state.rearWingInstalled or state.rearDiffuserInstalled or state.frontAeroInstalled or state.trackWingInstalled or state.trackFrontInstalled or state.trackDiffuserInstalled
   if not installed then
     return
@@ -1289,14 +1303,17 @@ local function updateFixedStep(dt)
     local dirRight = dirFwd:cross(dirUp)
     local vLat = vel:dot(dirRight)
     local _, _, yawAV = obj:getRollPitchYawAngularVelocity()
-    local vLatRear = vLat - (yawAV or 0) * 2.0
+    local vLatRear = vLat - (yawAV or 0) * 1.15
     local sinBetaRear = clamp(vLatRear / max(vFwd, 16.0), -0.40, 0.40)
-    local fAlignLat = clamp(q * state.finAlignCoef * sinBetaRear, -5500, 5500)
-    if abs(fAlignLat) > 1 then
-      applyDistributedForce({
-        state.nodes.t3l, state.nodes.t3r,
-        state.nodes.r4ll, state.nodes.r4rr,
-      }, -dirRight * fAlignLat)
+    if abs(sinBetaRear) > 0.018 then
+      local effSin = (sinBetaRear > 0) and (sinBetaRear - 0.018) or (sinBetaRear + 0.018)
+      local fAlignLat = clamp(q * state.finAlignCoef * effSin, -5500, 5500)
+      if abs(fAlignLat) > 1 then
+        applyDistributedForce({
+          state.nodes.t3l, state.nodes.t3r,
+          state.nodes.r4ll, state.nodes.r4rr,
+        }, -dirRight * fAlignLat)
+      end
     end
   end
 
@@ -1373,8 +1390,17 @@ local function updateTrackAero(dt, skipBrakeBlendUpdate)
     local confirmSec = isStraightDrs and 0.25 or 0.35
     local lockSec = isStraightDrs and 0.65 or 0.90
 
+    local launchState = electrics.values.evLaunchControl or 0
     local brkActive = (dMode == "track_straight") and (speedKmh > 75.0 and rawBrake > 0.25) or (state.brakeBlend > 0.08)
-    if speedKmh < 5.0 then
+    if launchState >= 1 then
+      targetFlapDeg = 0.0
+      stageOut = 1
+      drsActive = true
+      state.drsLockTimer = 0.0
+      state.drsStraightTimer = 0.0
+      state.trackCornerPeakDeg = 0.0
+      state.trackCornerHoldTimer = 0.0
+    elseif speedKmh < 5.0 then
       targetFlapDeg = 0.0
       stageOut = 0
       drsActive = false
@@ -1540,7 +1566,7 @@ local function reset()
   state.streetCornerHoldTimer = 0
   state.streetCornerPeakPitch = 0.0
   state.activePitchRate = 185.0
-  state.activeFinBase = 0.42
+  state.activeFinBase = 0.04
   state.frontForceN = 0
   state.rearWingForceN = 0
   state.rearDiffForceN = 0
@@ -1548,7 +1574,7 @@ local function reset()
   state.rArmDeg = 0
   state.rSpread = 0
   state.rCenter = 0
-  state.rFinFoldDeg = 90.0
+  state.rFinFoldDeg = 270.0
   state.rPitchDeg = 0
   state.rDiffDeg = 0
   state.trackFlapDeg = 0
@@ -1601,7 +1627,7 @@ end
 M.init = init
 M.reset = reset
 M.updateGFX = updateGFX
-M.updateFixedStep = updateFixedStep
+M.update = updatePhysicsStep
 M.serialize = serialize
 M.deserialize = deserialize
 M.cycleAeroMode = cycleAeroMode

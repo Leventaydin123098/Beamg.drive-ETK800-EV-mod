@@ -204,8 +204,6 @@ def main():
         -rear_aero.WING_C_HALF_W, rear_aero.WING_C_HALF_W,
         sample_z, sample_trunk_uvs, True, mats, nx=14, ny=10,
     )
-    for v in wing_C.data.vertices:
-        v.co.z -= rear_aero.CENTER_STOW_DROP
 
     wing_L = rear_aero.build_unified_wing_section(
         "etk800_ev_wing_L_mesh",
@@ -360,26 +358,105 @@ def main():
     bvh_hits = {}
     total_ov = 0
     from mathutils import Matrix
-    for chk_obj, xform in [
-        (wing_C, Matrix.Translation(REAR_WING_PIVOT)),
-        (wing_L, Matrix.Translation(REAR_WING_PIVOT)),
-        (wing_R, Matrix.Translation(REAR_WING_PIVOT)),
-        (fin_L_obj, Matrix.Translation(Vector(fin_L_obj["rest_pivot"])) @ Matrix.Rotation(math.radians(90.0), 4, "Y")),
-        (fin_R_obj, Matrix.Translation(Vector(fin_R_obj["rest_pivot"])) @ Matrix.Rotation(math.radians(-90.0), 4, "Y")),
-    ]:
-        eo = chk_obj.evaluated_get(deps)
+
+    def make_bvh(obj_ref, xform_mat):
+        eo = obj_ref.evaluated_get(deps)
         me = eo.to_mesh()
-        me.transform(xform)
+        me.transform(xform_mat)
         bm_c = bmesh.new()
         bm_c.from_mesh(me)
-        t_c = BVHTree.FromBMesh(bm_c)
+        tree = BVHTree.FromBMesh(bm_c)
         bm_c.free()
         eo.to_mesh_clear()
-        ov_b = t_c.overlap(body_tree)
-        ov_t = t_c.overlap(trunk_tree)
-        if ov_b or ov_t:
-            bvh_hits[chk_obj.name] = {"body": len(ov_b), "trunk": len(ov_t)}
-            total_ov += len(ov_b) + len(ov_t)
+        return tree
+
+    theta0_rad = math.radians(bar_dims[3])
+    arm_len = rear_aero.REAR_ARM_LEN
+    fin_l_rest = Vector(fin_L_obj["rest_pivot"])
+    fin_r_rest = Vector(fin_R_obj["rest_pivot"])
+
+    def compute_pose_xforms(arm_deg, spread_frac, center_frac, fin_fold_deg, pitch_deg):
+        alpha = theta0_rad + math.radians(arm_deg)
+        dy_r = arm_len * (math.cos(theta0_rad) - math.cos(alpha))
+        dz_r = arm_len * (math.sin(alpha) - math.sin(theta0_rad))
+        sp_m = spread_frac * rear_aero.SPREAD_M
+        c_dz = -(1.0 - center_frac) * rear_aero.CENTER_STOW_DROP
+        p_rad = math.radians(pitch_deg)
+        r_pitch = Matrix.Rotation(p_rad, 4, "X")
+        cp, sp = math.cos(p_rad), math.sin(p_rad)
+
+        xf = {
+            "wing_C": Matrix.Translation(REAR_WING_PIVOT + Vector((0.0, dy_r, dz_r + c_dz))) @ r_pitch,
+            "wing_L": Matrix.Translation(REAR_WING_PIVOT + Vector((-sp_m, dy_r, dz_r))) @ r_pitch,
+            "wing_R": Matrix.Translation(REAR_WING_PIVOT + Vector((sp_m, dy_r, dz_r))) @ r_pitch,
+            "carriage": Matrix.Translation(REAR_WING_PIVOT + Vector((0.0, dy_r, dz_r))) @ r_pitch,
+        }
+        for key, rest_p, sx in [("fin_L", fin_l_rest, -1.0), ("fin_R", fin_r_rest, +1.0)]:
+            if fin_fold_deg > 0.5:
+                xf[key] = (
+                    Matrix.Translation(rest_p + Vector((sx * sp_m, dy_r, dz_r)))
+                    @ Matrix.Rotation(math.radians(sx * fin_fold_deg), 4, "Y")
+                )
+            else:
+                vy = rest_p.y - REAR_WING_PIVOT.y
+                vz = rest_p.z - REAR_WING_PIVOT.z
+                py_rot = REAR_WING_PIVOT.y + (vy * cp - vz * sp)
+                pz_rot = REAR_WING_PIVOT.z + (vy * sp + vz * cp)
+                xf[key] = (
+                    Matrix.Translation(Vector((rest_p.x + sx * sp_m, py_rot + dy_r, pz_rot + dz_r)))
+                    @ r_pitch
+                )
+        return xf
+
+    pose_objs = {
+        "wing_C": wing_C,
+        "wing_L": wing_L,
+        "wing_R": wing_R,
+        "carriage": carriage,
+        "fin_L": fin_L_obj,
+        "fin_R": fin_R_obj,
+    }
+    self_pairs = [
+        ("wing_C", "wing_L"),
+        ("wing_C", "wing_R"),
+        ("wing_L", "wing_R"),
+        ("carriage", "wing_C"),
+        ("carriage", "wing_L"),
+        ("carriage", "wing_R"),
+        ("fin_L", "wing_L"),
+        ("fin_R", "wing_R"),
+        ("fin_L", "carriage"),
+        ("fin_R", "carriage"),
+    ]
+    poses = [
+        ("stowed", 0.0, 0.0, 0.0, 270.0, 0.0, True),
+        ("stage1", 66.0, 0.0, 0.0, 270.0, 0.0, False),
+        ("stage2", 78.0, 1.0, 1.0, 270.0, 0.0, False),
+        ("fin_225", 78.0, 1.0, 1.0, 225.0, 0.0, False),
+        ("fin_180", 78.0, 1.0, 1.0, 180.0, 0.0, False),
+        ("fin_135", 78.0, 1.0, 1.0, 135.0, 0.0, False),
+        ("fin_090", 78.0, 1.0, 1.0, 90.0, 0.0, False),
+        ("fin_045", 78.0, 1.0, 1.0, 45.0, 0.0, False),
+        ("fin_000", 78.0, 1.0, 1.0, 0.0, 0.0, False),
+        ("stage3_22deg", 86.0, 1.0, 1.0, 0.0, 22.0, False),
+        ("airbrake_46deg", 88.0, 1.0, 1.0, 0.0, 46.0, False),
+    ]
+
+    for pose_name, arm_d, sp_f, c_f, fin_d, pitch_d, chk_body in poses:
+        xfs = compute_pose_xforms(arm_d, sp_f, c_f, fin_d, pitch_d)
+        trees = {k: make_bvh(pose_objs[k], xfs[k]) for k in pose_objs}
+        if chk_body:
+            for k in ("wing_C", "wing_L", "wing_R", "fin_L", "fin_R"):
+                ov_b = trees[k].overlap(body_tree)
+                ov_t = trees[k].overlap(trunk_tree)
+                if ov_b or ov_t:
+                    bvh_hits[f"{pose_name}:{k}_vs_body_trunk"] = {"body": len(ov_b), "trunk": len(ov_t)}
+                    total_ov += len(ov_b) + len(ov_t)
+        for a, b in self_pairs:
+            ov_ab = trees[a].overlap(trees[b])
+            if ov_ab:
+                bvh_hits[f"{pose_name}:{a}_vs_{b}"] = len(ov_ab)
+                total_ov += len(ov_ab)
 
     report_path = os.path.join(PROJECT_ROOT, "docs", "validation", "bvh_active_aero_report.json")
     os.makedirs(os.path.dirname(report_path), exist_ok=True)
@@ -388,6 +465,7 @@ def main():
             {
                 "status": "PASSED" if total_ov == 0 else "FAILED",
                 "meshCount": len(export_objs),
+                "posesChecked": len(poses),
                 "totalOverlaps": total_ov,
                 "finHeightM": round(fin_h, 5),
                 "overlaps": bvh_hits,

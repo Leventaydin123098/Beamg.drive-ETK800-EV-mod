@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "docs/validation/bvh_active_aero_report.json": {
-    "mtime": 1795813650.109899,
-    "seen": 1795822261.1505866,
-    "ast_hash": "1ae4f4e4d97c771f687366c93216d80e",
+    "mtime": 1795858266.5019627,
+    "seen": 1795872181.76364,
+    "ast_hash": "585174619b64dd0b6d6a2c9c02821c15",
     "semantic_hash": ""
   },
   "docs/validation/bvh_drivetrain_report.json": {
@@ -30,27 +30,27 @@
     "semantic_hash": ""
   },
   "docs/validation/install_latest/installation.json": {
-    "mtime": 1795816116.2602284,
-    "seen": 1795822261.1505866,
-    "ast_hash": "8fc08bbf2a5fd94c03d3e82f29a683ce",
+    "mtime": 1795872128.1522646,
+    "seen": 1795872181.76364,
+    "ast_hash": "0344f32f5c30405bf4c424dbb518974c",
     "semantic_hash": ""
   },
   "docs/validation/local_validation_latest.json": {
-    "mtime": 1795816432.0470133,
-    "seen": 1795822261.1505866,
-    "ast_hash": "2eab7f2109892d358c3c8efeb3162cef",
+    "mtime": 1795872126.6193547,
+    "seen": 1795872181.76364,
+    "ast_hash": "1be23903e3a4a01c0cc1e475170c8d69",
     "semantic_hash": ""
   },
   "docs/validation/qa_acceptance_v1.0.0.json": {
-    "mtime": 1795815672.4415581,
-    "seen": 1795822261.1505866,
-    "ast_hash": "cbf4dd0938b4ba6ee7f5eebe1de2c270",
+    "mtime": 1795871472.0228941,
+    "seen": 1795872181.76364,
+    "ast_hash": "54728b1fb226d8249c1f59c9eb525f7a",
     "semantic_hash": ""
   },
   "scripts/assemble_active_aero_dae.py": {
-    "mtime": 1795813604.1267073,
-    "seen": 1795822261.1505866,
-    "ast_hash": "4b40aad2f84f6cf2d8d8f0b20865c83f",
+    "mtime": 1795858011.8637278,
+    "seen": 1795872181.76364,
+    "ast_hash": "b93a777daca06ea48c032978d09da463",
     "semantic_hash": ""
   },
   "scripts/assemble_drivetrain_dae.py": {
@@ -66,9 +66,9 @@
     "semantic_hash": ""
   },
   "scripts/build_active_rear_aero_hq.py": {
-    "mtime": 1795813603.1590953,
-    "seen": 1795822261.1505866,
-    "ast_hash": "1424c327bf0990354187e6b35ae9c995",
+    "mtime": 1795858262.583023,
+    "seen": 1795872181.76364,
+    "ast_hash": "fd8f2005c6456757f8de2a1c65a5677f",
     "semantic_hash": ""
   },
   "scripts/build_ev_3d_assets.py": {
@@ -144,9 +144,9 @@
     "semantic_hash": ""
   },
   "scripts/validate_mod.mjs": {
-    "mtime": 1795815757.641956,
-    "seen": 1795822261.1505866,
-    "ast_hash": "bb532ffa3c637232f69c68d8e245d76c",
+    "mtime": 1795858403.9508336,
+    "seen": 1795872181.76364,
+    "ast_hash": "0651a6c440896d40a0c945db9b1bfc03",
     "semantic_hash": ""
   },
   "scripts/verify_feature_excel.mjs": {
@@ -156,33 +156,33 @@
     "semantic_hash": ""
   },
   "src/lua/vehicle/controller/etk800EvActiveAero.lua": {
-    "mtime": 1795800214.0820098,
-    "seen": 1795822261.1505866,
-    "ast_hash": "72d615abe281e37502f132819ed9c324",
+    "mtime": 1795870916.6048229,
+    "seen": 1795872181.76364,
+    "ast_hash": "8e79d9d4d29fb8b46c852f6c00dc9e5c",
     "semantic_hash": ""
   },
   "src/lua/vehicle/controller/etk800EvAirSuspension.lua": {
-    "mtime": 1795814843.117357,
-    "seen": 1795822261.1505866,
-    "ast_hash": "5d4ee59fbb232a6bec397001fc2bb578",
+    "mtime": 1795863887.3393767,
+    "seen": 1795872181.76364,
+    "ast_hash": "2377eb792f798cf59cc066fc9adac53c",
     "semantic_hash": ""
   },
   "src/lua/vehicle/controller/etk800EvDrive.lua": {
-    "mtime": 1795451520.7071197,
-    "seen": 1795822261.1505866,
-    "ast_hash": "c5b3b3b4f7941d5d7bcd672b3173ee03",
+    "mtime": 1795857655.5872214,
+    "seen": 1795872181.76364,
+    "ast_hash": "b6796532fe89d049d34834d4a3c5c1ac",
     "semantic_hash": ""
   },
   "src/lua/vehicle/controller/etk800EvDriveModes.lua": {
-    "mtime": 1795800054.501434,
-    "seen": 1795822261.1505866,
-    "ast_hash": "00e8e53aa1487cbe42dfe6a682b8c403",
+    "mtime": 1795858403.1513503,
+    "seen": 1795872181.76364,
+    "ast_hash": "9a082ec17f94b797663c70f3b4ff8471",
     "semantic_hash": ""
   },
   "src/lua/vehicle/controller/etk800EvRegenBrake.lua": {
-    "mtime": 1795800205.585708,
-    "seen": 1795822261.1505866,
-    "ast_hash": "5f7e1ac7c6dbfdaff484f6eaa88270cc",
+    "mtime": 1795857882.599956,
+    "seen": 1795872181.76364,
+    "ast_hash": "9c0b0d2afef7eba30858019f50ab0337",
     "semantic_hash": ""
   },
   "src/lua/vehicle/controller/etk800EvSound.lua": {
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "src/lua/vehicle/controller/etk800EvTractionTV.lua": {
-    "mtime": 1795815392.665398,
-    "seen": 1795822261.1505866,
-    "ast_hash": "f3075ae3843e4897d7a0ccdc6b240ee2",
+    "mtime": 1795858077.2894921,
+    "seen": 1795872181.76364,
+    "ast_hash": "313baed16837d7378a7089f4aff1d249",
     "semantic_hash": ""
   },
   "src/vehicles/etk800/etk800_ev_gauges.materials.json": {
@@ -228,15 +228,15 @@
     "semantic_hash": ""
   },
   "src/vehicles/etk800/info_840xe_sedan_AWD.json": {
-    "mtime": 1795815986.6971467,
-    "seen": 1795822261.1505866,
-    "ast_hash": "e8db5ecdd67d196060b1f1eb92e7df85",
+    "mtime": 1795857572.6761117,
+    "seen": 1795872181.76364,
+    "ast_hash": "f24c3429bf74828a0391a22dfe6d016c",
     "semantic_hash": ""
   },
   "src/vehicles/etk800/info_848xe_quad_400.json": {
-    "mtime": 1795815986.6990285,
-    "seen": 1795822261.1505866,
-    "ast_hash": "b40a5832be7b67c8860d90eacaba2459",
+    "mtime": 1795857575.0687726,
+    "seen": 1795872181.76364,
+    "ast_hash": "f4b54d447fe3cb201872ae47aa1f5fd5",
     "semantic_hash": ""
   },
   "src/vehicles/etk800/info_850e_wagon_RWD.json": {
@@ -246,21 +246,21 @@
     "semantic_hash": ""
   },
   "src/vehicles/etk800/info_850xce_cross.json": {
-    "mtime": 1795815986.6984756,
-    "seen": 1795822261.1505866,
-    "ast_hash": "b3a78cb506f5683283de66f1da039929",
+    "mtime": 1795857574.4921646,
+    "seen": 1795872181.76364,
+    "ast_hash": "cc5c3afb3d69e6b367f92112a2d0140f",
     "semantic_hash": ""
   },
   "src/vehicles/etk800/info_850xe_wagon_AWD.json": {
-    "mtime": 1795815986.6979504,
-    "seen": 1795822261.1505866,
-    "ast_hash": "e2dda660e55b382ada4d97d979e30cb5",
+    "mtime": 1795857573.777758,
+    "seen": 1795872181.76364,
+    "ast_hash": "ea5a9bc7099bd63640d622646fd90317",
     "semantic_hash": ""
   },
   "src/vehicles/etk800/info_854e_police_eu.json": {
-    "mtime": 1795815986.700117,
-    "seen": 1795822261.1505866,
-    "ast_hash": "5d04277638ed854af0d498bc0bc37913",
+    "mtime": 1795857575.7788222,
+    "seen": 1795872181.76364,
+    "ast_hash": "76efcc040ff7941087f6944f827d008c",
     "semantic_hash": ""
   },
   "src/vehicles/etk800/info_858e_drift_EV.json": {
@@ -276,9 +276,9 @@
     "semantic_hash": ""
   },
   "src/vehicles/etk800/info_rennspecht_8eR_quad.json": {
-    "mtime": 1795815986.6990285,
-    "seen": 1795822261.1505866,
-    "ast_hash": "ae89ac2892fe71585e537de95d547f35",
+    "mtime": 1795857576.5367026,
+    "seen": 1795872181.76364,
+    "ast_hash": "566503c267c9a82e64901cbaf0da2ce1",
     "semantic_hash": ""
   },
   "src/vehicles/etk800/input_actions_etk800_ev.json": {
@@ -294,9 +294,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795816417.9006193,
-    "seen": 1795822261.1505866,
-    "ast_hash": "bb4c42d76bb855494f0a6456cd6b86f2",
+    "mtime": 1795872054.694842,
+    "seen": 1795872181.76364,
+    "ast_hash": "e61a23e1b808de4e7805a726a34c6b82",
     "semantic_hash": ""
   },
   "KURULACAKLAR.md": {
@@ -306,9 +306,9 @@
     "semantic_hash": ""
   },
   "RULES.md": {
-    "mtime": 1795822224.518373,
-    "seen": 1795822261.1505866,
-    "ast_hash": "ec33df22571f360f3505e11b04c08bbe",
+    "mtime": 1795822455.725229,
+    "seen": 1795822516.4128394,
+    "ast_hash": "de68e27c59d2701d28cdaae026b91d44",
     "semantic_hash": ""
   },
   "assets/blender/front_axle_handoff/FRONT_AXLE_PROMPT.md": {
@@ -498,20 +498,20 @@
     "semantic_hash": ""
   },
   "assets/blender/active_rear_aero_hq/textures/etk800_ev_carbon_b.color.png": {
-    "mtime": 1795813649.1470644,
-    "seen": 1795822261.1505866,
+    "mtime": 1795858265.5789037,
+    "seen": 1795872181.76364,
     "ast_hash": "76a09edc1bcd52a91e7b144e8f073067",
     "semantic_hash": ""
   },
   "assets/blender/active_rear_aero_hq/textures/etk800_ev_carbon_n.normal.png": {
-    "mtime": 1795813649.1941152,
-    "seen": 1795822261.1505866,
+    "mtime": 1795858265.622794,
+    "seen": 1795872181.76364,
     "ast_hash": "5b0527ebc4db8be6df84068aa756b262",
     "semantic_hash": ""
   },
   "assets/blender/active_rear_aero_hq/textures/etk800_ev_carbon_r.data.png": {
-    "mtime": 1795813649.2180853,
-    "seen": 1795822261.1505866,
+    "mtime": 1795858265.6441875,
+    "seen": 1795872181.76364,
     "ast_hash": "9ac856a2d9bbbdfc5c0cef5ec5d40bfd",
     "semantic_hash": ""
   },
@@ -672,80 +672,80 @@
     "semantic_hash": ""
   },
   "src/vehicles/etk800/840e_sedan_RWD.jpg": {
-    "mtime": 1795816035.8953238,
-    "seen": 1795822261.1505866,
-    "ast_hash": "f3bd74445bea72e0927e9664ca881847",
+    "mtime": 1795872053.182196,
+    "seen": 1795872181.76364,
+    "ast_hash": "c2e6397f850b34e26f8d6af9e3aceb5a",
     "semantic_hash": ""
   },
   "src/vehicles/etk800/840xe_sedan_AWD.jpg": {
-    "mtime": 1795816044.217157,
-    "seen": 1795822261.1505866,
-    "ast_hash": "299837637bcb46acfa1449f7be0b910f",
+    "mtime": 1795872060.8660617,
+    "seen": 1795872181.76364,
+    "ast_hash": "96e87e5adb9e1650f3b6dc15d411f17d",
     "semantic_hash": ""
   },
   "src/vehicles/etk800/848xe_quad_400.jpg": {
-    "mtime": 1795816052.4999707,
-    "seen": 1795822261.1505866,
-    "ast_hash": "687ee3568239c30b6537fbc2f09da74d",
+    "mtime": 1795872068.571976,
+    "seen": 1795872181.76364,
+    "ast_hash": "e42f8de90b340bb25a2905e259eb6ff3",
     "semantic_hash": ""
   },
   "src/vehicles/etk800/850e_wagon_RWD.jpg": {
-    "mtime": 1795816060.7957013,
-    "seen": 1795822261.1505866,
-    "ast_hash": "e8482f67961b22e94461f27013273641",
+    "mtime": 1795872076.205335,
+    "seen": 1795872181.76364,
+    "ast_hash": "bfdd33dc67aada5e271671205606778d",
     "semantic_hash": ""
   },
   "src/vehicles/etk800/850xce_cross.jpg": {
-    "mtime": 1795816069.0954282,
-    "seen": 1795822261.1505866,
-    "ast_hash": "d8760fdfd57671951bb7e739967d5a90",
+    "mtime": 1795872083.9124427,
+    "seen": 1795872181.76364,
+    "ast_hash": "6b9b4fff184202ef3d7a47b96790e0f0",
     "semantic_hash": ""
   },
   "src/vehicles/etk800/850xe_wagon_AWD.jpg": {
-    "mtime": 1795816077.4168797,
-    "seen": 1795822261.1505866,
-    "ast_hash": "d3289196b442cb208d7cd8eaa90bfcfe",
+    "mtime": 1795872091.5972266,
+    "seen": 1795872181.76364,
+    "ast_hash": "e0e896b1778b98e22f53f16180977395",
     "semantic_hash": ""
   },
   "src/vehicles/etk800/854e_police_eu.jpg": {
-    "mtime": 1795816085.8517637,
-    "seen": 1795822261.1505866,
-    "ast_hash": "950f7bb8f078c9b9a9379d99c9bb45ff",
+    "mtime": 1795872099.4173884,
+    "seen": 1795872181.76364,
+    "ast_hash": "a5427ad547097360260f9687138eb742",
     "semantic_hash": ""
   },
   "src/vehicles/etk800/858e_drift_EV.jpg": {
-    "mtime": 1795816094.2608447,
-    "seen": 1795822261.1505866,
-    "ast_hash": "61ce04757d7056846603e968f9e61d7a",
+    "mtime": 1795872107.1508482,
+    "seen": 1795872181.76364,
+    "ast_hash": "7dec96686d0866edc9c061aa5e6338ae",
     "semantic_hash": ""
   },
   "src/vehicles/etk800/kurzschluss_500.jpg": {
-    "mtime": 1795816102.7201264,
-    "seen": 1795822261.1505866,
-    "ast_hash": "a4dd856323ef09768f6b728cebb17296",
+    "mtime": 1795872114.8787918,
+    "seen": 1795872181.76364,
+    "ast_hash": "6ba8cdbdfc923ad1e75957e6e429a7e9",
     "semantic_hash": ""
   },
   "src/vehicles/etk800/rennspecht_8eR_quad.jpg": {
-    "mtime": 1795816111.1292498,
-    "seen": 1795822261.1505866,
-    "ast_hash": "4cb95796913a5f5010ba7805edf91718",
+    "mtime": 1795872122.5968874,
+    "seen": 1795872181.76364,
+    "ast_hash": "c67d9a0ac28e0326f1bc0e423e96090f",
     "semantic_hash": ""
   },
   "src/vehicles/etk800/textures/etk800_ev_carbon_b.color.png": {
-    "mtime": 1795813649.1470644,
-    "seen": 1795822261.1505866,
+    "mtime": 1795858265.5789037,
+    "seen": 1795872181.76364,
     "ast_hash": "76a09edc1bcd52a91e7b144e8f073067",
     "semantic_hash": ""
   },
   "src/vehicles/etk800/textures/etk800_ev_carbon_n.normal.png": {
-    "mtime": 1795813649.1941152,
-    "seen": 1795822261.1505866,
+    "mtime": 1795858265.622794,
+    "seen": 1795872181.76364,
     "ast_hash": "5b0527ebc4db8be6df84068aa756b262",
     "semantic_hash": ""
   },
   "src/vehicles/etk800/textures/etk800_ev_carbon_r.data.png": {
-    "mtime": 1795813649.2180853,
-    "seen": 1795822261.1505866,
+    "mtime": 1795858265.6441875,
+    "seen": 1795872181.76364,
     "ast_hash": "9ac856a2d9bbbdfc5c0cef5ec5d40bfd",
     "semantic_hash": ""
   },
@@ -777,6 +777,156 @@
     "mtime": 1795359884.569324,
     "seen": 1795822261.1505866,
     "ast_hash": "49fc1e1a1f4533b71685451cd7c535c1",
+    "semantic_hash": ""
+  },
+  "docs/validation/v110_telemetry_verify.json": {
+    "mtime": 1795871344.4662042,
+    "seen": 1795872181.76364,
+    "ast_hash": "11952ddd47a0f908765e94b6c583e906",
+    "semantic_hash": ""
+  },
+  "scripts/capture_v110_visual_proofs.ps1": {
+    "mtime": 1795871897.4256687,
+    "seen": 1795872181.76364,
+    "ast_hash": "c633608f8a07a62c849e92d83a1db6ee",
+    "semantic_hash": ""
+  },
+  "scripts/verify_v110_ingame.ps1": {
+    "mtime": 1795870928.0262122,
+    "seen": 1795872181.76364,
+    "ast_hash": "14acb918f19ce78770029c3f2044b4f7",
+    "semantic_hash": ""
+  },
+  "docs/IMPLEMENTATION_PLAN_v1.1.0.md": {
+    "mtime": 1795857089.8161228,
+    "seen": 1795872181.76364,
+    "ast_hash": "0b79fbbcb4ac76b2dfc2e71865a823ed",
+    "semantic_hash": ""
+  },
+  "docs/validation/v110_shots_848xe/01_rear_wing_closed.png": {
+    "mtime": 1795860138.3489368,
+    "seen": 1795872181.76364,
+    "ast_hash": "1b30983ba4c90962cfc76787bbd009d2",
+    "semantic_hash": ""
+  },
+  "docs/validation/v110_shots_848xe/02_rear_wing_half_open.png": {
+    "mtime": 1795860143.4117491,
+    "seen": 1795872181.76364,
+    "ast_hash": "b240a3a910e15236678ef15bf3d8e1a4",
+    "semantic_hash": ""
+  },
+  "docs/validation/v110_shots_848xe/03_rear_wing_full_open.png": {
+    "mtime": 1795860148.5134704,
+    "seen": 1795872181.76364,
+    "ast_hash": "f43e1585d1e4fa7a87c182f6075265fc",
+    "semantic_hash": ""
+  },
+  "docs/validation/v110_shots_848xe/04_rear_wing_airbrake.png": {
+    "mtime": 1795860153.6638548,
+    "seen": 1795872181.76364,
+    "ast_hash": "da5918bd844c76ab82603260f2ad3c4c",
+    "semantic_hash": ""
+  },
+  "docs/validation/v110_visual_proofs/01_848xe_fin_000deg.png": {
+    "mtime": 1795871960.9620333,
+    "seen": 1795872181.76364,
+    "ast_hash": "493bde1243af4cc02312095ae903056d",
+    "semantic_hash": ""
+  },
+  "docs/validation/v110_visual_proofs/01_848xe_fin_090deg.png": {
+    "mtime": 1795871958.7971604,
+    "seen": 1795872181.76364,
+    "ast_hash": "781ad937dd86d35d640b1d1df110848f",
+    "semantic_hash": ""
+  },
+  "docs/validation/v110_visual_proofs/01_848xe_fin_180deg.png": {
+    "mtime": 1795871956.7556937,
+    "seen": 1795872181.76364,
+    "ast_hash": "3a0269f39950aecbee7573d0b3810f2f",
+    "semantic_hash": ""
+  },
+  "docs/validation/v110_visual_proofs/01_848xe_fin_225deg.png": {
+    "mtime": 1795871954.886287,
+    "seen": 1795872181.76364,
+    "ast_hash": "0babf4198e740138ba13872ba33643cc",
+    "semantic_hash": ""
+  },
+  "docs/validation/v110_visual_proofs/02_848xe_airbrake_46deg_closeup.png": {
+    "mtime": 1795871657.8742936,
+    "seen": 1795872181.76364,
+    "ast_hash": "48171725cfef2d01d9ccd2423e91844a",
+    "semantic_hash": ""
+  },
+  "docs/validation/v110_visual_proofs/03_susp_840e_sedan_RWD_auto.png": {
+    "mtime": 1795871664.957389,
+    "seen": 1795872181.76364,
+    "ast_hash": "82e9e5dbcb6dfc3259428df9a7f9dcdd",
+    "semantic_hash": ""
+  },
+  "docs/validation/v110_visual_proofs/03_susp_840e_sedan_RWD_high.png": {
+    "mtime": 1795871672.763468,
+    "seen": 1795872181.76364,
+    "ast_hash": "4456823d736b9b8b8f43451328eef75c",
+    "semantic_hash": ""
+  },
+  "docs/validation/v110_visual_proofs/03_susp_840e_sedan_RWD_low.png": {
+    "mtime": 1795871668.858707,
+    "seen": 1795872181.76364,
+    "ast_hash": "3417e244bbd4b3544ab69df416b7bcca",
+    "semantic_hash": ""
+  },
+  "docs/validation/v110_visual_proofs/03_susp_850e_wagon_RWD_auto.png": {
+    "mtime": 1795871679.9022985,
+    "seen": 1795872181.76364,
+    "ast_hash": "88f23ed8b0a35a070f444104b62e4e81",
+    "semantic_hash": ""
+  },
+  "docs/validation/v110_visual_proofs/03_susp_850e_wagon_RWD_high.png": {
+    "mtime": 1795871687.593204,
+    "seen": 1795872181.76364,
+    "ast_hash": "8cbdd6482a0c700362f5b0bd07b8268f",
+    "semantic_hash": ""
+  },
+  "docs/validation/v110_visual_proofs/03_susp_850e_wagon_RWD_low.png": {
+    "mtime": 1795871683.7268445,
+    "seen": 1795872181.76364,
+    "ast_hash": "7d00f15748f41ffd79414ca17a193361",
+    "semantic_hash": ""
+  },
+  "docs/validation/v110_visual_proofs/03_susp_850xce_cross_auto.png": {
+    "mtime": 1795871709.5170956,
+    "seen": 1795872181.76364,
+    "ast_hash": "cfe3348b82229319358a83ad8a3637f1",
+    "semantic_hash": ""
+  },
+  "docs/validation/v110_visual_proofs/03_susp_850xce_cross_high.png": {
+    "mtime": 1795871717.1454952,
+    "seen": 1795872181.76364,
+    "ast_hash": "da16408b32bc26994191e4a00e250505",
+    "semantic_hash": ""
+  },
+  "docs/validation/v110_visual_proofs/03_susp_850xce_cross_low.png": {
+    "mtime": 1795871713.3333743,
+    "seen": 1795872181.76364,
+    "ast_hash": "32b6980e2e08224ee3300ec25b448445",
+    "semantic_hash": ""
+  },
+  "docs/validation/v110_visual_proofs/03_susp_850xe_wagon_AWD_auto.png": {
+    "mtime": 1795871694.677551,
+    "seen": 1795872181.76364,
+    "ast_hash": "f6f1da94a428a0e30770af31ebf232b8",
+    "semantic_hash": ""
+  },
+  "docs/validation/v110_visual_proofs/03_susp_850xe_wagon_AWD_high.png": {
+    "mtime": 1795871702.4218214,
+    "seen": 1795872181.76364,
+    "ast_hash": "78c54e539b816dccce879733dc004865",
+    "semantic_hash": ""
+  },
+  "docs/validation/v110_visual_proofs/03_susp_850xe_wagon_AWD_low.png": {
+    "mtime": 1795871698.5697584,
+    "seen": 1795872181.76364,
+    "ast_hash": "a59fd4f33679e124aacec5c13349647d",
     "semantic_hash": ""
   },
   "tools/package-lock.json": {
