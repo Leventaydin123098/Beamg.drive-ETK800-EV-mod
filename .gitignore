@@ -1,5 +1,7 @@
 node_modules/
 backups/
+__pycache__/
+*.pyc
 graphify-out/cache/
 graphify-out/.graphify_*
 graphify-out/cost.json
