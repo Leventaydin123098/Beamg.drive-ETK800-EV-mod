@@ -1,7 +1,7 @@
 {
   "status": "PASSED",
-  "meshCount": 31,
-  "posesChecked": 11,
+  "meshCount": 32,
+  "posesChecked": 13,
   "totalOverlaps": 0,
   "finHeightM": 0.145,
   "overlaps": {}

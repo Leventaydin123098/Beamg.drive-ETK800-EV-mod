@@ -25,11 +25,11 @@ SPREAD_M = 0.295
 WING_C_HALF_W = 0.2945
 CENTER_STOW_DROP = 0.026
 
-REAR_WING_PIVOT = Vector((0.0, 2.080, 1.015))
+REAR_WING_PIVOT = Vector((0.0, 1.96712, 0.97570))
 REAR_DIFF_PIVOT = Vector((0.0, 2.185, 0.240))
 REAR_ARM_X = 0.225
-REAR_ARM_Y_FRONT = 2.128
-REAR_ARM_Y_REAR = 2.192
+REAR_ARM_Y_FRONT = 2.138
+REAR_ARM_Y_REAR = 2.198
 REAR_ARM_LEN = 0.172
 
 
@@ -398,16 +398,16 @@ def add_beam_strut(bm, p0, p1, half_w, half_d, mat_idx=0, cap_mat_idx=None):
 # ---------------------------------------------------------------------------
 
 def pocket_floor_z(x, y, sample_z, sample_inner_z):
-    """Two-zone floor: deep 68 mm center mechanism well (|X|<=0.305) + 44 mm outer blade/fin shelves."""
+    """Two-zone floor: deep 86 mm center mechanism well (|X|<=0.305) + 60 mm outer blade/fin shelves."""
     z_top = sample_z(x, y)
     ax = abs(x)
     if ax <= 0.305:
-        depth = 0.068
+        depth = 0.086
     elif ax >= 0.345:
-        depth = 0.044
+        depth = 0.060
     else:
         t = (ax - 0.305) / 0.040
-        depth = 0.068 + (0.044 - 0.068) * (3 * t * t - 2 * t * t * t)
+        depth = 0.086 + (0.060 - 0.086) * (3 * t * t - 2 * t * t * t)
     return z_top - depth
 
 
@@ -454,7 +454,7 @@ def build_recessed_trunk_obj(trunk_pts, trunk_by_mat_uvs, sample_z, sample_inner
     bm_cut = bmesh.new()
     bot_ring, top_ring = [], []
     for x, y in poly_xy:
-        zf = sample_z(x, y) - 0.085
+        zf = sample_z(x, y) - 0.100
         zt = sample_z(x, y) + 0.085
         bot_ring.append(bm_cut.verts.new((x, y, zf)))
         top_ring.append(bm_cut.verts.new((x, y, zt)))
@@ -691,25 +691,70 @@ def build_unified_wing_section(name, x_lo, x_hi, sample_z, sample_trunk_uvs, is_
         for sx in [-1.0, 1.0]:
             ex = sx * 0.115
             _, _, zb_c = blade_airfoil_section(0.0, 0.50, sample_z, is_center_wing=True)
-            base3d.bm_add_box(bm, ex, 2.055, zb_c - 0.0015, 0.036, 0.076, 0.003, mat_idx=3)
+            base3d.bm_add_box(bm, ex, 2.055, zb_c - 0.0010, 0.036, 0.076, 0.002, mat_idx=3)
 
     return finalize_mesh_obj(name, bm, mat_list, mats, sharp_deg=34.0, preserve_existing_uvs=True)
 
 
 def get_rear_4bar_kinematics(sample_z, sample_inner_z):
     ym_floor = 0.5 * (REAR_ARM_Y_FRONT + REAR_ARM_Y_REAR)
-    z_floor = pocket_floor_z(REAR_ARM_X, ym_floor, sample_z, sample_inner_z) + 0.013
-    ym_c = 0.5 * (y_front(0.0) + y_back(0.0))
-    zb_c_kin = sample_z(0.0, ym_c) - 0.0245
-    z_car = zb_c_kin - 0.021  # Upper carriage clevis Z in stowed pose
+    z_floor = pocket_floor_z(REAR_ARM_X, ym_floor, sample_z, sample_inner_z) + 0.008
+    z_car = z_floor + 0.023
     dz0 = max(0.005, z_car - z_floor)
     theta0 = math.asin(min(0.95, dz0 / REAR_ARM_LEN))
     dy0 = REAR_ARM_LEN * math.cos(theta0)
     return z_floor, z_car, dz0, theta0, dy0
 
 
+def get_rear_wing_pivot(sample_z, sample_inner_z):
+    _, z_car, _, _, dy0 = get_rear_4bar_kinematics(sample_z, sample_inner_z)
+    y_c_front = REAR_ARM_Y_FRONT - dy0
+    return Vector((0.0, y_c_front, z_car))
+
+
+def build_wing_head_obj(sample_z, sample_inner_z, mats):
+    """Rigid non-pitching 4-bar coupler head connecting front & rear upper pins, trunnion hinge, and rear pitch-arc guide."""
+    mat_list = [
+        "etk800_ev_aluminum_dark",  # 0
+        "etk800_ev_satin_chrome",   # 1
+        "etk800_ev_gloss_black",    # 2
+    ]
+    bm = bmesh.new()
+    _, z_car, _, _, dy0 = get_rear_4bar_kinematics(sample_z, sample_inner_z)
+    y_c_front = REAR_ARM_Y_FRONT - dy0
+    y_c_rear = REAR_ARM_Y_REAR - dy0
+
+    # Central cross-tie beam slung cleanly behind the pitch-arc guide at y_c_rear + 0.014, Z = z_car + 0.0005 (above strut, below carriage)
+    base3d.bm_add_box(bm, 0.0, y_c_rear + 0.014, z_car + 0.0005, 0.404, 0.010, 0.0036, mat_idx=0)
+    add_beam_strut(bm, (-0.200, y_c_rear + 0.014, z_car + 0.0005), (0.200, y_c_rear + 0.014, z_car + 0.0005), 0.0018, 0.0018, mat_idx=1)
+
+    for sx in (-1.0, 1.0):
+        ax = sx * REAR_ARM_X
+        # Outer yoke side plates spanning front and rear 4-bar upper pins (Z <= z_car + 0.001, strictly outboard of arm/strut)
+        for ox in (-0.019, 0.019):
+            base3d.bm_add_box(bm, ax + ox, 0.5 * (y_c_front + y_c_rear + 0.008), z_car - 0.0020, 0.004, 0.084, 0.007, mat_idx=0)
+            add_hex_bolt(bm, (ax + ox + (0.002 if ox > 0 else -0.002), y_c_front, z_car - 0.002), (1 if ox > 0 else -1, 0, 0), 0.0022, 0.0012, mat_idx=1)
+            add_hex_bolt(bm, (ax + ox + (0.002 if ox > 0 else -0.002), y_c_rear, z_car - 0.002), (1 if ox > 0 else -1, 0, 0), 0.0022, 0.0012, mat_idx=1)
+
+        # Front satin-chrome trunnion hinge pin extending inboard from inner yoke cheek toward carriage knuckle (1.5 mm gap)
+        add_beam_strut(bm, (ax - sx * 0.017, y_c_front, z_car), (ax - sx * 0.0305, y_c_front, z_car), 0.0020, 0.0020, mat_idx=1)
+
+        # Rear pitch-arc U-guide slot at X = ax - sx * 0.065 (+/-0.160), Y = y_c_front + 0.014
+        # Bridge sits at z_car - 0.0045 (strictly below carriage arc strut)
+        arc_x = ax - sx * 0.065
+        y_guide = y_c_front + 0.014
+        base3d.bm_add_box(bm, arc_x - 0.006, y_guide, z_car - 0.0025, 0.004, 0.012, 0.006, mat_idx=2)
+        base3d.bm_add_box(bm, arc_x + 0.006, y_guide, z_car - 0.0025, 0.004, 0.012, 0.006, mat_idx=2)
+        y_br_start = y_guide + 0.008
+        y_br_end = y_c_rear + 0.014
+        base3d.bm_add_box(bm, arc_x, 0.5 * (y_br_start + y_br_end), z_car - 0.0045, 0.016, y_br_end - y_br_start, 0.0030, mat_idx=0)
+        base3d.bm_add_box(bm, arc_x, y_c_rear + 0.014, z_car - 0.0020, 0.016, 0.010, 0.005, mat_idx=0)
+
+    return finalize_mesh_obj("etk800_ev_wing_head_mesh", bm, mat_list, mats, sharp_deg=36.0)
+
+
 def build_wing_carriage_obj(sample_z, sample_inner_z, mats):
-    """Exposed Heavy Billet CNC Cross-Beam + Twin Slide Shafts + Lateral Cylinders + 4-Bar Upper Clevises."""
+    """Pitching Billet CNC Cross-Beam + Twin Slide Shafts + Front Trunnion Knuckles + Curved Pitch-Arc Sector Brackets."""
     mat_list = [
         "etk800_ev_aluminum_dark",  # 0
         "etk800_ev_satin_chrome",   # 1
@@ -717,42 +762,56 @@ def build_wing_carriage_obj(sample_z, sample_inner_z, mats):
         "etk800_ev_gloss_black",    # 3
     ]
     bm = bmesh.new()
-    ym_c = 0.5 * (y_front(0.0) + y_back(0.0))
-    zb_c = sample_z(0.0, ym_c) - 0.0245
-    z_floor, z_car, _, _, dy0 = get_rear_4bar_kinematics(sample_z, sample_inner_z)
-    z_rail = 0.9765
+    _, z_car, _, _, dy0 = get_rear_4bar_kinematics(sample_z, sample_inner_z)
+    y_c_front = REAR_ARM_Y_FRONT - dy0
+    z_rail = z_car + 0.0075
 
-    # Main heavy CNC billet cross-beam (X in [-0.495, +0.495], Y in [2.025, 2.085], strictly below stowed wing_C)
-    base3d.bm_add_box(bm, 0.0, 2.055, z_rail, 0.990, 0.052, 0.008, mat_idx=0)
-    base3d.bm_add_box(bm, 0.0, 2.055, z_rail - 0.005, 0.620, 0.072, 0.004, mat_idx=0)
+    # Main heavy CNC billet cross-beam (X in [-0.495, +0.495], Y in [2.035, 2.075], strictly above head & below fin/wing_C)
+    base3d.bm_add_box(bm, 0.0, 2.055, z_rail, 0.990, 0.040, 0.0045, mat_idx=0)
+    base3d.bm_add_box(bm, 0.0, 2.055, z_rail - 0.0025, 0.540, 0.056, 0.0025, mat_idx=0)
     for bx in [-0.44, -0.32, -0.18, 0.0, 0.18, 0.32, 0.44]:
-        add_hex_bolt(bm, (bx, 2.055, z_rail - 0.007), (0, 0, -1), 0.0032, 0.0020, mat_idx=1)
+        add_hex_bolt(bm, (bx, 2.055, z_rail - 0.004), (0, 0, -1), 0.0024, 0.0012, mat_idx=1)
 
     # Twin Heavy Brushed-Chrome Linear Slide Shafts spanning X within bay clearance
     rail_hw = BAY_HALF_W - 0.020
     for ry in [2.015, 2.095]:
-        add_beam_strut(bm, (-rail_hw, ry, z_rail), (rail_hw, ry, z_rail), 0.0040, 0.0040, mat_idx=1)
+        add_beam_strut(bm, (-rail_hw, ry, z_rail), (rail_hw, ry, z_rail), 0.0028, 0.0028, mat_idx=1)
         for sx in [-1.0, 1.0]:
-            base3d.bm_add_box(bm, sx * (BAY_HALF_W - 0.023), ry, z_rail, 0.014, 0.014, 0.009, mat_idx=0)
+            base3d.bm_add_box(bm, sx * (BAY_HALF_W - 0.023), ry, z_rail, 0.012, 0.012, 0.0055, mat_idx=0)
 
     # Twin Exposed Lateral Hydraulic Push Cylinders pushing L & R wing bearing blocks outward
     for sx in [-1.0, 1.0]:
-        base3d.bm_add_box(bm, sx * 0.085, 2.055, z_rail, 0.145, 0.016, 0.009, mat_idx=0)
-        base3d.bm_add_box(bm, sx * 0.160, 2.055, z_rail, 0.010, 0.018, 0.010, mat_idx=3)
-        add_beam_strut(bm, (sx * 0.160, 2.055, z_rail), (sx * 0.475, 2.055, z_rail), 0.0036, 0.0036, mat_idx=1)
+        base3d.bm_add_box(bm, sx * 0.085, 2.055, z_rail, 0.140, 0.014, 0.0055, mat_idx=0)
+        base3d.bm_add_box(bm, sx * 0.158, 2.055, z_rail, 0.008, 0.016, 0.0065, mat_idx=3)
+        add_beam_strut(bm, (sx * 0.158, 2.055, z_rail), (sx * 0.475, 2.055, z_rail), 0.0026, 0.0026, mat_idx=1)
 
-    # Center Vertical Elevator Chrome Guide Posts supporting wing_C (X = ±0.115) & 4-Bar Upper Clevis Brackets
-    y_c_front = REAR_ARM_Y_FRONT - dy0
-    y_c_rear = REAR_ARM_Y_REAR - dy0
+    # Center Vertical Elevator Chrome Guide Posts supporting wing_C (X = ±0.115)
     for sx in [-1.0, 1.0]:
         ex = sx * 0.115
-        for ey in [2.035, 2.075]:
-            add_beam_strut(bm, (ex, ey, z_rail - 0.007), (ex, ey, z_rail + 0.004), 0.0040, 0.0040, mat_idx=1)
+        for ey in [2.038, 2.072]:
+            add_beam_strut(bm, (ex, ey, z_rail - 0.0025), (ex, ey, z_rail + 0.0045), 0.0030, 0.0030, mat_idx=1)
+
+        # Front Trunnion Hinge Knuckles at X = ax - sx * 0.036 (+/-0.189), cleanly inboard of head trunnion pin
         ax = sx * REAR_ARM_X
-        base3d.bm_add_box(bm, ax, 0.5 * (y_c_front + y_c_rear), z_rail, 0.036, 0.092, 0.008, mat_idx=0)
-        for cy in [y_c_front, y_c_rear]:
-            base3d.bm_add_box(bm, ax, cy, z_rail - 0.002, 0.028, 0.022, 0.008, mat_idx=0)
-            add_hex_bolt(bm, (ax + sx * 0.015, cy, z_rail - 0.002), (sx, 0, 0), 0.0030, 0.0020, mat_idx=1)
+        inb_x = ax - sx * 0.036
+        base3d.bm_add_box(bm, inb_x, 0.5 * (y_c_front + 2.015), z_rail, 0.008, (2.015 - y_c_front) + 0.008, 0.0045, mat_idx=0)
+        base3d.bm_add_box(bm, inb_x, y_c_front, z_car + 0.0035, 0.008, 0.010, 0.006, mat_idx=0)
+
+        # Curved Pitch-Arc Sector Bracket at X = ax - sx * 0.065 (+/-0.160) centered at (y_c_front, z_car), R = 0.014 m
+        arc_x = ax - sx * 0.065
+        r_arc = 0.014
+        n_seg = 10
+        ang_lo = math.radians(-46.0)
+        ang_hi = math.radians(8.0)
+        for i in range(n_seg):
+            a0 = ang_lo + (ang_hi - ang_lo) * (i / float(n_seg))
+            a1 = ang_lo + (ang_hi - ang_lo) * ((i + 1) / float(n_seg))
+            p0 = (arc_x, y_c_front + r_arc * math.cos(a0), z_car + r_arc * math.sin(a0))
+            p1 = (arc_x, y_c_front + r_arc * math.cos(a1), z_car + r_arc * math.sin(a1))
+            add_beam_strut(bm, p0, p1, 0.0018, 0.0020, mat_idx=1)
+        y_arc_top = y_c_front + r_arc * math.cos(ang_hi)
+        z_arc_top = z_car + r_arc * math.sin(ang_hi)
+        add_beam_strut(bm, (arc_x, y_arc_top, z_arc_top), (arc_x, 2.015, z_rail), 0.0022, 0.0022, mat_idx=0)
 
     return finalize_mesh_obj("etk800_ev_wing_carriage_mesh", bm, mat_list, mats, sharp_deg=36.0)
 

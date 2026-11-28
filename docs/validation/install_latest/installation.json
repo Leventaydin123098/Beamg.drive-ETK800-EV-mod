@@ -1,15 +1,15 @@
 {
-    "installedAtUtc":  "2026-11-28T13:22:08.1220852Z",
+    "installedAtUtc":  "2026-11-28T14:23:03.5837492Z",
     "modName":  "etk800_ev",
     "targetDir":  "C:\\Users\\Levent\\AppData\\Local\\BeamNG\\BeamNG.drive\\current\\mods\\unpacked\\etk800_ev",
-    "backupDir":  "C:\\Users\\Levent\\.gemini\\antigravity\\scratch\\etk800_ev\\backups\\etk800_ev_20261128_162206",
+    "backupDir":  "C:\\Users\\Levent\\.gemini\\antigravity\\scratch\\etk800_ev\\backups\\etk800_ev_20261128_172302",
     "fileCount":  76,
     "sha256Verified":  true,
     "files":  [
                   {
                       "relativePath":  "lua/vehicle/controller/etk800EvActiveAero.lua",
-                      "sizeBytes":  64071,
-                      "sha256":  "cb94aa08a52afa9b85d01b5e2cf8088b5ae0fecf842237605f5c6192c858cd59"
+                      "sizeBytes":  64813,
+                      "sha256":  "af9b83b97fe086eb1baedf0408792cd9a28f3d74069459e6944ca11c8c7e2788"
                   },
                   {
                       "relativePath":  "lua/vehicle/controller/etk800EvAirSuspension.lua",
@@ -128,8 +128,8 @@
                   },
                   {
                       "relativePath":  "vehicles/etk800/etk800_ev_active_aero.dae",
-                      "sizeBytes":  4412643,
-                      "sha256":  "896d7d8655fa7b187ee3a36ddcf56d5097ab28eb2e7bbb597f89ba21966ad5be"
+                      "sizeBytes":  4546758,
+                      "sha256":  "03e88fd44a4d0fe32ff1e6c603d112b2ec9169dd26b5792e495611c3095a4ecb"
                   },
                   {
                       "relativePath":  "vehicles/etk800/etk800_ev_active_aero_F.jbeam",
@@ -138,8 +138,8 @@
                   },
                   {
                       "relativePath":  "vehicles/etk800/etk800_ev_active_aero_R.jbeam",
-                      "sizeBytes":  26185,
-                      "sha256":  "d434127b4c03ae1f972ad988ff40a72f872a8d42446bb838aa5a26d26fb11a06"
+                      "sizeBytes":  26512,
+                      "sha256":  "35392ea38c8471390209c6caff005c3e8c92d67fceef8e971a31aabd168de246"
                   },
                   {
                       "relativePath":  "vehicles/etk800/etk800_ev_airsuspension.jbeam",

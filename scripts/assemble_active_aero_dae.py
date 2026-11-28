@@ -78,17 +78,18 @@ def build_rear_4bar_arm_pair(sample_z, sample_inner_z, mats):
         hx = sx * (rear_aero.REAR_ARM_X - 0.038)
 
         # 1. Front 4-bar twin forged arms pivoted at (ax, y_front_pin, z_floor)
+        # Terminate cleanly 4.0 mm below z_car so head clevis walls & carriage never overlap in BVH
         bm_f = bmesh.new()
-        for ox in (-0.007, 0.007):
+        for ox in (-0.0075, 0.0075):
             rear_aero.add_beam_strut(
                 bm_f,
                 (ax + ox, y_front_pin, z_floor),
-                (ax + ox, y_c_front, z_car),
-                0.0045,
-                0.0085,
+                (ax + ox, y_c_front, z_car - 0.0040),
+                0.0038,
+                0.0040,
                 mat_idx=0,
             )
-        rear_aero.add_beam_strut(bm_f, (ax - 0.018, y_c_front, z_car), (ax + 0.018, y_c_front, z_car), 0.0042, 0.0042, mat_idx=1)
+        rear_aero.add_beam_strut(bm_f, (ax - 0.013, y_c_front, z_car - 0.0040), (ax + 0.013, y_c_front, z_car - 0.0040), 0.0022, 0.0022, mat_idx=1)
 
         arm_obj = rear_aero.finalize_mesh_obj(f"etk800_ev_wing_arm_{side_lbl}_mesh", bm_f, mat_list, mats, sharp_deg=36.0)
         piv_f = (ax, y_front_pin, z_floor)
@@ -96,22 +97,23 @@ def build_rear_4bar_arm_pair(sample_z, sample_inner_z, mats):
         objs[arm_obj.name] = arm_obj
 
         # 2. Rear 4-bar forged box arm + companion hydraulic strut pivoted at (ax, y_rear_pin, z_floor)
+        # Terminate strictly at z_car - 0.0040 (zero rod protrusion!)
         bm_r = bmesh.new()
         rear_aero.add_beam_strut(
             bm_r,
             (ax, y_rear_pin, z_floor),
-            (ax, y_c_rear, z_car),
-            0.0068,
-            0.0085,
+            (ax, y_c_rear, z_car - 0.0040),
+            0.0056,
+            0.0040,
             mat_idx=0,
         )
-        rear_aero.add_beam_strut(bm_r, (ax - 0.018, y_c_rear, z_car), (ax + 0.018, y_c_rear, z_car), 0.0042, 0.0042, mat_idx=1)
+        rear_aero.add_beam_strut(bm_r, (ax - 0.013, y_c_rear, z_car - 0.0040), (ax + 0.013, y_c_rear, z_car - 0.0040), 0.0022, 0.0022, mat_idx=1)
         p_h0 = Vector((hx, y_rear_pin, z_floor))
-        p_h1 = Vector((hx, y_c_rear, z_car))
+        p_h1 = Vector((hx, y_c_rear, z_car - 0.0080))
         dh = p_h1 - p_h0
-        rear_aero.add_beam_strut(bm_r, p_h0, p_h0 + dh * 0.48, 0.0068, 0.0068, mat_idx=0)
-        rear_aero.add_beam_strut(bm_r, p_h0 + dh * 0.48, p_h0 + dh * 0.54, 0.0076, 0.0076, mat_idx=2)
-        rear_aero.add_beam_strut(bm_r, p_h0 + dh * 0.54, p_h1, 0.0044, 0.0044, mat_idx=1)
+        rear_aero.add_beam_strut(bm_r, p_h0, p_h0 + dh * 0.48, 0.0058, 0.0058, mat_idx=0)
+        rear_aero.add_beam_strut(bm_r, p_h0 + dh * 0.48, p_h0 + dh * 0.54, 0.0066, 0.0066, mat_idx=2)
+        rear_aero.add_beam_strut(bm_r, p_h0 + dh * 0.54, p_h1, 0.0038, 0.0038, mat_idx=1)
 
         strut_obj = rear_aero.finalize_mesh_obj(f"etk800_ev_wing_strut_{side_lbl}_mesh", bm_r, mat_list, mats, sharp_deg=36.0)
         piv_r = (ax, y_rear_pin, z_floor)
@@ -215,10 +217,16 @@ def main():
         0.0006, rear_aero.BAY_HALF_W - 0.0018,
         sample_z, sample_trunk_uvs, False, mats, nx=22, ny=10, tip_cap_side=+1.0,
     )
+    head = rear_aero.build_wing_head_obj(sample_z, sample_inner_z, mats)
     carriage = rear_aero.build_wing_carriage_obj(sample_z, sample_inner_z, mats)
 
-    for wobj in (wing_C, wing_L, wing_R, carriage):
-        pivots[wobj.name] = recenter_obj_to_pivot(wobj, REAR_WING_PIVOT)
+    rear_wing_pivot = rear_aero.get_rear_wing_pivot(sample_z, sample_inner_z)
+    rear_aero.REAR_WING_PIVOT = rear_wing_pivot
+    global REAR_WING_PIVOT
+    REAR_WING_PIVOT = rear_wing_pivot
+
+    for wobj in (wing_C, wing_L, wing_R, head, carriage):
+        pivots[wobj.name] = recenter_obj_to_pivot(wobj, rear_wing_pivot)
         export_objs.append(wobj)
 
     # Fins are built already upright (+Z) around rest_pivot; zero obj.location so COLLADA origin = pivot!
@@ -374,6 +382,10 @@ def main():
     arm_len = rear_aero.REAR_ARM_LEN
     fin_l_rest = Vector(fin_L_obj["rest_pivot"])
     fin_r_rest = Vector(fin_R_obj["rest_pivot"])
+    arm_l_piv = Vector(pivots["etk800_ev_wing_arm_L_mesh"])
+    arm_r_piv = Vector(pivots["etk800_ev_wing_arm_R_mesh"])
+    strut_l_piv = Vector(pivots["etk800_ev_wing_strut_L_mesh"])
+    strut_r_piv = Vector(pivots["etk800_ev_wing_strut_R_mesh"])
 
     def compute_pose_xforms(arm_deg, spread_frac, center_frac, fin_fold_deg, pitch_deg):
         alpha = theta0_rad + math.radians(arm_deg)
@@ -383,16 +395,35 @@ def main():
         c_dz = -(1.0 - center_frac) * rear_aero.CENTER_STOW_DROP
         p_rad = math.radians(pitch_deg)
         r_pitch = Matrix.Rotation(p_rad, 4, "X")
+        r_arm = Matrix.Rotation(-math.radians(arm_deg), 4, "X")
         cp, sp = math.cos(p_rad), math.sin(p_rad)
 
+        dy_c = -c_dz * sp
+        dz_c = c_dz * cp
+
         xf = {
-            "wing_C": Matrix.Translation(REAR_WING_PIVOT + Vector((0.0, dy_r, dz_r + c_dz))) @ r_pitch,
+            "wing_C": Matrix.Translation(REAR_WING_PIVOT + Vector((0.0, dy_r + dy_c, dz_r + dz_c))) @ r_pitch,
             "wing_L": Matrix.Translation(REAR_WING_PIVOT + Vector((-sp_m, dy_r, dz_r))) @ r_pitch,
             "wing_R": Matrix.Translation(REAR_WING_PIVOT + Vector((sp_m, dy_r, dz_r))) @ r_pitch,
             "carriage": Matrix.Translation(REAR_WING_PIVOT + Vector((0.0, dy_r, dz_r))) @ r_pitch,
+            "head": Matrix.Translation(REAR_WING_PIVOT + Vector((0.0, dy_r, dz_r))),
+            "arm_L": Matrix.Translation(arm_l_piv) @ r_arm,
+            "arm_R": Matrix.Translation(arm_r_piv) @ r_arm,
+            "strut_L": Matrix.Translation(strut_l_piv) @ r_arm,
+            "strut_R": Matrix.Translation(strut_r_piv) @ r_arm,
         }
         for key, rest_p, sx in [("fin_L", fin_l_rest, -1.0), ("fin_R", fin_r_rest, +1.0)]:
-            if fin_fold_deg > 0.5:
+            if fin_fold_deg >= 269.5 and abs(pitch_deg) > 0.5:
+                vy = rest_p.y - REAR_WING_PIVOT.y
+                vz = rest_p.z - REAR_WING_PIVOT.z
+                py_rot = REAR_WING_PIVOT.y + (vy * cp - vz * sp)
+                pz_rot = REAR_WING_PIVOT.z + (vy * sp + vz * cp)
+                xf[key] = (
+                    Matrix.Translation(Vector((rest_p.x + sx * sp_m, py_rot + dy_r, pz_rot + dz_r)))
+                    @ r_pitch
+                    @ Matrix.Rotation(math.radians(sx * fin_fold_deg), 4, "Y")
+                )
+            elif fin_fold_deg > 0.5:
                 xf[key] = (
                     Matrix.Translation(rest_p + Vector((sx * sp_m, dy_r, dz_r)))
                     @ Matrix.Rotation(math.radians(sx * fin_fold_deg), 4, "Y")
@@ -413,6 +444,11 @@ def main():
         "wing_L": wing_L,
         "wing_R": wing_R,
         "carriage": carriage,
+        "head": head,
+        "arm_L": arm_objs["etk800_ev_wing_arm_L_mesh"],
+        "arm_R": arm_objs["etk800_ev_wing_arm_R_mesh"],
+        "strut_L": arm_objs["etk800_ev_wing_strut_L_mesh"],
+        "strut_R": arm_objs["etk800_ev_wing_strut_R_mesh"],
         "fin_L": fin_L_obj,
         "fin_R": fin_R_obj,
     }
@@ -427,28 +463,44 @@ def main():
         ("fin_R", "wing_R"),
         ("fin_L", "carriage"),
         ("fin_R", "carriage"),
+        ("head", "wing_C"),
+        ("head", "wing_L"),
+        ("head", "wing_R"),
+        ("head", "carriage"),
+        ("head", "fin_L"),
+        ("head", "fin_R"),
+        ("head", "arm_L"),
+        ("head", "arm_R"),
+        ("head", "strut_L"),
+        ("head", "strut_R"),
+        ("arm_L", "wing_C"), ("arm_L", "wing_L"), ("arm_L", "carriage"), ("arm_L", "fin_L"),
+        ("arm_R", "wing_C"), ("arm_R", "wing_R"), ("arm_R", "carriage"), ("arm_R", "fin_R"),
+        ("strut_L", "wing_C"), ("strut_L", "wing_L"), ("strut_L", "carriage"), ("strut_L", "fin_L"),
+        ("strut_R", "wing_C"), ("strut_R", "wing_R"), ("strut_R", "carriage"), ("strut_R", "fin_R"),
     ]
     poses = [
-        ("stowed", 0.0, 0.0, 0.0, 270.0, 0.0, True),
-        ("stage1", 66.0, 0.0, 0.0, 270.0, 0.0, False),
-        ("stage2", 78.0, 1.0, 1.0, 270.0, 0.0, False),
-        ("fin_225", 78.0, 1.0, 1.0, 225.0, 0.0, False),
-        ("fin_180", 78.0, 1.0, 1.0, 180.0, 0.0, False),
-        ("fin_135", 78.0, 1.0, 1.0, 135.0, 0.0, False),
-        ("fin_090", 78.0, 1.0, 1.0, 90.0, 0.0, False),
-        ("fin_045", 78.0, 1.0, 1.0, 45.0, 0.0, False),
-        ("fin_000", 78.0, 1.0, 1.0, 0.0, 0.0, False),
-        ("stage3_22deg", 86.0, 1.0, 1.0, 0.0, 22.0, False),
-        ("airbrake_46deg", 88.0, 1.0, 1.0, 0.0, 46.0, False),
+        ("stowed", 0.0, 0.0, 0.0, 270.0, 0.0, True, True),
+        ("stage1_cruise", 66.0, 0.0, 0.0, 270.0, 0.0, False, True),
+        ("stage1_airbrake_46deg", 66.0, 0.0, 0.0, 270.0, 46.0, False, True),
+        ("stage2_widen", 78.0, 1.0, 1.0, 270.0, 0.0, False, True),
+        ("fin_225", 78.0, 1.0, 1.0, 225.0, 0.0, False, True),
+        ("fin_180", 78.0, 1.0, 1.0, 180.0, 0.0, False, True),
+        ("fin_135", 78.0, 1.0, 1.0, 135.0, 0.0, False, True),
+        ("fin_090", 78.0, 1.0, 1.0, 90.0, 0.0, False, True),
+        ("fin_045", 78.0, 1.0, 1.0, 45.0, 0.0, False, True),
+        ("fin_000", 78.0, 1.0, 1.0, 0.0, 0.0, False, True),
+        ("stage2_airbrake_46deg", 78.0, 1.0, 1.0, 0.0, 46.0, False, True),
+        ("stage3_22deg", 86.0, 1.0, 1.0, 0.0, 22.0, False, True),
+        ("stage3_airbrake_46deg", 88.0, 1.0, 1.0, 0.0, 46.0, False, True),
     ]
 
-    for pose_name, arm_d, sp_f, c_f, fin_d, pitch_d, chk_body in poses:
+    for pose_name, arm_d, sp_f, c_f, fin_d, pitch_d, chk_body, chk_trunk in poses:
         xfs = compute_pose_xforms(arm_d, sp_f, c_f, fin_d, pitch_d)
         trees = {k: make_bvh(pose_objs[k], xfs[k]) for k in pose_objs}
-        if chk_body:
-            for k in ("wing_C", "wing_L", "wing_R", "fin_L", "fin_R"):
-                ov_b = trees[k].overlap(body_tree)
-                ov_t = trees[k].overlap(trunk_tree)
+        if chk_body or chk_trunk:
+            for k in ("wing_C", "wing_L", "wing_R", "fin_L", "fin_R", "carriage", "head"):
+                ov_b = trees[k].overlap(body_tree) if chk_body else []
+                ov_t = trees[k].overlap(trunk_tree) if chk_trunk else []
                 if ov_b or ov_t:
                     bvh_hits[f"{pose_name}:{k}_vs_body_trunk"] = {"body": len(ov_b), "trunk": len(ov_t)}
                     total_ov += len(ov_b) + len(ov_t)

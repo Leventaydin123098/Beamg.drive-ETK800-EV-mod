@@ -1,24 +1,24 @@
 # Graph Report - etk800_ev  (2026-11-28)
 
 ## Corpus Check
-- 70 files · ~135,661 words
+- 72 files · ~138,087 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 61 file(s) not represented in the graph (top: .jbeam 19, .dae 10, .pc 10)
-- WARNING: 61 of 216 files seen (28%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- WARNING: 61 of 225 files seen (27%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 813 nodes · 1636 edges · 42 communities (33 shown, 9 thin omitted)
+- 818 nodes · 1635 edges · 49 communities (40 shown, 9 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 45 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c313c9a3`
+- Built from commit: `89dea1da`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- build_active_front_aero_hq.py
-- bm_add_box
+- build_track_aero_dae.py
+- main
 - build_active_rear_aero_hq.py
 - build_rear_eaxle_hq.py
 - etk800EvAirSuspension.lua
@@ -31,7 +31,7 @@
 - etk800EvDrive.lua
 - os
 - etk800EvThermals.lua
-- make_trunk_surface_and_uv_samplers
+- main
 - package.json
 - capture_ingame_screenshots.ps1
 - etk800EvSound.lua
@@ -39,7 +39,7 @@
 - etk800_ev_gauges.js
 - build_ev_3d_assets.py
 - load_vanilla_meshes
-- _build_wide_diffuser_mesh
+- bm_add_box
 - bm_add_prism_x
 - ETK 800-Series EV Modu — Mühendislik ve Teslim Kuralları (`RULES.md`)
 - SurfacePredictor
@@ -53,51 +53,57 @@
 - ETK 800 EV — Front E-Axle External Modeling Handoff & Prompt
 - ETK 800 EV — Batarya Kapasiteleri, Kütle Dağıtımı ve Enerji Referansı (`ETK800_BATTERY_RATINGS.md`)
 - Kurulacaklar Kuyruğu (`KURULACAKLAR.md` — Kural 11)
+- build_active_front_aero_hq.py
+- fix_front_eaxle_hq.py
+- export_front_axle_handoff.py
+- _add_bumper_corner_extensions
+- create_mesh_object
+- build_std_closed_grille
 
 ## God Nodes (most connected - your core abstractions)
-1. `main()` - 34 edges
-2. `bm_add_box()` - 33 edges
+1. `bm_add_box()` - 34 edges
+2. `main()` - 31 edges
 3. `main()` - 23 edges
 4. `main()` - 23 edges
 5. `main()` - 22 edges
 6. `main()` - 21 edges
 7. `3. Lua Kontrolcüleri (`lua/vehicle/controller/`)` - 19 edges
-8. `runValidation()` - 18 edges
-9. `finalize_mesh_obj()` - 18 edges
+8. `finalize_mesh_obj()` - 18 edges
+9. `runValidation()` - 18 edges
 10. `main()` - 16 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Workstream 3 — Street Air Suspension Overhaul` --references--> `discoverBeams()`  [INFERRED]
   docs/V1_RELEASE_PLAN.md → src/lua/vehicle/controller/etk800EvAirSuspension.lua
-- `Faz E Teslimatı (Aşama 14 & 15)` --references--> `validateFazEContracts()`  [INFERRED]
-  docs/HANDOFF.md → scripts/validate_mod.mjs
-- `Aşama 4 — Final `kurzschluss_500.pc`, Kapsamlı Doğrulama & Oyun İçi Kurulum *(Tamamlandı)*` --references--> `validateTrackPrototypeContracts()`  [INFERRED]
-  docs/KURZSCHLUSS_500_PLAN.md → scripts/validate_mod.mjs
-- `Mevcut Aşama Özeti` --references--> `validateTrackPrototypeContracts()`  [INFERRED]
-  docs/PROJECT_STATE.md → scripts/validate_mod.mjs
 - `Changed` --references--> `applyDistributedForce()`  [INFERRED]
   CHANGELOG.md → src/lua/vehicle/controller/etk800EvActiveAero.lua
+- `Fixed` --references--> `discoverBeams()`  [INFERRED]
+  CHANGELOG.md → src/lua/vehicle/controller/etk800EvAirSuspension.lua
+- `3. Lua Kontrolcüleri (`lua/vehicle/controller/`)` --references--> `cycleTvProfile()`  [INFERRED]
+  docs/INTERFACES.md → src/lua/vehicle/controller/etk800EvTractionTV.lua
+- `3. Lua Kontrolcüleri (`lua/vehicle/controller/`)` --references--> `togglePointTurn()`  [INFERRED]
+  docs/INTERFACES.md → src/lua/vehicle/controller/etk800EvTractionTV.lua
 
 ## Import Cycles
 - None detected.
 
-## Communities (42 total, 9 thin omitted)
+## Communities (49 total, 9 thin omitted)
 
-### Community 0 - "build_active_front_aero_hq.py"
-Cohesion: 0.06
-Nodes (58): build_front_louver_prop(), build_front_rods_prop(), build_rear_4bar_arm_pair(), main(), recenter_obj_to_pivot(), add_beam_strut(), _add_bumper_corner_extensions(), _add_curved_louver_blade() (+50 more)
+### Community 0 - "build_track_aero_dae.py"
+Cohesion: 0.15
+Nodes (14): add_hydraulic_cylinder(), _interp_curve(), _add_canard_winglet(), add_lofted_grid_solid(), _build_track_diffuser(), build_track_splitter(), build_track_wing_base(), wing_span_coords() (+6 more)
 
-### Community 1 - "bm_add_box"
-Cohesion: 0.13
-Nodes (17): generate_base_ev_dae(), render_drivetrain_previews(), bm_add_box(), build_eaxle(), build_front_inverter(), build_frunk_tub(), build_motor_mesh(), build_undertray_C() (+9 more)
+### Community 1 - "main"
+Cohesion: 0.23
+Nodes (9): generate_base_ev_dae(), render_drivetrain_previews(), clear_scene(), ensure_materials(), import_vanilla_preview_meshes(), load_vanilla_meshes(), main(), render_preview() (+1 more)
 
 ### Community 2 - "build_active_rear_aero_hq.py"
-Cohesion: 0.16
-Nodes (23): add_hex_bolt(), add_rounded_bay_polygon(), blade_airfoil_section(), build_active_rear_diffuser_suite(), build_rear_car_context(), build_recessed_trunk_obj(), build_unified_wing_section(), build_wing_carriage_obj() (+15 more)
+Cohesion: 0.09
+Nodes (33): build_rear_4bar_arm_pair(), add_beam_strut(), add_hex_bolt(), add_rounded_bay_polygon(), _barycentric_uv(), blade_airfoil_section(), build_4bar_arms_mesh(), build_rear_car_context() (+25 more)
 
 ### Community 3 - "build_rear_eaxle_hq.py"
-Cohesion: 0.09
-Nodes (28): add_rear_diff_and_inverter(), bm_add_chamfered_box_z(), bm_add_cv_stub(), ring_x(), bm_add_finned_motor_barrel(), bm_add_hex_bolt(), bm_add_profile_sweep_x(), bm_add_uv_corrugated_tube() (+20 more)
+Cohesion: 0.08
+Nodes (30): write_png_rgba(), write_png_rgba(), add_rear_diff_and_inverter(), bm_add_chamfered_box_z(), bm_add_cv_stub(), ring_x(), bm_add_finned_motor_barrel(), bm_add_hex_bolt() (+22 more)
 
 ### Community 4 - "etk800EvAirSuspension.lua"
 Cohesion: 0.08
@@ -132,16 +138,16 @@ Cohesion: 0.08
 Nodes (19): 4 Aşamalı Uygulama Yol Haritası, Aşama 1 — 500 kW Pist Aktarma Organları, Batarya, Termal & Saf Pist DSE *(Tamamlandı)*, Aşama 2 — Saf Pist Ayarlanabilir Havalı Süspansiyon, Blade Swaybar & Pist Karbon-Seramik Frenler *(Tamamlandı)*, Aşama 3 — Blender 5.2 Özel 3D Pist Aerodinamiği & Pist Kokpiti *(Tamamlandı)*, ETK 800 Kurzschluss 500 — 500 kW Pist Prototipi Mühendislik Planı (`KURZSCHLUSS_500_PLAN.md`), Mimari Kararlar, classifyMotor(), clearRuntimeControls() (+11 more)
 
 ### Community 12 - "os"
-Cohesion: 0.06
-Nodes (28): copy_carbon_textures_to_src(), build_vanilla_trees(), canon_mat_name(), extract_source_entries(), _import_dae_for_preview(), main(), merge_collada_141(), parse_dae_bvhs() (+20 more)
+Cohesion: 0.21
+Nodes (8): build_vanilla_trees(), canon_mat_name(), extract_source_entries(), _import_dae_for_preview(), main(), merge_collada_141(), parse_dae_bvhs(), verify_assembled_drivetrain()
 
 ### Community 13 - "etk800EvThermals.lua"
 Cohesion: 0.28
 Nodes (14): checkRadiatorDamaged(), computeThermalStress(), findNodeIndex(), findPrimaryBattery(), init(), initSounds(), mapHudWaterTemp(), mapTempNeedleGauge() (+6 more)
 
-### Community 14 - "make_trunk_surface_and_uv_samplers"
-Cohesion: 0.33
-Nodes (5): _barycentric_uv(), make_trunk_surface_and_uv_samplers(), sample_inner_z(), sample_trunk_uvs(), sample_z()
+### Community 14 - "main"
+Cohesion: 0.12
+Nodes (14): build_front_louver_prop(), build_front_rods_prop(), copy_carbon_textures_to_src(), main(), recenter_obj_to_pivot(), build_front_upper_wing_flap(), build_splitter_blade(), build_splitter_corner_fin() (+6 more)
 
 ### Community 15 - "package.json"
 Cohesion: 0.15
@@ -160,16 +166,20 @@ Cohesion: 0.36
 Nodes (6): Find-ConfigMatch(), Find-ExistingThumbnail(), Get-DiscoveredConfigs(), Normalize-Key(), Resolve-TargetConfigs(), Strip-PcExtension()
 
 ### Community 24 - "build_ev_3d_assets.py"
-Cohesion: 0.12
-Nodes (10): bm_add_cylinder_x(), bm_add_cylinder_z(), bm_add_swept_ribbon(), build_motor_unit(), build_std_closed_grille(), build_wide_closed_grille(), std_grille_y_surface(), std_kidney_z_bounds() (+2 more)
+Cohesion: 0.14
+Nodes (8): bm_add_cylinder_x(), bm_add_cylinder_z(), build_eaxle(), build_motor_mesh(), build_motor_unit(), build_wide_closed_grille(), wide_grille_y_surface(), wide_kidney_z_bounds()
 
 ### Community 25 - "load_vanilla_meshes"
-Cohesion: 0.17
-Nodes (6): _add_lofted_solid(), bm_add_tube(), build_battery_pack(), build_floor_clearance_bvhs(), load_vanilla_meshes(), sample_floor_ceiling_z()
+Cohesion: 0.25
+Nodes (4): _add_lofted_solid(), build_battery_pack(), build_floor_clearance_bvhs(), sample_floor_ceiling_z()
+
+### Community 26 - "bm_add_box"
+Cohesion: 0.13
+Nodes (10): build_active_rear_diffuser_suite(), _build_std_diffuser_mesh(), _build_wide_diffuser_mesh(), build_wing_fin_obj(), bm_add_box(), bm_add_prism_x(), bm_add_tube(), build_front_inverter() (+2 more)
 
 ### Community 27 - "bm_add_prism_x"
-Cohesion: 0.18
-Nodes (6): _build_std_diffuser_mesh(), bm_add_prism_x(), build_std_diffuser(), y_rear(), z_profile(), build_tt_diffuser()
+Cohesion: 0.24
+Nodes (5): bm_add_swept_ribbon(), build_std_diffuser(), y_rear(), z_profile(), build_tt_diffuser()
 
 ### Community 28 - "ETK 800-Series EV Modu — Mühendislik ve Teslim Kuralları (`RULES.md`)"
 Cohesion: 0.22
@@ -215,6 +225,30 @@ Nodes (4): 1. Kapasite, Kapalı Hacim ve Kimya Tablosu, 2. Fizik Düğümleri & 
 Cohesion: 0.50
 Nodes (3): Bekleyen Kurulumlar, Kurulacaklar Kuyruğu (`KURULACAKLAR.md` — Kural 11), Tamamlanan Kurulumlar
 
+### Community 42 - "build_active_front_aero_hq.py"
+Cohesion: 0.21
+Nodes (19): add_beam_strut(), _add_curved_louver_blade(), add_hex_bolt(), build_bumper_bvh(), build_front_aero_tray(), build_front_car_context(), build_front_flaps_C_obj(), build_front_flaps_side_obj() (+11 more)
+
+### Community 43 - "fix_front_eaxle_hq.py"
+Cohesion: 0.19
+Nodes (8): export_objects_collada_141(), _build_vanilla_front_trees(), _clamp_dual_eaxle(), _clamp_single_eaxle(), main(), _obj_bvh(), render_front_preview(), verify_front_clearances()
+
+### Community 44 - "export_front_axle_handoff.py"
+Cohesion: 0.24
+Nodes (8): build_vanilla_obj(), get_or_create_collection(), main(), make_cv_anchor_object(), make_principled_material(), make_wire_box_object(), render_view(), setup_handoff_studio()
+
+### Community 45 - "_add_bumper_corner_extensions"
+Cohesion: 0.20
+Nodes (7): _add_bumper_corner_extensions(), _add_grid_slab(), _bumper_ax_envelope(), _bumper_y_envelope(), _push_pt_clear_of_bumper(), _ray_bumper_ax_out(), _ray_bumper_y()
+
+### Community 46 - "create_mesh_object"
+Cohesion: 0.29
+Nodes (4): build_undertray_C(), build_undertray_F(), build_wide_diffuser(), create_mesh_object()
+
+### Community 47 - "build_std_closed_grille"
+Cohesion: 0.40
+Nodes (3): build_std_closed_grille(), std_grille_y_surface(), std_kidney_z_bounds()
+
 ## Knowledge Gaps
 - **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -222,16 +256,16 @@ Nodes (3): Bekleyen Kurulumlar, Kurulacaklar Kuyruğu (`KURULACAKLAR.md` — Kur
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `3. Lua Kontrolcüleri (`lua/vehicle/controller/`)` connect `etk800EvAirSuspension.lua` to `etk800EvDriveModes.lua`, `etk800EvTractionTV.lua`, `etk800EvRegenBrake.lua`?**
-  _High betweenness centrality (0.112) - this node is a cross-community bridge._
-- **Should `build_active_front_aero_hq.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.055661729574773056 - nodes in this community are weakly interconnected._
+  _High betweenness centrality (0.111) - this node is a cross-community bridge._
+- **Should `build_active_rear_aero_hq.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.08776595744680851 - nodes in this community are weakly interconnected._
 - **Why does `4 Aşamalı Uygulama Yol Haritası` connect `etk800EvDrive.lua` to `validate_mod.mjs`?**
-  _High betweenness centrality (0.063) - this node is a cross-community bridge._
-- **Should `bm_add_box` be split into smaller, more focused modules?**
-  _Cohesion score 0.1339031339031339 - nodes in this community are weakly interconnected._
+  _High betweenness centrality (0.062) - this node is a cross-community bridge._
 - **Should `build_rear_eaxle_hq.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.09302325581395349 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08313725490196078 - nodes in this community are weakly interconnected._
 - **Should `etk800EvAirSuspension.lua` be split into smaller, more focused modules?**
   _Cohesion score 0.0750151240169389 - nodes in this community are weakly interconnected._
 - **Should `validate_mod.mjs` be split into smaller, more focused modules?**
   _Cohesion score 0.07123034227567067 - nodes in this community are weakly interconnected._
+- **Should `etk800EvRegenBrake.lua` be split into smaller, more focused modules?**
+  _Cohesion score 0.05656565656565657 - nodes in this community are weakly interconnected._

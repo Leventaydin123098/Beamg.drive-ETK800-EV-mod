@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "docs/validation/bvh_active_aero_report.json": {
-    "mtime": 1795858266.5019627,
-    "seen": 1795872181.76364,
-    "ast_hash": "585174619b64dd0b6d6a2c9c02821c15",
+    "mtime": 1795875658.2743106,
+    "seen": 1795876664.4113462,
+    "ast_hash": "c93c332ceae6c209e1574122d016db3b",
     "semantic_hash": ""
   },
   "docs/validation/bvh_drivetrain_report.json": {
@@ -30,27 +30,27 @@
     "semantic_hash": ""
   },
   "docs/validation/install_latest/installation.json": {
-    "mtime": 1795872128.1522646,
-    "seen": 1795872181.76364,
-    "ast_hash": "0344f32f5c30405bf4c424dbb518974c",
+    "mtime": 1795875783.6142826,
+    "seen": 1795876664.4113462,
+    "ast_hash": "bbe7e86b8dc48d30f655f09b3fa75d93",
     "semantic_hash": ""
   },
   "docs/validation/local_validation_latest.json": {
-    "mtime": 1795872199.804142,
-    "seen": 1795872225.2829359,
-    "ast_hash": "7fcfe0236f54301cd9ad028c00b6b049",
+    "mtime": 1795876650.7701628,
+    "seen": 1795876664.4113462,
+    "ast_hash": "734e56e5f92065bbcbf014f410b9db95",
     "semantic_hash": ""
   },
   "docs/validation/qa_acceptance_v1.0.0.json": {
-    "mtime": 1795871472.0228941,
-    "seen": 1795872181.76364,
-    "ast_hash": "54728b1fb226d8249c1f59c9eb525f7a",
+    "mtime": 1795876225.3796809,
+    "seen": 1795876664.4113462,
+    "ast_hash": "aab34a2535dbe0f478fc356f4f0115d6",
     "semantic_hash": ""
   },
   "scripts/assemble_active_aero_dae.py": {
-    "mtime": 1795858011.8637278,
-    "seen": 1795872181.76364,
-    "ast_hash": "b93a777daca06ea48c032978d09da463",
+    "mtime": 1795875639.9801807,
+    "seen": 1795876664.4113462,
+    "ast_hash": "79744a4d82d0ceaf012dfe7d427908e3",
     "semantic_hash": ""
   },
   "scripts/assemble_drivetrain_dae.py": {
@@ -66,9 +66,9 @@
     "semantic_hash": ""
   },
   "scripts/build_active_rear_aero_hq.py": {
-    "mtime": 1795858262.583023,
-    "seen": 1795872181.76364,
-    "ast_hash": "fd8f2005c6456757f8de2a1c65a5677f",
+    "mtime": 1795875638.8305976,
+    "seen": 1795876664.4113462,
+    "ast_hash": "cbba64cd904802d62cd408e7d0ac941b",
     "semantic_hash": ""
   },
   "scripts/build_ev_3d_assets.py": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "src/lua/vehicle/controller/etk800EvActiveAero.lua": {
-    "mtime": 1795870916.6048229,
-    "seen": 1795872181.76364,
-    "ast_hash": "8e79d9d4d29fb8b46c852f6c00dc9e5c",
+    "mtime": 1795875716.3737993,
+    "seen": 1795876664.4113462,
+    "ast_hash": "0315ff85b6a5821e7babcc343e642280",
     "semantic_hash": ""
   },
   "src/lua/vehicle/controller/etk800EvAirSuspension.lua": {
@@ -294,9 +294,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795872054.694842,
-    "seen": 1795872181.76364,
-    "ast_hash": "e61a23e1b808de4e7805a726a34c6b82",
+    "mtime": 1795876644.960558,
+    "seen": 1795876664.4113462,
+    "ast_hash": "1a4e296da4081068dd3221a5059c34a2",
     "semantic_hash": ""
   },
   "KURULACAKLAR.md": {
@@ -498,20 +498,20 @@
     "semantic_hash": ""
   },
   "assets/blender/active_rear_aero_hq/textures/etk800_ev_carbon_b.color.png": {
-    "mtime": 1795858265.5789037,
-    "seen": 1795872181.76364,
+    "mtime": 1795875656.0831616,
+    "seen": 1795876664.4113462,
     "ast_hash": "76a09edc1bcd52a91e7b144e8f073067",
     "semantic_hash": ""
   },
   "assets/blender/active_rear_aero_hq/textures/etk800_ev_carbon_n.normal.png": {
-    "mtime": 1795858265.622794,
-    "seen": 1795872181.76364,
+    "mtime": 1795875656.202137,
+    "seen": 1795876664.4113462,
     "ast_hash": "5b0527ebc4db8be6df84068aa756b262",
     "semantic_hash": ""
   },
   "assets/blender/active_rear_aero_hq/textures/etk800_ev_carbon_r.data.png": {
-    "mtime": 1795858265.6441875,
-    "seen": 1795872181.76364,
+    "mtime": 1795875656.2658134,
+    "seen": 1795876664.4113462,
     "ast_hash": "9ac856a2d9bbbdfc5c0cef5ec5d40bfd",
     "semantic_hash": ""
   },
@@ -732,20 +732,20 @@
     "semantic_hash": ""
   },
   "src/vehicles/etk800/textures/etk800_ev_carbon_b.color.png": {
-    "mtime": 1795858265.5789037,
-    "seen": 1795872181.76364,
+    "mtime": 1795875656.0831616,
+    "seen": 1795876664.4113462,
     "ast_hash": "76a09edc1bcd52a91e7b144e8f073067",
     "semantic_hash": ""
   },
   "src/vehicles/etk800/textures/etk800_ev_carbon_n.normal.png": {
-    "mtime": 1795858265.622794,
-    "seen": 1795872181.76364,
+    "mtime": 1795875656.202137,
+    "seen": 1795876664.4113462,
     "ast_hash": "5b0527ebc4db8be6df84068aa756b262",
     "semantic_hash": ""
   },
   "src/vehicles/etk800/textures/etk800_ev_carbon_r.data.png": {
-    "mtime": 1795858265.6441875,
-    "seen": 1795872181.76364,
+    "mtime": 1795875656.2658134,
+    "seen": 1795876664.4113462,
     "ast_hash": "9ac856a2d9bbbdfc5c0cef5ec5d40bfd",
     "semantic_hash": ""
   },
@@ -780,9 +780,9 @@
     "semantic_hash": ""
   },
   "docs/validation/v110_telemetry_verify.json": {
-    "mtime": 1795871344.4662042,
-    "seen": 1795872181.76364,
-    "ast_hash": "11952ddd47a0f908765e94b6c583e906",
+    "mtime": 1795876631.5973222,
+    "seen": 1795876664.4113462,
+    "ast_hash": "49af2d573089cb6e837a0b3cfc716993",
     "semantic_hash": ""
   },
   "scripts/capture_v110_visual_proofs.ps1": {
@@ -927,6 +927,60 @@
     "mtime": 1795871698.5697584,
     "seen": 1795872181.76364,
     "ast_hash": "a59fd4f33679e124aacec5c13349647d",
+    "semantic_hash": ""
+  },
+  "docs/validation/v111_wing_verify.json": {
+    "mtime": 1795876098.2781265,
+    "seen": 1795876664.4113462,
+    "ast_hash": "0e6938d709581c14989655f145f53020",
+    "semantic_hash": ""
+  },
+  "scripts/verify_v111_wing_redesign.ps1": {
+    "mtime": 1795876024.975456,
+    "seen": 1795876664.4113462,
+    "ast_hash": "ced16778fc6fa0703fc2e0ff59e68b99",
+    "semantic_hash": ""
+  },
+  "docs/validation/v111_wing_redesign/01_stage3_airbrake_top.png": {
+    "mtime": 1795876060.8505764,
+    "seen": 1795876664.4113462,
+    "ast_hash": "48ba40c78124474760175667cb805399",
+    "semantic_hash": ""
+  },
+  "docs/validation/v111_wing_redesign/02_stage3_airbrake_rear.png": {
+    "mtime": 1795876061.6993744,
+    "seen": 1795876664.4113462,
+    "ast_hash": "fd012d74bd4e80e1c74451ac88801230",
+    "semantic_hash": ""
+  },
+  "docs/validation/v111_wing_redesign/03_stage3_airbrake_under.png": {
+    "mtime": 1795876062.5779555,
+    "seen": 1795876664.4113462,
+    "ast_hash": "36c3a07f36f6a10ecee5dea9223cb5b2",
+    "semantic_hash": ""
+  },
+  "docs/validation/v111_wing_redesign/04_stage1_airbrake_top.png": {
+    "mtime": 1795876073.9571276,
+    "seen": 1795876664.4113462,
+    "ast_hash": "8c60407350a385b817d49156189fd2a8",
+    "semantic_hash": ""
+  },
+  "docs/validation/v111_wing_redesign/05_stage1_airbrake_rear.png": {
+    "mtime": 1795876074.8920734,
+    "seen": 1795876664.4113462,
+    "ast_hash": "5d733bfbe67813a0e34691e2029c7fab",
+    "semantic_hash": ""
+  },
+  "docs/validation/v111_wing_redesign/06_stage2_airbrake_top.png": {
+    "mtime": 1795876085.205036,
+    "seen": 1795876664.4113462,
+    "ast_hash": "fcacc6d7930467f45e4034431ce347e0",
+    "semantic_hash": ""
+  },
+  "docs/validation/v111_wing_redesign/07_stowed_closed.png": {
+    "mtime": 1795876065.771904,
+    "seen": 1795876664.4113462,
+    "ast_hash": "2c531d8aca52d482f3bbb2c508224342",
     "semantic_hash": ""
   },
   "tools/package-lock.json": {

@@ -40,7 +40,7 @@ local TRACK_AERO_MODE_NAMES = {
 
 -- Kinematic stroke constants matching assemble_active_aero_dae.py (meters / degrees)
 local REAR_ARM_LEN = 0.172
-local REAR_ARM_DZ0 = 0.01801
+local REAR_ARM_DZ0 = 0.02300
 local REAR_ARM_THETA0 = asin(clamp(REAR_ARM_DZ0 / REAR_ARM_LEN, -0.95, 0.95))
 local REAR_ARM_DALPHA_CRUISE = 66.0
 local REAR_ARM_DALPHA_WIDEN = 78.0
@@ -48,8 +48,8 @@ local REAR_ARM_DALPHA_MAX = 86.0
 local REAR_ARM_DALPHA_AIRBRAKE = 88.0
 local REAR_SPREAD_MAX = 0.295
 local REAR_CENTER_ELEV = 0.026
-local REAR_WING_PIVOT_Y = 2.080
-local REAR_WING_PIVOT_Z = 1.015
+local REAR_WING_PIVOT_Y = 1.96754
+local REAR_WING_PIVOT_Z = 0.97270
 local REAR_FIN_L_REST = vec3(-0.5435, 2.05535, 0.984)
 local REAR_FIN_R_REST = vec3(0.5435, 2.05535, 0.984)
 
@@ -89,6 +89,7 @@ local AERO_PROP_FUNCS = {
   evAeroWingL = true,
   evAeroWingR = true,
   evAeroWingCar = true,
+  evAeroWingHead = true,
   evAeroWingFinL = true,
   evAeroWingFinR = true,
   evAeroWingArmL = true,
@@ -471,14 +472,14 @@ local function computeAdaptiveTargets(dt)
       end
     end
     if stg == 1 and not isGravel then
-      if cornerHighLoad or speedKmh >= up2 or (speedKmh >= 75.0 and (fLatG >= 3.8 or fBeta >= 4.5)) or state.brakeBlend > 0.25 then
+      if cornerHighLoad or speedKmh >= up2 or (speedKmh >= 75.0 and (fLatG >= 3.8 or fBeta >= 4.5)) then
         stg = 2
         steppedUp = true
       end
     end
     if stg == 2 and not isGravel then
       local sportTurnTrigger = isSport and speedKmh >= (isRace and 90.0 or 145.0) and (fSteer > 0.10 or fLatG >= 3.0)
-      if cornerHighLoad or speedKmh >= up3 or sportTurnTrigger or state.brakeBlend >= (isRace and 0.20 or 0.30) or fYaw > 0.35 then
+      if cornerHighLoad or speedKmh >= up3 or sportTurnTrigger or fYaw > 0.35 then
         stg = 3
         steppedUp = true
       end
@@ -571,7 +572,7 @@ local function computeAdaptiveTargets(dt)
     drivePitch = state.streetCornerPeakPitch
   end
 
-  local finalPitch = (mechStg >= 2) and (drivePitch + (46.0 - drivePitch) * state.brakeBlend) or 0.0
+  local finalPitch = (mechStg == 1) and (46.0 * state.brakeBlend) or (drivePitch + (46.0 - drivePitch) * state.brakeBlend)
 
   local rArmDeg, rSpread, rCenter, rFinUpright, fFwd, fSpread, fCenter, fFinUpright
   if mechStg == 1 then
@@ -653,7 +654,7 @@ local function computeAdaptiveTargets(dt)
   local finalDiffDeg = (mechStg == 1) and 8.0 or ((mechStg == 2) and (12.0 + 6.0 * state.brakeBlend) or clamp(16.0 + 8.0 * state.brakeBlend, 14.0, 24.0))
   local finalFPitch = 0.0
 
-  local stageOut = (mechStg >= 3 and state.brakeBlend >= 0.35) and 4 or mechStg
+  local stageOut = (mechStg >= 1 and state.brakeBlend >= 0.35) and 4 or mechStg
   return {
     stage = stageOut, deploy = 1.0,
     rArmDeg = rArmDeg, rSpread = rSpread, rCenter = rCenter, rFinUpright = rFinUpright, rPitchDeg = finalPitch, rDiffDeg = finalDiffDeg,
@@ -668,7 +669,7 @@ local function updateRearSequencing(tgt, dt)
   local tgtSpread = tgt.rSpread or 0.0
   local tgtCenter = tgt.rCenter or 0.0
   local tgtFinFoldDeg = (tgt.deploy > 0.5 and tgt.rFinUpright) and 0.0 or 270.0
-  local tgtPitchDeg = (tgt.deploy > 0.5 and tgt.rFinUpright) and tgt.rPitchDeg or 0.0
+  local tgtPitchDeg = (tgt.deploy > 0.5) and tgt.rPitchDeg or 0.0
   local tgtDiffDeg = (tgt.deploy > 0.5) and tgt.rDiffDeg or 0.0
 
   local armNorm = clamp(state.rArmDeg / REAR_ARM_DALPHA_CRUISE, 0.0, 1.2)
@@ -678,23 +679,24 @@ local function updateRearSequencing(tgt, dt)
     if abs(state.rPitchDeg) <= 0.5 then
       state.rFinFoldDeg = moveTowards(state.rFinFoldDeg, 270.0, 340.0, dt)
     end
-  elseif state.rSpread >= 0.92 then
+  elseif state.rSpread >= 0.92 and abs(state.rPitchDeg) <= 0.5 then
     state.rFinFoldDeg = moveTowards(state.rFinFoldDeg, 0.0, 340.0, dt)
   end
 
   if tgtSpread < 0.05 then
-    if state.rFinFoldDeg >= 269.0 then
+    if state.rFinFoldDeg >= 269.0 and abs(state.rPitchDeg) <= 0.5 then
       state.rSpread = moveTowards(state.rSpread, 0.0, 1.6, dt)
       state.rCenter = moveTowards(state.rCenter, 0.0, 1.8, dt)
     end
-  elseif armNorm >= 0.85 then
+  elseif armNorm >= 0.85 and abs(state.rPitchDeg) <= 0.5 then
     state.rSpread = moveTowards(state.rSpread, tgtSpread, 1.6, dt)
     state.rCenter = moveTowards(state.rCenter, tgtCenter, 1.8, dt)
   end
 
-  if tgt.deploy < 0.5 or not tgt.rFinUpright then
+  local finsReadyForPitch = (state.rFinFoldDeg <= 0.5 or state.rFinFoldDeg >= 269.5)
+  if tgt.deploy < 0.5 then
     state.rPitchDeg = moveTowards(state.rPitchDeg, 0.0, 110.0, dt)
-  elseif state.rFinFoldDeg <= 0.5 and armNorm >= 0.85 then
+  elseif finsReadyForPitch and armNorm >= 0.85 then
     if abs(tgtPitchDeg - state.rPitchDeg) >= 0.50 then
       local pRate
       if tgtPitchDeg > 29.0 then
@@ -803,19 +805,32 @@ local function applyRearProps()
   local pitchDeg = state.rPitchDeg
   local pitchRad = rad(pitchDeg)
 
-  setPropTransform("evAeroWingC", 0.0, dyRear, dzRear + centerDzM, pitchDeg, 0.0, 0.0)
+  local cp, sp = cos(pitchRad), sin(pitchRad)
+  local dyC = -centerDzM * sp
+  local dzC = centerDzM * cp
+
+  setPropTransform("evAeroWingC", 0.0, dyRear + dyC, dzRear + dzC, pitchDeg, 0.0, 0.0)
   setPropTransform("evAeroWingL", -spreadM, dyRear, dzRear, pitchDeg, 0.0, 0.0)
   setPropTransform("evAeroWingR", spreadM, dyRear, dzRear, pitchDeg, 0.0, 0.0)
   setPropTransform("evAeroWingCar", 0.0, dyRear, dzRear, pitchDeg, 0.0, 0.0)
+  setPropTransform("evAeroWingHead", 0.0, dyRear, dzRear, 0.0, 0.0, 0.0)
 
   -- Already-upright parallel vertical endplates: NEVER mix rx and ry simultaneously!
-  local cp, sp = cos(pitchRad), sin(pitchRad)
   local finFoldDeg = state.rFinFoldDeg
   for _, spec in ipairs({
     { func = "evAeroWingFinL", rest = REAR_FIN_L_REST, sx = -1.0 },
     { func = "evAeroWingFinR", rest = REAR_FIN_R_REST, sx = 1.0 },
   }) do
-    if finFoldDeg > 0.5 then
+    if finFoldDeg >= 269.5 and abs(pitchDeg) > 0.5 then
+      local vy = spec.rest.y - REAR_WING_PIVOT_Y
+      local vz = spec.rest.z - REAR_WING_PIVOT_Z
+      local pyRot = REAR_WING_PIVOT_Y + (vy * cp - vz * sp)
+      local pzRot = REAR_WING_PIVOT_Z + (vy * sp + vz * cp)
+      local dx = spec.sx * spreadM
+      local dy = (pyRot - spec.rest.y) + dyRear
+      local dz = (pzRot - spec.rest.z) + dzRear
+      setPropTransform(spec.func, dx, dy, dz, 0.0, spec.sx * finFoldDeg, -spec.sx * pitchDeg)
+    elseif finFoldDeg > 0.5 then
       local dx = spec.sx * spreadM
       setPropTransform(spec.func, dx, dyRear, dzRear, 0.0, spec.sx * finFoldDeg, 0.0)
     else
