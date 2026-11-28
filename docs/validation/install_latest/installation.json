@@ -1,15 +1,15 @@
 {
-    "installedAtUtc":  "2026-11-28T14:23:03.5837492Z",
+    "installedAtUtc":  "2026-11-28T14:49:05.9225995Z",
     "modName":  "etk800_ev",
     "targetDir":  "C:\\Users\\Levent\\AppData\\Local\\BeamNG\\BeamNG.drive\\current\\mods\\unpacked\\etk800_ev",
-    "backupDir":  "C:\\Users\\Levent\\.gemini\\antigravity\\scratch\\etk800_ev\\backups\\etk800_ev_20261128_172302",
+    "backupDir":  "C:\\Users\\Levent\\.gemini\\antigravity\\scratch\\etk800_ev\\backups\\etk800_ev_20261128_174904",
     "fileCount":  76,
     "sha256Verified":  true,
     "files":  [
                   {
                       "relativePath":  "lua/vehicle/controller/etk800EvActiveAero.lua",
-                      "sizeBytes":  64813,
-                      "sha256":  "af9b83b97fe086eb1baedf0408792cd9a28f3d74069459e6944ca11c8c7e2788"
+                      "sizeBytes":  65192,
+                      "sha256":  "ec51f22dd1f049126e5ae4fdfe7a7fb9b979b748f8237588d4ccec8d6d603cff"
                   },
                   {
                       "relativePath":  "lua/vehicle/controller/etk800EvAirSuspension.lua",

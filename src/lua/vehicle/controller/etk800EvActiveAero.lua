@@ -693,11 +693,13 @@ local function updateRearSequencing(tgt, dt)
     state.rCenter = moveTowards(state.rCenter, tgtCenter, 1.8, dt)
   end
 
-  local finsReadyForPitch = (state.rFinFoldDeg <= 0.5 or state.rFinFoldDeg >= 269.5)
-  if tgt.deploy < 0.5 then
-    state.rPitchDeg = moveTowards(state.rPitchDeg, 0.0, 110.0, dt)
-  elseif finsReadyForPitch and armNorm >= 0.85 then
-    if abs(tgtPitchDeg - state.rPitchDeg) >= 0.50 then
+  local spreadMatches = abs(state.rSpread - tgtSpread) <= 0.02 and abs(state.rCenter - tgtCenter) <= 0.02
+  local finMatches = abs(state.rFinFoldDeg - tgtFinFoldDeg) <= 0.5
+  local mechReadyForPitch = spreadMatches and finMatches
+  if tgt.deploy < 0.5 or not mechReadyForPitch then
+    state.rPitchDeg = moveTowards(state.rPitchDeg, 0.0, 140.0, dt)
+  elseif armNorm >= 0.85 then
+    if tgtPitchDeg <= 0.5 or abs(tgtPitchDeg - state.rPitchDeg) >= 0.50 then
       local pRate
       if tgtPitchDeg > 29.0 then
         pRate = 180.0
@@ -1647,5 +1649,14 @@ M.serialize = serialize
 M.deserialize = deserialize
 M.cycleAeroMode = cycleAeroMode
 M.setAeroMode = setAeroMode
+M.getRearKinematics = function()
+  return {
+    rArmDeg = state.rArmDeg,
+    rSpread = state.rSpread,
+    rCenter = state.rCenter,
+    rFinFoldDeg = state.rFinFoldDeg,
+    rPitchDeg = state.rPitchDeg,
+  }
+end
 
 return M

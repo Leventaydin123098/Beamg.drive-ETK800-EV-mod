@@ -5,28 +5,51 @@
       "beforeBrakeStage":1,
       "capturedMidBrake":true,
       "dmode":"sport",
+      "kinOk":true,
       "maxStageDuringBrake":4,
       "ok":true,
-      "peakPitchDeg":46
+      "peakPitchDeg":46,
+      "rArmDeg":66,
+      "rCenter":0,
+      "rFinFoldDeg":270,
+      "rSpread":0
     },
     "stage2":{
       "beforeBrakeKmh":157,
       "beforeBrakeStage":2,
       "capturedMidBrake":true,
       "dmode":"sport",
+      "kinOk":true,
       "maxStageDuringBrake":4,
       "ok":true,
-      "peakPitchDeg":46
+      "peakPitchDeg":46,
+      "rArmDeg":78,
+      "rCenter":1,
+      "rFinFoldDeg":0,
+      "rSpread":1
     },
     "stage3":{
-      "beforeBrakeKmh":185,
+      "beforeBrakeKmh":184,
       "beforeBrakeStage":3,
       "capturedMidBrake":true,
       "dmode":"race",
+      "kinOk":true,
       "maxStageDuringBrake":4,
       "ok":true,
-      "peakPitchDeg":46
+      "peakPitchDeg":46,
+      "rArmDeg":88,
+      "rCenter":1,
+      "rFinFoldDeg":0,
+      "rSpread":1
     }
+  },
+  "manualRace":{
+    "ok":true,
+    "rArmDeg":86,
+    "rCenter":1,
+    "rFinFoldDeg":0,
+    "rPitchDeg":21.725000180304,
+    "rSpread":1
   },
   "status":"PASSED",
   "version":"1.1.1"

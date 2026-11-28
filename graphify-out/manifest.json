@@ -30,15 +30,15 @@
     "semantic_hash": ""
   },
   "docs/validation/install_latest/installation.json": {
-    "mtime": 1795875783.6142826,
-    "seen": 1795876664.4113462,
-    "ast_hash": "bbe7e86b8dc48d30f655f09b3fa75d93",
+    "mtime": 1795877345.951598,
+    "seen": 1795877445.386486,
+    "ast_hash": "84443e439f5eb038f6c1cae5305ff30c",
     "semantic_hash": ""
   },
   "docs/validation/local_validation_latest.json": {
-    "mtime": 1795876650.7701628,
-    "seen": 1795876664.4113462,
-    "ast_hash": "734e56e5f92065bbcbf014f410b9db95",
+    "mtime": 1795877344.408451,
+    "seen": 1795877445.386486,
+    "ast_hash": "066710d2651bfd4d6d7a536e5431cd59",
     "semantic_hash": ""
   },
   "docs/validation/qa_acceptance_v1.0.0.json": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "src/lua/vehicle/controller/etk800EvActiveAero.lua": {
-    "mtime": 1795875716.3737993,
-    "seen": 1795876664.4113462,
-    "ast_hash": "0315ff85b6a5821e7babcc343e642280",
+    "mtime": 1795877318.291828,
+    "seen": 1795877445.386486,
+    "ast_hash": "2091f21db80a6a9a285a2728ab83c2e4",
     "semantic_hash": ""
   },
   "src/lua/vehicle/controller/etk800EvAirSuspension.lua": {
@@ -930,57 +930,57 @@
     "semantic_hash": ""
   },
   "docs/validation/v111_wing_verify.json": {
-    "mtime": 1795876098.2781265,
-    "seen": 1795876664.4113462,
-    "ast_hash": "0e6938d709581c14989655f145f53020",
+    "mtime": 1795877416.138003,
+    "seen": 1795877445.386486,
+    "ast_hash": "29fc1c597030e3123da1e2592dca862d",
     "semantic_hash": ""
   },
   "scripts/verify_v111_wing_redesign.ps1": {
-    "mtime": 1795876024.975456,
-    "seen": 1795876664.4113462,
-    "ast_hash": "ced16778fc6fa0703fc2e0ff59e68b99",
+    "mtime": 1795877331.6731172,
+    "seen": 1795877445.386486,
+    "ast_hash": "1ddefd01a2792273b4b3aeebd4f06f46",
     "semantic_hash": ""
   },
   "docs/validation/v111_wing_redesign/01_stage3_airbrake_top.png": {
-    "mtime": 1795876060.8505764,
-    "seen": 1795876664.4113462,
-    "ast_hash": "48ba40c78124474760175667cb805399",
+    "mtime": 1795877374.4653993,
+    "seen": 1795877445.386486,
+    "ast_hash": "c714186e8f01648e2ac57f729a02b5c3",
     "semantic_hash": ""
   },
   "docs/validation/v111_wing_redesign/02_stage3_airbrake_rear.png": {
-    "mtime": 1795876061.6993744,
-    "seen": 1795876664.4113462,
-    "ast_hash": "fd012d74bd4e80e1c74451ac88801230",
+    "mtime": 1795877375.305855,
+    "seen": 1795877445.386486,
+    "ast_hash": "a9c15c5a701935552d6550c330871c9c",
     "semantic_hash": ""
   },
   "docs/validation/v111_wing_redesign/03_stage3_airbrake_under.png": {
-    "mtime": 1795876062.5779555,
-    "seen": 1795876664.4113462,
-    "ast_hash": "36c3a07f36f6a10ecee5dea9223cb5b2",
+    "mtime": 1795877376.264596,
+    "seen": 1795877445.386486,
+    "ast_hash": "f3f76e06b7b00dbe191340f29d8dcd3c",
     "semantic_hash": ""
   },
   "docs/validation/v111_wing_redesign/04_stage1_airbrake_top.png": {
-    "mtime": 1795876073.9571276,
-    "seen": 1795876664.4113462,
-    "ast_hash": "8c60407350a385b817d49156189fd2a8",
+    "mtime": 1795877391.9279952,
+    "seen": 1795877445.386486,
+    "ast_hash": "a5a87033aad7ac3e81eacfa49b2c0d43",
     "semantic_hash": ""
   },
   "docs/validation/v111_wing_redesign/05_stage1_airbrake_rear.png": {
-    "mtime": 1795876074.8920734,
-    "seen": 1795876664.4113462,
-    "ast_hash": "5d733bfbe67813a0e34691e2029c7fab",
+    "mtime": 1795877392.791176,
+    "seen": 1795877445.386486,
+    "ast_hash": "b82a776f0d78cb08585487c81d671562",
     "semantic_hash": ""
   },
   "docs/validation/v111_wing_redesign/06_stage2_airbrake_top.png": {
-    "mtime": 1795876085.205036,
-    "seen": 1795876664.4113462,
-    "ast_hash": "fcacc6d7930467f45e4034431ce347e0",
+    "mtime": 1795877403.0303988,
+    "seen": 1795877445.386486,
+    "ast_hash": "20e109c1bd79f7154d225fbe4ea0c531",
     "semantic_hash": ""
   },
   "docs/validation/v111_wing_redesign/07_stowed_closed.png": {
-    "mtime": 1795876065.771904,
-    "seen": 1795876664.4113462,
-    "ast_hash": "2c531d8aca52d482f3bbb2c508224342",
+    "mtime": 1795877379.4533813,
+    "seen": 1795877445.386486,
+    "ast_hash": "bb5f544514f33fc998c4b92f4fda543b",
     "semantic_hash": ""
   },
   "tools/package-lock.json": {

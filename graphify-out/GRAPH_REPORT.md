@@ -1,7 +1,7 @@
 # Graph Report - etk800_ev  (2026-11-28)
 
 ## Corpus Check
-- 72 files · ~138,087 words
+- 72 files · ~138,561 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 61 file(s) not represented in the graph (top: .jbeam 19, .dae 10, .pc 10)
 - WARNING: 61 of 225 files seen (27%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
@@ -12,7 +12,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `89dea1da`
+- Built from commit: `fcf4d0f1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -77,12 +77,12 @@
   docs/V1_RELEASE_PLAN.md → src/lua/vehicle/controller/etk800EvAirSuspension.lua
 - `Changed` --references--> `applyDistributedForce()`  [INFERRED]
   CHANGELOG.md → src/lua/vehicle/controller/etk800EvActiveAero.lua
-- `Fixed` --references--> `discoverBeams()`  [INFERRED]
-  CHANGELOG.md → src/lua/vehicle/controller/etk800EvAirSuspension.lua
 - `3. Lua Kontrolcüleri (`lua/vehicle/controller/`)` --references--> `cycleTvProfile()`  [INFERRED]
   docs/INTERFACES.md → src/lua/vehicle/controller/etk800EvTractionTV.lua
 - `3. Lua Kontrolcüleri (`lua/vehicle/controller/`)` --references--> `togglePointTurn()`  [INFERRED]
   docs/INTERFACES.md → src/lua/vehicle/controller/etk800EvTractionTV.lua
+- `2. `src/lua/vehicle/controller/etk800EvAirSuspension.lua`` --references--> `computeAxleCornerForcesN()`  [INFERRED]
+  docs/IMPLEMENTATION_PLAN_v1.1.0.md → src/lua/vehicle/controller/etk800EvAirSuspension.lua
 
 ## Import Cycles
 - None detected.

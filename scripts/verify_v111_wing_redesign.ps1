@@ -161,7 +161,7 @@ local function testInPlaceStage(job, veh, dmode, targetKmh, expectedStage, shotT
     job.sleep(0.15)
   end
   job.sleep(0.35)
-  local beforeBrake = evalVlua(job, veh, 'return { spdKmh = obj:getVelocity():length() * 3.6, stg = (electrics.values or {}).evAeroStage or 0, pitch = (electrics.values or {}).evAeroRearPitchDeg or 0 }')
+  local beforeBrake = evalVlua(job, veh, 'local ae = controller.getController("etk800EvActiveAero"); local rk = ae and ae.getRearKinematics and ae.getRearKinematics() or {}; return { spdKmh = obj:getVelocity():length() * 3.6, stg = (electrics.values or {}).evAeroStage or 0, pitch = (electrics.values or {}).evAeroRearPitchDeg or 0, rSpread = rk.rSpread or -1, rCenter = rk.rCenter or -1, rFinFoldDeg = rk.rFinFoldDeg or -1, rArmDeg = rk.rArmDeg or -1 }')
 
   -- Apply hard brake and capture peak pitch & stage
   veh:queueLuaCommand('electrics.values.throttleOverride = 0.0; electrics.values.brakeOverride = 0.90')
@@ -169,15 +169,17 @@ local function testInPlaceStage(job, veh, dmode, targetKmh, expectedStage, shotT
   local minStageDuringBrake = 99
   local maxStageDuringBrake = 0
   local capturedMidBrake = false
+  local midKin = nil
   for i = 1, 14 do
     job.sleep(0.08)
-    local s = evalVlua(job, veh, 'return { spdKmh = obj:getVelocity():length() * 3.6, stg = (electrics.values or {}).evAeroStage or 0, pitch = (electrics.values or {}).evAeroRearPitchDeg or 0 }')
+    local s = evalVlua(job, veh, 'local ae = controller.getController("etk800EvActiveAero"); local rk = ae and ae.getRearKinematics and ae.getRearKinematics() or {}; return { spdKmh = obj:getVelocity():length() * 3.6, stg = (electrics.values or {}).evAeroStage or 0, pitch = (electrics.values or {}).evAeroRearPitchDeg or 0, rSpread = rk.rSpread or -1, rCenter = rk.rCenter or -1, rFinFoldDeg = rk.rFinFoldDeg or -1, rArmDeg = rk.rArmDeg or -1 }')
     if s then
       if s.pitch > peakPitch then peakPitch = s.pitch end
       if s.stg > maxStageDuringBrake then maxStageDuringBrake = s.stg end
       if s.stg < minStageDuringBrake then minStageDuringBrake = s.stg end
       if not capturedMidBrake and s.pitch >= 38.0 then
         capturedMidBrake = true
+        midKin = s
         if shotTop then
           if simTimeAuthority and simTimeAuthority.pause then
             simTimeAuthority.pause(true)
@@ -201,7 +203,18 @@ local function testInPlaceStage(job, veh, dmode, targetKmh, expectedStage, shotT
     end
   end
   veh:queueLuaCommand('electrics.values.throttleOverride = nil; electrics.values.brakeOverride = nil')
-  local ok = beforeBrake and (beforeBrake.stg == expectedStage) and (peakPitch >= 40.0) and (maxStageDuringBrake == 4)
+  local kin = midKin or beforeBrake
+  local kinOk = false
+  if kin then
+    if expectedStage == 1 then
+      kinOk = (kin.rSpread <= 0.02) and (kin.rFinFoldDeg >= 269.0)
+    elseif expectedStage == 2 then
+      kinOk = (kin.rSpread >= 0.98) and (kin.rCenter >= 0.98) and (kin.rFinFoldDeg <= 1.0)
+    else
+      kinOk = (kin.rSpread >= 0.98) and (kin.rCenter >= 0.98) and (kin.rFinFoldDeg <= 1.0) and (kin.rArmDeg >= 84.0)
+    end
+  end
+  local ok = beforeBrake and (beforeBrake.stg == expectedStage) and (peakPitch >= 40.0) and (maxStageDuringBrake == 4) and kinOk
   return {
     ok = ok,
     dmode = dmode,
@@ -209,7 +222,12 @@ local function testInPlaceStage(job, veh, dmode, targetKmh, expectedStage, shotT
     beforeBrakeKmh = beforeBrake and math.floor(beforeBrake.spdKmh + 0.5) or 0,
     peakPitchDeg = peakPitch,
     maxStageDuringBrake = maxStageDuringBrake,
-    capturedMidBrake = capturedMidBrake
+    capturedMidBrake = capturedMidBrake,
+    rSpread = kin and kin.rSpread or -1,
+    rCenter = kin and kin.rCenter or -1,
+    rFinFoldDeg = kin and kin.rFinFoldDeg or -1,
+    rArmDeg = kin and kin.rArmDeg or -1,
+    kinOk = kinOk
   }
 end
 
@@ -226,9 +244,16 @@ local function runAll(job)
     return
   end
 
-  -- 1. Static Stage 3 Airbrake (46 deg) multi-angle closeups + Stowed
+  -- 1. Static Stage 3 Airbrake (46 deg) multi-angle closeups + Manual Race Full Open + Stowed
   veh:queueLuaCommand('local ae = controller.getController("etk800EvActiveAero"); if ae then ae.setAeroMode("airbrake") end')
-  job.sleep(2.8)
+  local tAb = os.clock()
+  while (os.clock() - tAb) < 6.0 do
+    local rk = evalVlua(job, veh, 'local ae = controller.getController("etk800EvActiveAero"); return (ae and ae.getRearKinematics) and ae.getRearKinematics() or {}')
+    if rk and (rk.rSpread or 0) >= 0.98 and (rk.rFinFoldDeg or 270) <= 1.0 and (rk.rPitchDeg or 0) >= 44.0 then
+      break
+    end
+    job.sleep(0.1)
+  end
   captureShot(job, veh, "screenshots/01_stage3_airbrake_top.png", vec3(-1.25, -3.05, 1.45), vec3(0.0, -1.95, 0.55), 32)
   captureShot(job, veh, "screenshots/02_stage3_airbrake_rear.png", vec3(0.0, -3.10, 0.68), vec3(0.0, -1.95, 0.52), 28)
   captureShot(job, veh, "screenshots/03_stage3_airbrake_under.png", vec3(-0.75, -2.85, 0.25), vec3(0.0, -1.95, 0.52), 28)
@@ -237,15 +262,38 @@ local function runAll(job)
   job.sleep(2.4)
   captureShot(job, veh, "screenshots/07_stowed_closed.png", vec3(-1.35, -3.15, 1.25), vec3(0.0, -1.95, 0.52), 32)
 
+  -- Manual Race (Stage 3: Full Open) from Stowed
+  veh:queueLuaCommand('local ae = controller.getController("etk800EvActiveAero"); if ae then ae.setAeroMode("race") end')
+  local tRace = os.clock()
+  local raceRk = nil
+  while (os.clock() - tRace) < 6.0 do
+    raceRk = evalVlua(job, veh, 'local ae = controller.getController("etk800EvActiveAero"); return (ae and ae.getRearKinematics) and ae.getRearKinematics() or {}')
+    if raceRk and (raceRk.rSpread or 0) >= 0.98 and (raceRk.rCenter or 0) >= 0.98 and (raceRk.rFinFoldDeg or 270) <= 1.0 and (raceRk.rArmDeg or 0) >= 84.0 and (raceRk.rPitchDeg or 0) >= 20.0 then
+      break
+    end
+    job.sleep(0.1)
+  end
+  local manualRaceOk = raceRk and (raceRk.rSpread or 0) >= 0.98 and (raceRk.rCenter or 0) >= 0.98 and (raceRk.rFinFoldDeg or 270) <= 1.0 and (raceRk.rArmDeg or 0) >= 84.0 and (raceRk.rPitchDeg or 0) >= 20.0 or false
+  veh:queueLuaCommand('local ae = controller.getController("etk800EvActiveAero"); if ae then ae.setAeroMode("stow") end')
+  job.sleep(2.0)
+
   -- 2. In-Place Airbrake Telemetry + Dynamic Mid-Brake Shots
   local s1 = testInPlaceStage(job, veh, "sport", 112, 1, "04_stage1_airbrake_top.png", "05_stage1_airbrake_rear.png")
   local s2 = testInPlaceStage(job, veh, "sport", 150, 2, "06_stage2_airbrake_top.png", nil)
   local s3 = testInPlaceStage(job, veh, "race", 178, 3, nil, nil)
 
-  local allOk = s1.ok and s2.ok and s3.ok
+  local allOk = manualRaceOk and s1.ok and s2.ok and s3.ok
   local report = {
     version = "1.1.1",
     status = allOk and "PASSED" or "FAILED",
+    manualRace = {
+      ok = manualRaceOk,
+      rSpread = raceRk and raceRk.rSpread or -1,
+      rCenter = raceRk and raceRk.rCenter or -1,
+      rFinFoldDeg = raceRk and raceRk.rFinFoldDeg or -1,
+      rArmDeg = raceRk and raceRk.rArmDeg or -1,
+      rPitchDeg = raceRk and raceRk.rPitchDeg or -1
+    },
     inPlaceAirbrake = { stage1 = s1, stage2 = s2, stage3 = s3 }
   }
   jsonWriteFile("v111_wing_verify.json", report, true)
